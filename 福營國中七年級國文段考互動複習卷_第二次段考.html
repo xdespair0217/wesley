@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>新北市立福營國中 115 學年七年級國文第二次段考互動複習測驗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Kiln base adjusted to Muji warm rice-white (#FAF8F2) & desaturated ink-green */
+      --background: #FAF8F2;
+      --surface-container-low: #F3EFE4;
+      --surface-container: #EAE4D6;
+      --surface-container-high: #E0D8C7;
+      --surface-hover-tint: rgba(62, 89, 71, 0.04);
+      --surface-footer-wash: rgba(250, 248, 242, 0.6);
+
+      /* Ink */
+      --on-surface: #22211E;
+      --on-surface-variant: #605D54;
+
+      /* Rules */
+      --outline: #2D2C28;
+      --outline-variant: #D8D1C2;
+
+      /* Accents: desaturated ink-green & muted cinnabar seal */
+      --primary: #3E5947;
+      --on-primary: #FAF8F2;
+      --primary-container: #E6EDE8;
+      --on-primary-container: #24382B;
+      --secondary: #4D6655;
+      --tertiary: #9E4335;
+      --error: #9E3B2B;
+      --on-error: #FAF8F2;
+
+      /* Semantic */
+      --positive: #3E5947;
+      --positive-bg: #E6EDE8;
+      --warning: #8A6F48;
+      --warning-bg: #F3EBDC;
+      --error-bg: #F6EAE7;
+      --focus: #3E5947;
+
+      /* Data series */
+      --data-1: #3E5947;
+      --data-2: #9E4335;
+      --data-3: #22211E;
+      --data-4: #8A6F48;
+      --data-context: #C7BFB0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Style effects */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+      --rule-sumi-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .masthead-right {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      padding: 0.45rem 0.35rem;
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Overview KPI Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-metric {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: 0.875rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .washi-metric .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .washi-metric .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .washi-metric .metric-note {
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .washi-metric.is-alert {
+      border-left-color: var(--tertiary);
+    }
+
+    .washi-metric.is-alert .metric-note {
+      color: var(--tertiary);
+    }
+
+    /* Top Horizontal Tabs */
+    .tabs-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.875rem;
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-subtle {
+      background: transparent;
+      border-color: var(--outline-variant);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-danger-armed:hover:not(:disabled) {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .icon {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-lg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Toolbar */
+    .section-toolbar {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-intro {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-caption {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.85rem;
+      min-height: 40px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .q-card.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .q-card.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+
+    .q-tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    .q-status {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .q-status.status-ok { color: var(--positive); }
+    .q-status.status-err { color: var(--error); }
+
+    .q-stem {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .options-grid.is-single-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 46px;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      width: 1.65rem;
+      height: 1.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .opt-btn.opt-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+    }
+
+    .opt-btn.opt-correct .opt-letter {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .opt-btn.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .opt-btn.opt-wrong .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .opt-btn.opt-dimmed {
+      opacity: 0.65;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: 0.875rem 1rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .explain-box.is-error-box {
+      border-left-color: var(--error);
+    }
+
+    .explain-head {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .explain-box.is-error-box .explain-head {
+      color: var(--error);
+    }
+
+    .explain-body {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Reading Passage Card */
+    .passage-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .passage-folio {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .passage-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .passage-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.03125rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    /* Glossary Flip / Self-Check Cards */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flashcard {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .flashcard.is-mastered {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .flashcard.is-review {
+      border-left-color: var(--warning);
+    }
+
+    .flashcard-trigger {
+      appearance: none;
+      background: transparent;
+      border: none;
+      width: 100%;
+      flex: 1;
+      text-align: left;
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .flashcard-trigger:hover {
+      background: var(--surface-hover-tint);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-sm);
+    }
+
+    .card-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .flip-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .term-display {
+      font-family: var(--font-headline);
+      font-size: 1.625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: 0.04em;
+      margin: 0.25rem 0;
+    }
+
+    .term-zhuyin-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-back-content {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .def-text {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .def-note {
+      margin: 0;
+      font-size: 0.8375rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .flashcard-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding: 0.6rem var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-footer-wash);
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .status-pill.is-mastered { color: var(--positive); }
+    .status-pill.is-review { color: var(--warning); }
+
+    .check-actions {
+      display: inline-flex;
+      gap: 0.375rem;
+    }
+
+    .mini-btn {
+      appearance: none;
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mini-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .mini-btn.active-mastered {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .mini-btn.active-review {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: var(--on-primary);
+    }
+
+    /* Jump Bar inside Tab 3 */
+    .jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .jump-pill {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.375rem 0.75rem;
+      min-height: 38px;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-sm);
+    }
+
+    .empty-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Wrong Bank Context Pill */
+    .wrong-context-quote {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 2px solid var(--primary);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+
+    .site-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .masthead-right {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        letter-spacing: 0.08em;
+        padding: 0.25rem 0.5rem;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .q-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div>
+        <p class="kicker">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span>115 學年第一學期 · 七年級國文科 · 第二次段考</span>
+        </p>
+        <h1 class="display-title">福營國中七年級國文段考互動複習卷</h1>
+        <p class="subhead-moss">完整收錄原卷四大題共 55 題練習內容，依教育部標準字音字形與國中課綱編寫即時解析。作答進度與錯題本將自動保存。</p>
+      </div>
+      <div class="masthead-right">
+        <button type="button" class="btn btn-subtle" id="btn-reset-all" onclick="handleResetAll(this)">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>重設全部紀錄</span>
+        </button>
+        <div class="seal-stamp" aria-hidden="true">福營七上段考</div>
+      </div>
+    </header>
+
+    <section class="summary-strip" aria-label="整體複習進度">
+      <div class="washi-metric">
+        <span class="metric-label">整體完成度</span>
+        <span class="metric-value" id="stat-total-progress">0 / 55</span>
+        <span class="metric-note" id="stat-total-pct">尚未開始作答</span>
+      </div>
+      <div class="washi-metric">
+        <span class="metric-label">測驗得分（選擇題）</span>
+        <span class="metric-value" id="stat-total-score">0 / 80</span>
+        <span class="metric-note">注音國字 10 分・單選閱讀 70 分</span>
+      </div>
+      <div class="washi-metric">
+        <span class="metric-label">注釋熟記進度</span>
+        <span class="metric-value" id="stat-glossary-mastered">0 / 10</span>
+        <span class="metric-note">每題 2 分・共 20 分</span>
+      </div>
+      <div class="washi-metric is-alert" id="metric-wrong-box">
+        <span class="metric-label">錯題本待重練</span>
+        <span class="metric-value" id="stat-wrong-count">0 題</span>
+        <span class="metric-note" id="stat-wrong-note">單選與閱讀答錯自動收錄</span>
+      </div>
+    </section>
+
+    <div class="tabs-bar-wrap">
+      <nav class="tabs-nav" role="tablist" aria-label="考卷分區切換">
+        <button type="button" class="tab-btn" id="tab-btn-phonetics" role="tab" aria-selected="true" aria-controls="panel-phonetics" onclick="switchTab('phonetics')">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>一、注音國字</span>
+          <span class="tab-count" id="tab-badge-phonetics">0/10</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-glossary" role="tab" aria-selected="false" aria-controls="panel-glossary" onclick="switchTab('glossary')">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect width="16" height="20" x="4" y="2" rx="2"/>
+            <path d="M8 7h8"/>
+            <path d="M8 11h8"/>
+            <path d="M8 15h5"/>
+          </svg>
+          <span>二、注釋</span>
+          <span class="tab-count" id="tab-badge-glossary">0/10</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>三、單選與閱讀題組</span>
+          <span class="tab-count" id="tab-badge-quiz">0/35</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- TAB 1: 一、注音國字 -->
+    <section id="panel-phonetics" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-phonetics">
+      <div class="section-toolbar">
+        <div class="section-intro">
+          <h2 class="section-heading">一、國字注音（每題 1 分，共 10 分）</h2>
+          <p class="section-caption">將原卷第 1–5 題「寫國字」與第 6–10 題「寫注音」轉化為四選一互動題型，點擊選項立即核對標準字音字形。</p>
+        </div>
+        <div class="toolbar-actions">
+          <div class="segmented-group" role="group" aria-label="篩選國字注音題目">
+            <button type="button" class="seg-btn" id="ph-filter-all" aria-pressed="true" onclick="setPhoneticsFilter('all')">全部 (10)</button>
+            <button type="button" class="seg-btn" id="ph-filter-wrong" aria-pressed="false" onclick="setPhoneticsFilter('wrong')">僅看錯題 (<span id="ph-wrong-num">0</span>)</button>
+          </div>
+          <button type="button" class="btn" id="btn-reset-phonetics" onclick="handleResetPhonetics(this)">重做本大題</button>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="ph-progress-bar" style="width: 0%;"></div>
+      </div>
+      <div id="phonetics-container" class="question-list"></div>
+    </section>
+
+    <!-- TAB 2: 二、注釋 -->
+    <section id="panel-glossary" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-glossary">
+      <div class="section-toolbar">
+        <div class="section-intro">
+          <h2 class="section-heading">二、注釋（每題 2 分，共 20 分）</h2>
+          <p class="section-caption">點擊卡片翻開查看教育部釋義與字詞拆解，並標記「待複習」或「已熟記」進行自我檢核。</p>
+        </div>
+        <div class="toolbar-actions">
+          <div class="segmented-group" role="group" aria-label="篩選注釋卡片">
+            <button type="button" class="seg-btn" id="gl-filter-all" aria-pressed="true" onclick="setGlossaryFilter('all')">全部 (10)</button>
+            <button type="button" class="seg-btn" id="gl-filter-review" aria-pressed="false" onclick="setGlossaryFilter('review')">待複習 (<span id="gl-review-num">0</span>)</button>
+          </div>
+          <button type="button" class="btn" id="btn-flip-all" onclick="toggleAllGlossaryCards()">全部展開釋義</button>
+          <button type="button" class="btn" id="btn-reset-glossary" onclick="handleResetGlossary(this)">清除檢核</button>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="gl-progress-bar" style="width: 0%;"></div>
+      </div>
+      <div id="glossary-container" class="glossary-grid"></div>
+    </section>
+
+    <!-- TAB 3: 三、單選與閱讀題組 -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+      <div class="section-toolbar">
+        <div class="section-intro">
+          <h2 class="section-heading">三、單選題與四、閱讀題組（每題 2 分，共 70 分）</h2>
+          <p class="section-caption">包含第三大題 1–25 題單選測驗與第四大題 26–35 題兩篇閱讀題組；答錯題目將自動收錄至「錯題重練區」。</p>
+        </div>
+        <div class="toolbar-actions">
+          <div class="segmented-group" role="group" aria-label="切換測驗與錯題重練區">
+            <button type="button" class="seg-btn" id="qz-view-all" aria-pressed="true" onclick="setQuizSubView('all')">全部試題 (35)</button>
+            <button type="button" class="seg-btn" id="qz-view-wrong" aria-pressed="false" onclick="setQuizSubView('wrong')">錯題重練區 (<span id="qz-wrong-num">0</span>)</button>
+          </div>
+          <button type="button" class="btn" id="btn-reset-quiz" onclick="handleResetQuiz(this)">重做選擇題</button>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="qz-progress-bar" style="width: 0%;"></div>
+      </div>
+      <div id="quiz-jump-bar" class="jump-strip">
+        <button type="button" class="jump-pill" onclick="jumpToSection('sec-single')">第三大題：單選題 (1–25)</button>
+        <button type="button" class="jump-pill" onclick="jumpToSection('sec-reading-1')">閱讀題組（一）：葉公好龍 (26–30)</button>
+        <button type="button" class="jump-pill" onclick="jumpToSection('sec-reading-2')">閱讀題組（二）：傾聽的力量 (31–35)</button>
+      </div>
+      <div id="quiz-container" class="question-list"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>題目來源：新北市立福營國中 115 學年第一學期七年級國文科第二次段考題目卷</span>
+      <span>標準依循：台灣國中七年級國文課綱及教育部國語一字多音審訂表</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. EXAM DATA (Strictly grounded in the source exam paper)
+    // =========================================================================
+
+    const PHONETICS_DATA = [
+      {
+        id: `p1`,
+        num: 1,
+        type: `國字`,
+        stem: `選出「ㄇㄧㄠˇ」小 的正確國字：`,
+        options: [`渺`, `秒`, `緲`, `藐`],
+        answer: 0,
+        explanation: `「渺小」意指非常微細、微不足道。「渺」從水，引申為微茫微小；「緲」多用於「飄緲」；「藐」用於「藐視」；「秒」為時間單位。`
+      },
+      {
+        id: `p2`,
+        num: 2,
+        type: `國字`,
+        stem: `選出「ㄌㄧˋ」臨 的正確國字：`,
+        options: [`位`, `蒞`, `泣`, `笠`],
+        answer: 1,
+        explanation: `「蒞臨」為敬詞，指來到、光臨。教育部國字標準字體寫作「蒞」（音 ㄌㄧˋ）。「位」音 ㄨㄟˋ，「泣」音 ㄑㄧˋ，「笠」雖音 ㄌㄧˋ但指竹編斗笠。`
+      },
+      {
+        id: `p3`,
+        num: 3,
+        type: `國字`,
+        stem: `選出「ㄅㄧㄢˇ」低 的正確國字：`,
+        options: [`眨`, `泛`, `貶`, `乏`],
+        answer: 2,
+        explanation: `「貶低」指故意抑低他人價值或評價。「貶」從貝，本義為減損價值；「眨」音 ㄓㄚˇ，「泛」音 ㄈㄢˋ，「乏」音 ㄈㄚˊ。`
+      },
+      {
+        id: `p4`,
+        num: 4,
+        type: `國字`,
+        stem: `選出「ㄑㄩ」之若鶩 的正確國字：`,
+        options: [`驅`, `軀`, `區`, `趨`],
+        answer: 3,
+        explanation: `「趨之若鶩」比喻眾人爭先恐後地追逐某事物。「趨」有奔赴、歸向之意；「驅」為趕走或駕車，「軀」指身體，「區」指區域。`
+      },
+      {
+        id: `p5`,
+        num: 5,
+        type: `國字`,
+        stem: `選出「ㄑㄧㄢˊ」入 的正確國字：`,
+        options: [`潛`, `淺`, `虔`, `錢`],
+        answer: 0,
+        explanation: `「潛入」指悄悄進入或沒入水中。「潛」讀 ㄑㄧㄢˊ；「淺」讀 ㄑㄧㄢˇ；「虔」雖讀 ㄑㄧㄢˊ但用於「虔誠」；「錢」為貨幣。`
+      },
+      {
+        id: `p6`,
+        num: 6,
+        type: `注音`,
+        stem: `選出「穠」纖合度 中「穠」的正確注音：`,
+        options: [`ㄋㄥˊ`, `ㄋㄨㄥˊ`, `ㄖㄨㄥˊ`, `ㄋㄨㄥˋ`],
+        answer: 1,
+        explanation: `「穠」讀作 ㄋㄨㄥˊ，本義為草木花朵繁盛。「穠纖合度」形容體態胖瘦適中、勻稱得宜。`
+      },
+      {
+        id: `p7`,
+        num: 7,
+        type: `注音`,
+        stem: `選出「驀」然 中「驀」的正確注音：`,
+        options: [`ㄇㄨˋ`, `ㄇㄠˋ`, `ㄇㄛˋ`, `ㄇㄧˋ`],
+        answer: 2,
+        explanation: `「驀」讀作 ㄇㄛˋ，「驀然」指突然、猛然（如「驀然回首」）。需留意勿誤讀為「暮」(ㄇㄨˋ) 或「冒」(ㄇㄠˋ)。`
+      },
+      {
+        id: `p8`,
+        num: 8,
+        type: `注音`,
+        stem: `選出「拮」据 中「拮」的正確注音：`,
+        options: [`ㄐㄧˊ`, `ㄐㄧㄝˇ`, `ㄍㄠˋ`, `ㄐㄧㄝˊ`],
+        answer: 3,
+        explanation: `依教育部《國語一字多音審訂表》，「拮据」讀作 ㄐㄧㄝˊ ㄐㄩ，形容手頭緊、經濟困難。切勿因右旁「吉」而誤讀為 ㄐㄧˊ。`
+      },
+      {
+        id: `p9`,
+        num: 9,
+        type: `注音`,
+        stem: `選出「迸」裂 中「迸」的正確注音：`,
+        options: [`ㄅㄥˋ`, `ㄅㄧㄥˋ`, `ㄆㄥˋ`, `ㄅㄧㄥ`],
+        answer: 0,
+        explanation: `「迸」讀作 ㄅㄥˋ，指爆開、湧出或濺射（如「迸裂」、「迸發」）。常因「並」旁誤讀為 ㄅㄧㄥˋ，應特別辨正。`
+      },
+      {
+        id: `p10`,
+        num: 10,
+        type: `注音`,
+        stem: `選出「吮」指 中「吮」的正確注音：`,
+        options: [`ㄩㄣˇ`, `ㄕㄨㄣˇ`, `ㄙㄨㄣˇ`, `ㄖㄨㄣˇ`],
+        answer: 1,
+        explanation: `「吮」讀作 ㄕㄨㄣˇ（捲舌音），意為合唇吸取（如「吮指」）。不可因右旁「允」而誤讀為 ㄩㄣˇ。`
+      }
+    ];
+
+    const GLOSSARY_DATA = [
+      {
+        id: `g1`,
+        num: 1,
+        term: `不勝枚舉`,
+        zhuyin: `ㄅㄨˋ ㄕㄥ ㄇㄟˊ ㄐㄩˇ`,
+        definition: `無法一個一個地列舉出來。形容數量極多，多得數不清。`,
+        breakdown: `「勝」音 ㄕㄥ，作「盡、完」解；「枚舉」指逐一列舉。`
+      },
+      {
+        id: `g2`,
+        num: 2,
+        term: `物換星移`,
+        zhuyin: `ㄨˋ ㄏㄨㄢˋ ㄒㄧㄥ ㄧˊ`,
+        definition: `景物改變，星辰移動。比喻時光流逝，世事變遷。`,
+        breakdown: `出自王勃〈滕王閣詩〉：「物換星移幾度秋」，為常用四字並列成語。`
+      },
+      {
+        id: `g3`,
+        num: 3,
+        term: `膾炙人口`,
+        zhuyin: `ㄎㄨㄞˋ ㄓˋ ㄖㄣˊ ㄎㄡˇ`,
+        definition: `原指美味的食品人人愛吃。後用以比喻詩文或事物受到大家的讚美與傳誦。`,
+        breakdown: `「膾」指細切的魚肉；「炙」指烤肉。兩者皆為古人眼中的佳餚。`
+      },
+      {
+        id: `g4`,
+        num: 4,
+        term: `比比皆是`,
+        zhuyin: `ㄅㄧˇ ㄅㄧˇ ㄐㄧㄝ ㄕˋ`,
+        definition: `到處都是，形容數量非常多。`,
+        breakdown: `「比比」為「處處、一個接一個」之意（「比」此處讀 ㄅㄧˇ）。`
+      },
+      {
+        id: `g5`,
+        num: 5,
+        term: `門庭若市`,
+        zhuyin: `ㄇㄣˊ ㄊㄧㄥˊ ㄖㄨㄛˋ ㄕˋ`,
+        definition: `門口和庭院像市場一樣熱鬧。形容前來拜訪或交易的人極多。`,
+        breakdown: `出自《戰國策·齊策》，與「門可羅雀」（冷清無人）意義相反。`
+      },
+      {
+        id: `g6`,
+        num: 6,
+        term: `不毛之地`,
+        zhuyin: `ㄅㄨˋ ㄇㄠˊ ㄓ ㄉㄧˋ`,
+        definition: `不生長草木、五穀的貧瘠土地。`,
+        breakdown: `「毛」在古漢語中可指地面所生長的草木莊稼（出自諸葛亮〈出師表〉）。`
+      },
+      {
+        id: `g7`,
+        num: 7,
+        term: `自給自足`,
+        zhuyin: `ㄗˋ ㄐㄧˇ ㄗˋ ㄗㄨˊ`,
+        definition: `依靠自己的生產來滿足自己的需求，不須仰賴他人或外力。`,
+        breakdown: `「給」此處讀 ㄐㄧˇ，作「供應、滿足」解，切勿讀為 ㄍㄟˇ。`
+      },
+      {
+        id: `g8`,
+        num: 8,
+        term: `高枕無憂`,
+        zhuyin: `ㄍㄠ ㄓㄣˇ ㄨˊ ㄧㄡ`,
+        definition: `把枕頭墊高了睡覺，無所憂慮。比喻安閒舒適、毫無顧慮，有時也指放鬆警惕。`,
+        breakdown: `「枕」此處作名詞用，讀 ㄓㄣˇ。`
+      },
+      {
+        id: `g9`,
+        num: 9,
+        term: `栩栩如生`,
+        zhuyin: `ㄒㄩˇ ㄒㄩˇ ㄖㄨˊ ㄕㄥ`,
+        definition: `形容藝術作品或人物描寫生動逼真，就像活的一樣。`,
+        breakdown: `「栩栩」形容生動活潑的樣子；常用於讚美繪畫、雕刻或文章刻畫。`
+      },
+      {
+        id: `g10`,
+        num: 10,
+        term: `按圖索驥`,
+        zhuyin: `ㄢˋ ㄊㄨˊ ㄙㄨㄛˇ ㄐㄧˋ`,
+        definition: `原指按照圖像去尋找好馬。現比喻照著既定線索尋找事物，或譏諷不知變通、照本宣科。`,
+        breakdown: `「索」指尋找；「驥」指駿馬、良馬。`
+      }
+    ];
+
+    const PASSAGES_DATA = {
+      reading1: {
+        id: `sec-reading-1`,
+        title: `閱讀題組（一）：第 26–30 題`,
+        text: `從前有個人，名叫葉公，他非常喜歡龍。他家裡的柱子、門窗、器皿上，全都雕刻著龍的圖案；牆壁上也畫滿了龍。天上的真龍聽說葉公這麼喜歡龍，覺得很感動，便決定親自降臨到人間來拜訪他。\n有一天，真龍把頭伸進葉公家的窗戶，把尾巴拖在廳堂裡。葉公看見真龍後，嚇得臉色發白，魂飛魄散，轉身就逃跑，頭也不回。原來，葉公並不是真的喜歡龍，他喜歡的只是那些像龍而不是真龍的圖案罷了。`
+      },
+      reading2: {
+        id: `sec-reading-2`,
+        title: `閱讀題組（二）：第 31–35 題`,
+        text: `在日常溝通中，「傾聽」往往比「說話」更重要。許多人以為溝通就是不斷表達自己的意見，卻忘了給對方說話的空間。真正的傾聽，不只是用耳朵聽見對方說了什麼，更要用心去感受對方話語背後的情緒與需求。\n當我們專注傾聽時，不要急著打斷或急於給出建議，有時對方需要的只是一個能理解他、陪伴他的聽眾。適時的眼神交流與點頭回應，能讓說話者感受到尊重與信任，進而拉近彼此的距離。學會傾聽，是建立良好人際關係的第一步。`
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        num: 1,
+        section: `single`,
+        category: `字音辨析`,
+        stem: `下列「」中的字，何組讀音相同？`,
+        options: [
+          `天衣無「縫」／「縫」補衣服`,
+          `「供」不應求／「供」奉祖先`,
+          `狼吞虎「嚥」／哽「咽」難言`,
+          `剛「毅」木訥／「屹」立不搖`
+        ],
+        answer: 3,
+        explanation: `(D)「毅」與「屹」皆讀作 ㄧˋ。(A) 天衣無「縫」讀 ㄈㄥˋ（名詞：隙縫）／「縫」補衣服讀 ㄈㄥˊ（動詞）；(B) 「供」不應求讀 ㄍㄨㄥ／「供」奉祖先讀 ㄍㄨㄥˋ；(C) 狼吞虎「嚥」讀 ㄧㄢˋ／哽「咽」難言讀 ㄧㄝˋ。`
+      },
+      {
+        id: `q2`,
+        num: 2,
+        section: `single`,
+        category: `字形辨析`,
+        stem: `下列選項中的字詞，何者用字完全正確？`,
+        options: [
+          `聲名大燥／再接再厲`,
+          `迫不急待／川流不息`,
+          `墨守成規／按部就班`,
+          `挺而走險／甘拜下風`
+        ],
+        answer: 2,
+        explanation: `(C)「墨守成規」、「按部就班」皆正確。(A)「聲名大燥」應作「躁」；(B)「迫不急待」應作「及」；(D)「挺而走險」應作「鋌」。`
+      },
+      {
+        id: `q3`,
+        num: 3,
+        section: `single`,
+        category: `字義比較`,
+        stem: `下列各組「」中的字義，何者前後相同？`,
+        options: [
+          `不「勝」枚舉／美不「勝」收`,
+          `絕「處」逢生／設身「處」地`,
+          `「故」弄玄虛／溫「故」知新`,
+          `一「舉」兩得／不勝枚「舉」`
+        ],
+        answer: 0,
+        explanation: `(A) 兩個「勝」字皆作「盡、完」解（讀 ㄕㄥ）。(B) 境地、地方（名詞）／置身、處在（動詞）；(C) 故意／舊有的知識；(D) 舉動、行為／列舉。`
+      },
+      {
+        id: `q4`,
+        num: 4,
+        section: `single`,
+        category: `成語運用`,
+        stem: `下列文句「」中的成語，何者使用最恰當？`,
+        options: [
+          `因為平常缺乏練習，他在比賽時表現得「如魚得水」，令人失望。`,
+          `這家新開的餐廳料理美味又平價，每天用餐時間總是「門可羅雀」。`,
+          `經過多年努力，他的畫作人物姿態生動，「栩栩如生」，獲得評審一致讚賞。`,
+          `他做事情總是「畫蛇添足」，每個步驟都規劃得井然有序，從不犯錯。`
+        ],
+        answer: 2,
+        explanation: `(C)「栩栩如生」形容藝術作品描繪得像活的一樣，符合句意。(A)「如魚得水」形容適得其所、發揮自如，與「令人失望」矛盾；(B)「門可羅雀」形容冷清無人，與美味平價熱鬧矛盾；(D)「畫蛇添足」指多此一舉反而不當，與「井然有序」不符。`
+      },
+      {
+        id: `q5`,
+        num: 5,
+        section: `single`,
+        category: `詞語填空`,
+        stem: `「他總是抱著□□□□的態度面對挑戰，從不輕言放棄。」缺空處最適合填入下列哪個成語？`,
+        options: [`怨天尤人`, `鍥而不捨`, `敷衍了事`, `投機取巧`],
+        answer: 1,
+        explanation: `(B)「鍥而不捨」比喻堅持到底、有恆心毅力，與「從不輕言放棄」呼應。「怨天尤人」指埋怨天命與他人；「敷衍了事」指隨便應付；「投機取巧」指不肯腳踏實地。`
+      },
+      {
+        id: `q6`,
+        num: 6,
+        section: `single`,
+        category: `摹寫修辭`,
+        stem: `下列「」中的疊字詞，何者並非用來摹寫聲音？`,
+        options: [`流水「潺潺」`, `鳥鳴「啾啾」`, `細雨「綿綿」`, `磨刀「霍霍」`],
+        answer: 2,
+        explanation: `(C)「綿綿」用來形容細雨連綿不斷、細密柔和的視覺與情態，並非聽覺狀聲詞。(A)「潺潺」摹寫水聲；(B)「啾啾」摹寫鳥鳴聲；(D)「霍霍」摹寫磨刀聲。`
+      },
+      {
+        id: `q7`,
+        num: 7,
+        section: `single`,
+        category: `詩詞季節`,
+        stem: `下列詩句，何者描寫的季節與「孤舟蓑笠翁，獨釣寒江雪」相同？`,
+        options: [
+          `沾衣欲濕杏花雨，吹面不寒楊柳風`,
+          `接天蓮葉無窮碧，映日荷花別樣紅`,
+          `停車坐愛楓林晚，霜葉紅於二月花`,
+          `牆角數枝梅，凌寒獨自開`
+        ],
+        answer: 3,
+        explanation: `題幹「孤舟蓑笠翁，獨釣寒江雪」描寫冬季（寒江、雪）。(D)「梅、凌寒」描寫冬季，符合題意。(A)「杏花雨、楊柳風」為春季；(B)「蓮葉、荷花」為夏季；(C)「楓林、霜葉」為秋季。`
+      },
+      {
+        id: `q8`,
+        num: 8,
+        section: `single`,
+        category: `修辭辨析`,
+        stem: `「少壯不努力，老大徒傷悲」這句話所使用的修辭法，與下列何者相同？`,
+        options: [
+          `謙受益，滿招損`,
+          `太陽像個大火球`,
+          `花兒在風中點頭微笑`,
+          `飛流直下三千尺`
+        ],
+        answer: 0,
+        explanation: `題幹與(A)「謙受益，滿招損」皆運用「對偶」與「映襯」（少壯／老大、謙／滿）。(B) 為譬喻（明喻）；(C) 為轉化（擬人）；(D) 為誇飾。`
+      },
+      {
+        id: `q9`,
+        num: 9,
+        section: `single`,
+        category: `近體詩格律`,
+        stem: `關於〈絕句〉的格律常識，下列敘述何者正確？`,
+        options: [
+          `每首共有八句，分為四聯`,
+          `中間兩聯必須對仗`,
+          `第一句一定要押韻，其餘偶數句可押可不押`,
+          `必須一韻到底，不可換韻，且偶數句要押韻`
+        ],
+        answer: 3,
+        explanation: `(D) 絕句屬近體詩，全首四句，必須一韻到底、不可換韻，且偶數句（第二、四句）一定要押韻。(A)、(B) 為律詩的規定；(C) 絕句第一句可押可不押，偶數句必押韻。`
+      },
+      {
+        id: `q10`,
+        num: 10,
+        section: `single`,
+        category: `古詩賞析`,
+        stem: `「月落烏啼霜滿天，江楓漁火對愁眠。姑蘇城外寒山寺，夜半鐘聲到客船。」關於這首張繼〈楓橋夜泊〉的賞析，下列何者錯誤？`,
+        options: [
+          `全詩流露出旅人夜泊異鄉的孤寂與愁緒`,
+          `第一句以視覺與聽覺描寫秋夜清冷的景象`,
+          `「姑蘇城」是指現今的杭州市`,
+          `「夜半鐘聲」以動襯靜，更顯夜晚的寧靜`
+        ],
+        answer: 2,
+        explanation: `(C) 錯誤。「姑蘇城」是現今江蘇省「蘇州市」的古稱，而非杭州市。`
+      },
+      {
+        id: `q11`,
+        num: 11,
+        section: `single`,
+        category: `語病修改`,
+        stem: `下列句子中，何者沒有冗言贅字？`,
+        options: [
+          `這件事的發生原因，主要是因為他太過大意。`,
+          `我們應該要虛心學習他人的優點長處。`,
+          `面對困難時，保持冷靜才能找到解決的方法。`,
+          `大家互相彼此幫忙，很快就把教室打掃乾淨了。`
+        ],
+        answer: 2,
+        explanation: `(C) 用字簡潔通順，無贅字。(A)「原因」與「因為」重複；(B)「應該」與「要」、「優點」與「長處」語意重複；(D)「互相」與「彼此」重複。`
+      },
+      {
+        id: `q12`,
+        num: 12,
+        section: `single`,
+        category: `文意理解`,
+        stem: `「讀書好比飲食，只看書不思考，就如同只吃東西不消化。」這句話主要在勉勵我們讀書應該要如何？`,
+        options: [
+          `博覽群書，多多益善`,
+          `學思並重，融會貫通`,
+          `專心致志，廢寢忘食`,
+          `不恥下問，虛心求教`
+        ],
+        answer: 1,
+        explanation: `(B) 文中強調「看書」與「思考」缺一不可，正如「吃東西」要配合「消化」，意即學思並重（呼應《論語》「學而不思則罔」）。`
+      },
+      {
+        id: `q13`,
+        num: 13,
+        section: `single`,
+        category: `標點符號`,
+        stem: `下列選項中的標點符號，何者使用完全正確？`,
+        options: [
+          `桌上擺著蘋果、橘子、香蕉、等許多水果。`,
+          `請問圖書館要怎麼走。`,
+          `我最喜歡讀《三國演義》，故事非常精彩。`,
+          `「失敗為成功之母」；這句話激勵著我。`
+        ],
+        answer: 2,
+        explanation: `(C) 書名使用書名號《》，逗號與句號皆正確。(A)「等」字前不應加頓號；(B) 疑問句句尾應用問號「？」；(D) 分號「；」在此不恰當，應改為逗號「，」。`
+      },
+      {
+        id: `q14`,
+        num: 14,
+        section: `single`,
+        category: `敬稱謙稱`,
+        stem: `下列文句，何者「」中的字詞屬於謙詞（自謙之詞）？`,
+        options: [
+          `請問「貴姓」大名？`,
+          `歡迎蒞臨「寒舍」指導。`,
+          `感謝您「惠賜」寶貴意見。`,
+          `祝賀「令郎」金榜題名。`
+        ],
+        answer: 1,
+        explanation: `(B)「寒舍」是稱呼自己住處的謙詞。(A)「貴姓」、(C)「惠賜」、(D)「令郎」（稱人兒子）皆為敬詞。`
+      },
+      {
+        id: `q15`,
+        num: 15,
+        section: `single`,
+        category: `名句涵義`,
+        stem: `「山重水複疑無路，柳暗花明又一村。」這兩句詩常用來比喻什麼樣的人生境遇？`,
+        options: [
+          `驕傲自滿，終究失敗`,
+          `看似陷入絕境，卻又出現轉機`,
+          `貪圖享樂，荒廢正業`,
+          `風景優美，令人流連忘返`
+        ],
+        answer: 1,
+        explanation: `(B) 出自陸游〈遊山西村〉，原寫山間行走以為無路卻忽然看見村落，後常用來比喻困境中忽然出現新的希望與轉機。`
+      },
+      {
+        id: `q16`,
+        num: 16,
+        section: `single`,
+        category: `詞語結構`,
+        stem: `下列哪一個詞語的結構與「千山萬水」相同？（提示：數字＋名詞＋數字＋名詞）`,
+        options: [`跋山涉水`, `胡思亂想`, `一心一意`, `風和日麗`],
+        answer: 2,
+        explanation: `(C)「一（數）心（名）一（數）意（名）」與「千山萬水」結構完全相同。(A) 動詞＋名詞＋動詞＋名詞；(B) 副詞＋動詞＋副詞＋動詞；(D) 名詞＋形容詞＋名詞＋形容詞。`
+      },
+      {
+        id: `q17`,
+        num: 17,
+        section: `single`,
+        category: `國學常識`,
+        stem: `關於中國書法字體的演變順序，下列何者正確？`,
+        options: [
+          `甲骨文 → 金文 → 小篆 → 隸書 → 楷書`,
+          `金文 → 甲骨文 → 隸書 → 小篆 → 楷書`,
+          `甲骨文 → 小篆 → 金文 → 楷書 → 隸書`,
+          `小篆 → 甲骨文 → 金文 → 隸書 → 楷書`
+        ],
+        answer: 0,
+        explanation: `(A) 漢字字體演變順序為：商代甲骨文 → 商周金文 → 秦代小篆 → 漢代隸書 → 魏晉後通行楷書（行書、草書亦由隸、楷發展而來）。`
+      },
+      {
+        id: `q18`,
+        num: 18,
+        section: `single`,
+        category: `名言理解`,
+        stem: `「海納百川，有容乃大。」這句話主要強調做人應該具備哪種修養？`,
+        options: [`勤儉節約`, `誠實守信`, `寬宏大量`, `勇敢果斷`],
+        answer: 2,
+        explanation: `(C) 大海因為能容納百川之水而顯得廣大，比喻人應心胸開闊、寬容大度。`
+      },
+      {
+        id: `q19`,
+        num: 19,
+        section: `single`,
+        category: `成語歸類`,
+        stem: `下列成語中，何者與「時間過得很快」無關？`,
+        options: [`白駒過隙`, `光陰似箭`, `歲月如梭`, `望梅止渴`],
+        answer: 3,
+        explanation: `(D)「望梅止渴」比喻以空想安慰自己，與時間流逝快慢無關。(A) 白駒過隙、(B) 光陰似箭、(C) 歲月如梭皆形容時間飛逝。`
+      },
+      {
+        id: `q20`,
+        num: 20,
+        section: `single`,
+        category: `轉品修辭`,
+        stem: `「春風又綠江南岸」句中的「綠」字，原本是形容詞，在此處轉品為動詞（使……變綠）。下列「」中的字，何者用法與此相同？`,
+        options: [
+          `高「山」流水`,
+          `「紅」了櫻桃`,
+          `「綠」草如茵`,
+          `「白」日依山盡`
+        ],
+        answer: 1,
+        explanation: `(B)「紅了櫻桃」的「紅」原為形容詞，在此轉品為動詞，意指「使櫻桃變紅」，與「綠江南岸」完全相同。(A)「山」為名詞；(C)「綠」為形容詞；(D)「白」為形容詞。`
+      },
+      {
+        id: `q21`,
+        num: 21,
+        section: `single`,
+        category: `文學常識`,
+        stem: `關於下列作家與其稱號的配對，何者正確？`,
+        options: [
+          `李白──詩聖`,
+          `杜甫──詩仙`,
+          `王維──詩佛`,
+          `白居易──詩鬼`
+        ],
+        answer: 2,
+        explanation: `(C) 王維信奉佛教，詩風清幽恬淡，後人尊稱「詩佛」。(A) 李白為「詩仙」；(B) 杜甫為「詩聖」；(D) 李賀為「詩鬼」，白居易為「詩魔／詩王」。`
+      },
+      {
+        id: `q22`,
+        num: 22,
+        section: `single`,
+        category: `論語選讀`,
+        stem: `「知之為知之，不知為不知，是知也。」這句《論語》名言告訴我們做學問應有什麼樣的態度？`,
+        options: [
+          `實事求是，不強不知以為知`,
+          `得過且過，不必太過計較`,
+          `驕傲自大，炫耀自己的學識`,
+          `閉門造車，不願與人交流`
+        ],
+        answer: 0,
+        explanation: `(A) 孔子勉勵子路：知道就是知道，不知道就是不知道，這才是真正的智慧（末句「是知也」的「知」通「智」），強調實事求是、不虛偽自欺的求學態度。`
+      },
+      {
+        id: `q23`,
+        num: 23,
+        section: `single`,
+        category: `語境應用`,
+        stem: `下列哪一句話最適合用來安慰考試失利的朋友？`,
+        options: [
+          `驕兵必敗`,
+          `失敗為成功之母`,
+          `少壯不努力，老大徒傷悲`,
+          `物極必反`
+        ],
+        answer: 1,
+        explanation: `(B)「失敗為成功之母」能鼓勵對方從挫折中吸取經驗、重新站起。(A)、(C) 帶有責備意味，不適合用於安慰失利的朋友。`
+      },
+      {
+        id: `q24`,
+        num: 24,
+        section: `single`,
+        category: `論語選讀`,
+        stem: `「三人行，必有我師焉。」這句話的含義與下列何者最相近？`,
+        options: [
+          `處處留心皆學問，每人皆有值得學習之處`,
+          `朋友越多越好，出外靠朋友`,
+          `老師的話一定要全部聽從`,
+          `讀萬卷書不如行萬里路`
+        ],
+        answer: 0,
+        explanation: `(A)「三人行，必有我師焉」意指幾個人同行，其中必定有值得我學習的人（擇其善者而從之，其不善者而改之），強調隨時隨地向他人學習。`
+      },
+      {
+        id: `q25`,
+        num: 25,
+        section: `single`,
+        category: `應用文常識`,
+        stem: `下列書信中的提稱語，何者是用於「平輩」之間？`,
+        options: [`膝下`, `函丈`, `台鑒`, `鈞鑒`],
+        answer: 2,
+        explanation: `(C)「台鑒」（或大鑒、惠鑒、足下）用於平輩或一般社交書信。(A)「膝下」用於父母；(B)「函丈」用於師長；(D)「鈞鑒」用於尊長或長官。`
+      },
+      {
+        id: `q26`,
+        num: 26,
+        section: `reading1`,
+        category: `閱讀題組（一）`,
+        stem: `葉公原本在家裡到處畫龍、刻龍，這表現出他對龍的態度表面上如何？`,
+        options: [`十分恐懼`, `極度喜愛`, `毫不在乎`, `充滿厭惡`],
+        answer: 1,
+        explanation: `(B) 文中提及「他非常喜歡龍。他家裡的柱子、門窗、器皿上，全都雕刻著龍的圖案；牆壁上也畫滿了龍」，表現出他表面上極度喜愛龍。`
+      },
+      {
+        id: `q27`,
+        num: 27,
+        section: `reading1`,
+        category: `閱讀題組（一）`,
+        stem: `當真龍親自前來拜訪葉公時，葉公的反應是什麼？`,
+        options: [
+          `熱情款待，欣喜若狂`,
+          `嚇得臉色發白，落荒而逃`,
+          `拿起武器，與龍搏鬥`,
+          `請求真龍帶他飛上天界`
+        ],
+        answer: 1,
+        explanation: `(B) 原文「葉公看見真龍後，嚇得臉色發白，魂飛魄散，轉身就逃跑，頭也不回」與此選項完全相符。`
+      },
+      {
+        id: `q28`,
+        num: 28,
+        section: `reading1`,
+        category: `閱讀題組（一）`,
+        stem: `根據本文，下列哪一個成語最適合用來形容葉公的行為？`,
+        options: [`畫龍點睛`, `葉公好龍`, `望子成龍`, `龍飛鳳舞`],
+        answer: 1,
+        explanation: `(B) 本篇故事即為成語「葉公好龍」的典故出處，比喻口頭上或表面上愛好某事物，實際上卻並不真正喜歡。`
+      },
+      {
+        id: `q29`,
+        num: 29,
+        section: `reading1`,
+        category: `閱讀題組（一）`,
+        stem: `「葉公好龍」這個故事主要是用來諷刺哪一種人？`,
+        options: [
+          `表面上愛好某事物，實際上卻並不真正了解或害怕面對的人`,
+          `藝術天分極高，擅長繪畫與雕刻的工匠`,
+          `做事半途而廢，沒有恆心與毅力的人`,
+          `喜歡四處吹牛，誇大自己財富的人`
+        ],
+        answer: 0,
+        explanation: `(A) 故事結尾點明「他喜歡的只是那些像龍而不是真龍的圖案罷了」，旨在諷刺名不副實、只做表面工夫卻害怕真實事物的人。`
+      },
+      {
+        id: `q30`,
+        num: 30,
+        section: `reading1`,
+        category: `閱讀題組（一）`,
+        stem: `讀完這則故事，給了我們什麼樣的啟示？`,
+        options: [
+          `學習或喜好事物應真誠務實，不可只重表面形式`,
+          `家裡不可以隨便畫動物的圖案`,
+          `遇到神話動物時要保持禮貌`,
+          `藝術創作應該要追求寫實逼真`
+        ],
+        answer: 0,
+        explanation: `(A) 寓言透過葉公的反差告訴讀者：對事物的追求與學習要真誠務實、深入了解本質，不可徒具形式。`
+      },
+      {
+        id: `q31`,
+        num: 31,
+        section: `reading2`,
+        category: `閱讀題組（二）`,
+        stem: `根據本文，許多人對於「溝通」有什麼常見的誤解？`,
+        options: [
+          `以為溝通就是不斷表達自己的意見`,
+          `以為溝通只需要點頭微笑就夠了`,
+          `以為溝通完全不需要任何語言`,
+          `以為溝通只能用書寫的方式進行`
+        ],
+        answer: 0,
+        explanation: `(A) 第一段明確指出：「許多人以為溝通就是不斷表達自己的意見，卻忘了給對方說話的空間。」`
+      },
+      {
+        id: `q32`,
+        num: 32,
+        section: `reading2`,
+        category: `閱讀題組（二）`,
+        stem: `作者認為「真正的傾聽」除了用耳朵聽，更重要的是什麼？`,
+        options: [
+          `隨時準備好反駁對方的觀點`,
+          `用心感受對方話語背後的情緒與需求`,
+          `把對方說的每一句話都記錄下來`,
+          `立刻幫對方解決所有的困難`
+        ],
+        answer: 1,
+        explanation: `(B) 原文：「真正的傾聽，不只是用耳朵聽見對方說了什麼，更要用心去感受對方話語背後的情緒與需求。」`
+      },
+      {
+        id: `q33`,
+        num: 33,
+        section: `reading2`,
+        category: `閱讀題組（二）`,
+        stem: `在專注傾聽別人說話時，下列哪一種做法是文章中「不建議」的？`,
+        options: [
+          `適時的眼神交流`,
+          `點頭給予回應`,
+          `急著打斷或急於給出建議`,
+          `給對方表達的空間`
+        ],
+        answer: 2,
+        explanation: `(C) 第二段明確寫道：「當我們專注傾聽時，不要急著打斷或急於給出建議，有時對方需要的只是一個能理解他、陪伴他的聽眾。」`
+      },
+      {
+        id: `q34`,
+        num: 34,
+        section: `reading2`,
+        category: `閱讀題組（二）`,
+        stem: `傾聽時適當的回應能帶來什麼樣的效果？`,
+        options: [
+          `讓對方感受到尊重與信任，拉近彼此距離`,
+          `讓自己在辯論中佔據優勢`,
+          `可以快速結束尷尬的對話`,
+          `讓別人覺得自己非常有學問`
+        ],
+        answer: 0,
+        explanation: `(A) 原文：「適時的眼神交流與點頭回應，能讓說話者感受到尊重與信任，進而拉近彼此的距離。」`
+      },
+      {
+        id: `q35`,
+        num: 35,
+        section: `reading2`,
+        category: `閱讀題組（二）`,
+        stem: `下列何者最適合作為這篇文章的標題？`,
+        options: [
+          `說話的藝術與技巧`,
+          `傾聽的力量`,
+          `如何成為演說家`,
+          `避免人際衝突的方法`
+        ],
+        answer: 1,
+        explanation: `(B) 全文圍繞「傾聽」在溝通與人際關係中的核心價值與實踐方法，因此「傾聽的力量」最切合主旨。`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+
+    let appState = {
+      activeTab: `phonetics`,
+      phoneticsFilter: `all`,
+      glossaryFilter: `all`,
+      quizSubView: `all`,
+      phoneticsAnswers: {},
+      glossaryStatus: {},
+      glossaryFlipped: {},
+      quizAnswers: {},
+      wrongBank: [],
+      wrongRetryAnswers: {}
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent resilience if host API is unavailable in local file preview
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeTab: saved.activeTab || `phonetics`,
+              phoneticsFilter: saved.phoneticsFilter || `all`,
+              glossaryFilter: saved.glossaryFilter || `all`,
+              quizSubView: saved.quizSubView || `all`,
+              phoneticsAnswers: saved.phoneticsAnswers || {},
+              glossaryStatus: saved.glossaryStatus || {},
+              glossaryFlipped: saved.glossaryFlipped || {},
+              quizAnswers: saved.quizAnswers || {},
+              wrongBank: Array.isArray(saved.wrongBank) ? saved.wrongBank : [],
+              wrongRetryAnswers: saved.wrongRetryAnswers || {}
+            };
+          }
+        }
+      } catch (err) {
+        // Keep clean default state
+      }
+    }
+
+    // =========================================================================
+    // 3. SVG HELPER TEMPLATES (Pure SVG, no Emoji)
+    // =========================================================================
+
+    function svgCheck() {
+      return `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+    }
+
+    function svgCross() {
+      return `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+    }
+
+    function svgFlip() {
+      return `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`;
+    }
+
+    function svgBook() {
+      return `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+    }
+
+    function svgCheckLg() {
+      return `<svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+    }
+
+    // =========================================================================
+    // 4. RENDERING LOGIC
+    // =========================================================================
+
+    function updateSummaryMetrics() {
+      const phDone = Object.keys(appState.phoneticsAnswers).length;
+      let phScore = 0;
+      let phWrong = 0;
+      PHONETICS_DATA.forEach(function (item) {
+        const chosen = appState.phoneticsAnswers[item.id];
+        if (typeof chosen === `number`) {
+          if (chosen === item.answer) phScore += 1;
+          else phWrong += 1;
+        }
+      });
+
+      let glMastered = 0;
+      let glReview = 0;
+      let glDone = 0;
+      GLOSSARY_DATA.forEach(function (item) {
+        const st = appState.glossaryStatus[item.id];
+        if (st === `mastered`) { glMastered += 1; glDone += 1; }
+        else if (st === `review`) { glReview += 1; glDone += 1; }
+      });
+
+      const qzDone = Object.keys(appState.quizAnswers).length;
+      let qzScore = 0;
+      QUIZ_DATA.forEach(function (item) {
+        const chosen = appState.quizAnswers[item.id];
+        if (typeof chosen === `number` && chosen === item.answer) {
+          qzScore += 2;
+        }
+      });
+
+      const totalDone = phDone + glDone + qzDone;
+      const totalPct = Math.round((totalDone / 55) * 100);
+      const totalScore = phScore + qzScore;
+      const wrongCount = appState.wrongBank.length;
+
+      const elTotalProg = document.getElementById(`stat-total-progress`);
+      if (elTotalProg) elTotalProg.textContent = `${totalDone} / 55`;
+
+      const elTotalPct = document.getElementById(`stat-total-pct`);
+      if (elTotalPct) {
+        elTotalPct.textContent = totalDone === 0 ? `尚未開始作答` : `已完成 ${totalPct}%`;
+      }
+
+      const elTotalScore = document.getElementById(`stat-total-score`);
+      if (elTotalScore) elTotalScore.textContent = `${totalScore} / 80`;
+
+      const elGlMastered = document.getElementById(`stat-glossary-mastered`);
+      if (elGlMastered) elGlMastered.textContent = `${glMastered} / 10`;
+
+      const elWrongCount = document.getElementById(`stat-wrong-count`);
+      if (elWrongCount) elWrongCount.textContent = `${wrongCount} 題`;
+
+      const elWrongNote = document.getElementById(`stat-wrong-note`);
+      if (elWrongNote) {
+        elWrongNote.textContent = wrongCount === 0 ? `單選與閱讀答錯自動收錄` : `點擊「單選與閱讀題組」重練`;
+      }
+
+      const bPh = document.getElementById(`tab-badge-phonetics`);
+      if (bPh) bPh.textContent = `${phDone}/10`;
+      const bGl = document.getElementById(`tab-badge-glossary`);
+      if (bGl) bGl.textContent = `${glMastered}/10`;
+      const bQz = document.getElementById(`tab-badge-quiz`);
+      if (bQz) bQz.textContent = `${qzDone}/35`;
+
+      const phWrongNum = document.getElementById(`ph-wrong-num`);
+      if (phWrongNum) phWrongNum.textContent = String(phWrong);
+      const glReviewNum = document.getElementById(`gl-review-num`);
+      if (glReviewNum) glReviewNum.textContent = String(glReview);
+      const qzWrongNum = document.getElementById(`qz-wrong-num`);
+      if (qzWrongNum) qzWrongNum.textContent = String(wrongCount);
+
+      const phBar = document.getElementById(`ph-progress-bar`);
+      if (phBar) phBar.style.width = `${(phDone / 10) * 100}%`;
+      const glBar = document.getElementById(`gl-progress-bar`);
+      if (glBar) glBar.style.width = `${(glMastered / 10) * 100}%`;
+      const qzBar = document.getElementById(`qz-progress-bar`);
+      if (qzBar) qzBar.style.width = `${(qzDone / 35) * 100}%`;
+    }
+
+    function renderPhonetics() {
+      const container = document.getElementById(`phonetics-container`);
+      if (!container) return;
+
+      const btnAll = document.getElementById(`ph-filter-all`);
+      const btnWrong = document.getElementById(`ph-filter-wrong`);
+      if (btnAll) btnAll.setAttribute(`aria-pressed`, appState.phoneticsFilter === `all` ? `true` : `false`);
+      if (btnWrong) btnWrong.setAttribute(`aria-pressed`, appState.phoneticsFilter === `wrong` ? `true` : `false`);
+
+      const list = PHONETICS_DATA.filter(function (item) {
+        if (appState.phoneticsFilter === `wrong`) {
+          const chosen = appState.phoneticsAnswers[item.id];
+          return typeof chosen === `number` && chosen !== item.answer;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${svgCheckLg()}
+            <p class="empty-title">目前沒有答錯的注音國字題目</p>
+            <p class="empty-desc">所有已作答的字音字形題目皆正確，或請切換回「全部」繼續練習。</p>
+            <button type="button" class="btn btn-primary" onclick="setPhoneticsFilter('all')">顯示全部 10 題</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(function (item) {
+        const chosen = appState.phoneticsAnswers[item.id];
+        const answered = typeof chosen === `number`;
+        const isCorrect = answered && chosen === item.answer;
+
+        const cardCls = answered ? (isCorrect ? `q-card is-correct` : `q-card is-wrong`) : `q-card`;
+        const statusHtml = answered
+          ? (isCorrect
+              ? `<span class="q-status status-ok">${svgCheck()}<span>答對（+1 分）</span></span>`
+              : `<span class="q-status status-err">${svgCross()}<span>答錯・正解為（${LETTERS[item.answer]}）</span></span>`)
+          : `<span class="q-status">1 分</span>`;
+
+        const optionsHtml = item.options.map(function (opt, idx) {
+          let optCls = `opt-btn`;
+          if (answered) {
+            if (idx === item.answer) optCls += ` opt-correct`;
+            else if (idx === chosen) optCls += ` opt-wrong`;
+            else optCls += ` opt-dimmed`;
+          }
+          return `
+            <button type="button" class="${optCls}" ${answered ? `disabled` : ``} onclick="answerPhonetics('${item.id}', ${idx})">
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const explainHtml = answered ? `
+          <div class="explain-box ${isCorrect ? `` : `is-error-box`}">
+            <div class="explain-head">
+              <span>${isCorrect ? `答題正確・標準解析` : `標準答案：（${LETTERS[item.answer]}）${item.options[item.answer]}`}</span>
+              <button type="button" class="mini-btn" onclick="retryPhonetics('${item.id}')">重選此題</button>
+            </div>
+            <p class="explain-body">${item.explanation}</p>
+          </div>
+        ` : ``;
+
+        return `
+          <article class="${cardCls}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-num">第 ${item.num} 題</span>
+                <span class="q-tag">${item.type}</span>
+              </div>
+              ${statusHtml}
+            </div>
+            <p class="q-stem">${item.stem}</p>
+            <div class="options-grid">
+              ${optionsHtml}
+            </div>
+            ${explainHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderGlossary() {
+      const container = document.getElementById(`glossary-container`);
+      if (!container) return;
+
+      const btnAll = document.getElementById(`gl-filter-all`);
+      const btnRev = document.getElementById(`gl-filter-review`);
+      if (btnAll) btnAll.setAttribute(`aria-pressed`, appState.glossaryFilter === `all` ? `true` : `false`);
+      if (btnRev) btnRev.setAttribute(`aria-pressed`, appState.glossaryFilter === `review` ? `true` : `false`);
+
+      const allFlipped = GLOSSARY_DATA.every(function (item) {
+        return Boolean(appState.glossaryFlipped[item.id]);
+      });
+      const flipAllBtn = document.getElementById(`btn-flip-all`);
+      if (flipAllBtn) flipAllBtn.textContent = allFlipped ? `全部收合釋義` : `全部展開釋義`;
+
+      const list = GLOSSARY_DATA.filter(function (item) {
+        if (appState.glossaryFilter === `review`) {
+          return appState.glossaryStatus[item.id] === `review`;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            ${svgCheckLg()}
+            <p class="empty-title">目前沒有標記為「待複習」的注釋</p>
+            <p class="empty-desc">可在注釋卡片下方點擊「待複習」標記需要加強的詞語，或切換檢視全部 10 則注釋。</p>
+            <button type="button" class="btn btn-primary" onclick="setGlossaryFilter('all')">查看全部 10 則注釋</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(function (item) {
+        const isFlipped = Boolean(appState.glossaryFlipped[item.id]);
+        const status = appState.glossaryStatus[item.id] || `unmarked`;
+        const cardCls = status === `mastered` ? `flashcard is-mastered` : (status === `review` ? `flashcard is-review` : `flashcard`);
+        const statusText = status === `mastered` ? `已熟記` : (status === `review` ? `待複習` : `尚未檢核`);
+        const statusCls = status === `mastered` ? `status-pill is-mastered` : (status === `review` ? `status-pill is-review` : `status-pill`);
+
+        const backHtml = isFlipped ? `
+          <div class="card-back-content">
+            <p class="def-text">${item.definition}</p>
+            <p class="def-note">${item.breakdown}</p>
+          </div>
+        ` : ``;
+
+        return `
+          <article class="${cardCls}">
+            <button type="button" class="flashcard-trigger" aria-expanded="${isFlipped ? `true` : `false`}" onclick="toggleGlossaryFlip('${item.id}')">
+              <div class="card-top-row">
+                <span class="card-index">注釋 ${String(item.num).padStart(2, `0`)}</span>
+                <span class="flip-cue">
+                  ${svgFlip()}
+                  <span>${isFlipped ? `點擊收合` : `點擊翻牌`}</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="term-display">${item.term}</h3>
+                <p class="term-zhuyin-hint">${item.zhuyin}</p>
+              </div>
+              ${backHtml}
+            </button>
+            <div class="flashcard-footer">
+              <span class="${statusCls}">${statusText}</span>
+              <div class="check-actions">
+                <button type="button" class="mini-btn ${status === `review` ? `active-review` : ``}" onclick="setGlossaryStatus('${item.id}', 'review')">待複習</button>
+                <button type="button" class="mini-btn ${status === `mastered` ? `active-mastered` : ``}" onclick="setGlossaryStatus('${item.id}', 'mastered')">已熟記</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderSingleQuizCard(item, inWrongMode) {
+      const chosen = inWrongMode ? appState.wrongRetryAnswers[item.id] : appState.quizAnswers[item.id];
+      const answered = typeof chosen === `number`;
+      const isCorrect = answered && chosen === item.answer;
+
+      const cardCls = answered ? (isCorrect ? `q-card is-correct` : `q-card is-wrong`) : `q-card`;
+      const statusHtml = answered
+        ? (isCorrect
+            ? `<span class="q-status status-ok">${svgCheck()}<span>${inWrongMode ? `重練答對` : `答對（+2 分）`}</span></span>`
+            : `<span class="q-status status-err">${svgCross()}<span>答錯・正解為（${LETTERS[item.answer]}）</span></span>`)
+        : `<span class="q-status">${inWrongMode ? `錯題待重練` : `2 分`}</span>`;
+
+      const optionsHtml = item.options.map(function (opt, idx) {
+        let optCls = `opt-btn`;
+        if (answered) {
+          if (idx === item.answer) optCls += ` opt-correct`;
+          else if (idx === chosen) optCls += ` opt-wrong`;
+          else optCls += ` opt-dimmed`;
+        }
+        const clickHandler = inWrongMode
+          ? `answerWrongRetry('${item.id}', ${idx})`
+          : `answerQuiz('${item.id}', ${idx})`;
+        return `
+          <button type="button" class="${optCls}" ${answered ? `disabled` : ``} onclick="${clickHandler}">
+            <span class="opt-letter">${LETTERS[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let passageSnippetHtml = ``;
+      if (inWrongMode && (item.section === `reading1` || item.section === `reading2`)) {
+        const passageObj = PASSAGES_DATA[item.section];
+        if (passageObj) {
+          passageSnippetHtml = `
+            <div class="wrong-context-quote">
+              <strong>${passageObj.title}</strong><br>
+              ${passageObj.text.replace(/\n/g, `<br>`)}
+            </div>
+          `;
+        }
+      }
+
+      let explainHtml = ``;
+      if (answered) {
+        const actionBtn = inWrongMode
+          ? (isCorrect
+              ? `<button type="button" class="mini-btn active-mastered" onclick="removeFromWrongBank('${item.id}')">移出錯題本</button>`
+              : `<button type="button" class="mini-btn" onclick="retryWrongQuestion('${item.id}')">再次重練</button>`)
+          : `<button type="button" class="mini-btn" onclick="retryQuizQuestion('${item.id}')">重選此題</button>`;
+
+        explainHtml = `
+          <div class="explain-box ${isCorrect ? `` : `is-error-box`}">
+            <div class="explain-head">
+              <span>${isCorrect ? `答題正確・詳解` : `標準答案：（${LETTERS[item.answer]}）${item.options[item.answer]}`}</span>
+              ${actionBtn}
+            </div>
+            <p class="explain-body">${item.explanation}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="${cardCls}">
+          <div class="q-header">
+            <div class="q-meta">
+              <span class="q-num">第 ${item.num} 題</span>
+              <span class="q-tag">${item.category}</span>
+            </div>
+            ${statusHtml}
+          </div>
+          ${passageSnippetHtml}
+          <p class="q-stem">${item.stem}</p>
+          <div class="options-grid is-single-col">
+            ${optionsHtml}
+          </div>
+          ${explainHtml}
+        </article>
+      `;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const btnAll = document.getElementById(`qz-view-all`);
+      const btnWrong = document.getElementById(`qz-view-wrong`);
+      const jumpBar = document.getElementById(`quiz-jump-bar`);
+      const inWrongMode = appState.quizSubView === `wrong`;
+
+      if (btnAll) btnAll.setAttribute(`aria-pressed`, inWrongMode ? `false` : `true`);
+      if (btnWrong) btnWrong.setAttribute(`aria-pressed`, inWrongMode ? `true` : `false`);
+      if (jumpBar) jumpBar.style.display = inWrongMode ? `none` : `flex`;
+
+      if (inWrongMode) {
+        const wrongItems = QUIZ_DATA.filter(function (item) {
+          return appState.wrongBank.indexOf(item.id) !== -1;
+        });
+
+        if (wrongItems.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              ${svgCheckLg()}
+              <p class="empty-title">錯題重練區目前沒有待練習題目</p>
+              <p class="empty-desc">在「全部試題 (35)」作答時，第三大題「單選題」或第四大題「閱讀題組」答錯的題目會自動收錄於此。</p>
+              <button type="button" class="btn btn-primary" onclick="setQuizSubView('all')">前往作答全部試題</button>
+            </div>
+          `;
+          return;
+        }
+
+        const headerStrip = `
+          <div class="section-toolbar">
+            <div class="section-intro">
+              <strong>目前收錄 ${wrongItems.length} 題錯題</strong>
+              <span class="section-caption">在此區域重新作答正確後，可點擊「移出錯題本」完成訂正。</span>
+            </div>
+            <button type="button" class="btn" onclick="handleClearWrongBank(this)">清空錯題本</button>
+          </div>
+        `;
+        const cardsHtml = wrongItems.map(function (item) {
+          return renderSingleQuizCard(item, true);
+        }).join(``);
+        container.innerHTML = headerStrip + cardsHtml;
+        return;
+      }
+
+      const singleItems = QUIZ_DATA.filter(function (q) { return q.section === `single`; });
+      const r1Items = QUIZ_DATA.filter(function (q) { return q.section === `reading1`; });
+      const r2Items = QUIZ_DATA.filter(function (q) { return q.section === `reading2`; });
+
+      const singleHtml = `
+        <div id="sec-single" class="passage-group">
+          ${singleItems.map(function (item) { return renderSingleQuizCard(item, false); }).join(``)}
+        </div>
+      `;
+
+      const r1Html = `
+        <div id="sec-reading-1" class="passage-group">
+          <article class="passage-folio">
+            <h3 class="passage-title">${svgBook()}<span>${PASSAGES_DATA.reading1.title}</span></h3>
+            <p class="passage-text">${PASSAGES_DATA.reading1.text.replace(/\n/g, `<br><br>`)}</p>
+          </article>
+          ${r1Items.map(function (item) { return renderSingleQuizCard(item, false); }).join(``)}
+        </div>
+      `;
+
+      const r2Html = `
+        <div id="sec-reading-2" class="passage-group">
+          <article class="passage-folio">
+            <h3 class="passage-title">${svgBook()}<span>${PASSAGES_DATA.reading2.title}</span></h3>
+            <p class="passage-text">${PASSAGES_DATA.reading2.text.replace(/\n/g, `<br><br>`)}</p>
+          </article>
+          ${r2Items.map(function (item) { return renderSingleQuizCard(item, false); }).join(``)}
+        </div>
+      `;
+
+      container.innerHTML = singleHtml + r1Html + r2Html;
+    }
+
+    function renderAll() {
+      updateSummaryMetrics();
+      renderPhonetics();
+      renderGlossary();
+      renderQuiz();
+      applyActiveTabDOM();
+    }
+
+    function applyActiveTabDOM() {
+      const tabs = [`phonetics`, `glossary`, `quiz`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isAct = appState.activeTab === t;
+        if (btn) btn.setAttribute(`aria-selected`, isAct ? `true` : `false`);
+        if (panel) {
+          if (isAct) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. EVENT HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      applyActiveTabDOM();
+      persistState();
+    }
+
+    function setPhoneticsFilter(mode) {
+      appState.phoneticsFilter = mode;
+      renderPhonetics();
+      persistState();
+    }
+
+    function answerPhonetics(id, optIdx) {
+      appState.phoneticsAnswers[id] = optIdx;
+      updateSummaryMetrics();
+      renderPhonetics();
+      persistState();
+    }
+
+    function retryPhonetics(id) {
+      delete appState.phoneticsAnswers[id];
+      updateSummaryMetrics();
+      renderPhonetics();
+      persistState();
+    }
+
+    function setGlossaryFilter(mode) {
+      appState.glossaryFilter = mode;
+      renderGlossary();
+      persistState();
+    }
+
+    function toggleGlossaryFlip(id) {
+      appState.glossaryFlipped[id] = !appState.glossaryFlipped[id];
+      renderGlossary();
+      persistState();
+    }
+
+    function toggleAllGlossaryCards() {
+      const allFlipped = GLOSSARY_DATA.every(function (item) {
+        return Boolean(appState.glossaryFlipped[item.id]);
+      });
+      GLOSSARY_DATA.forEach(function (item) {
+        appState.glossaryFlipped[item.id] = !allFlipped;
+      });
+      renderGlossary();
+      persistState();
+    }
+
+    function setGlossaryStatus(id, status) {
+      if (appState.glossaryStatus[id] === status) {
+        delete appState.glossaryStatus[id];
+      } else {
+        appState.glossaryStatus[id] = status;
+      }
+      updateSummaryMetrics();
+      renderGlossary();
+      persistState();
+    }
+
+    function setQuizSubView(view) {
+      appState.quizSubView = view;
+      renderQuiz();
+      persistState();
+    }
+
+    function jumpToSection(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function answerQuiz(id, optIdx) {
+      appState.quizAnswers[id] = optIdx;
+      const qObj = QUIZ_DATA.find(function (q) { return q.id === id; });
+      if (qObj && optIdx !== qObj.answer) {
+        if (appState.wrongBank.indexOf(id) === -1) {
+          appState.wrongBank.push(id);
+        }
+        delete appState.wrongRetryAnswers[id];
+      }
+      updateSummaryMetrics();
+      renderQuiz();
+      persistState();
+    }
+
+    function retryQuizQuestion(id) {
+      delete appState.quizAnswers[id];
+      updateSummaryMetrics();
+      renderQuiz();
+      persistState();
+    }
+
+    function answerWrongRetry(id, optIdx) {
+      appState.wrongRetryAnswers[id] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function retryWrongQuestion(id) {
+      delete appState.wrongRetryAnswers[id];
+      renderQuiz();
+      persistState();
+    }
+
+    function removeFromWrongBank(id) {
+      appState.wrongBank = appState.wrongBank.filter(function (wid) { return wid !== id; });
+      delete appState.wrongRetryAnswers[id];
+      updateSummaryMetrics();
+      renderQuiz();
+      persistState();
+    }
+
+    // Two-step inline confirmations (never confirm() / alert())
+    function armButton(btn, armedText, defaultText, onConfirmed) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = armedText;
+        window.setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = defaultText;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = defaultText;
+      onConfirmed();
+    }
+
+    function handleResetPhonetics(btn) {
+      armButton(btn, `再按一次確認重做`, `重做本大題`, function () {
+        appState.phoneticsAnswers = {};
+        appState.phoneticsFilter = `all`;
+        renderAll();
+        persistState();
+      });
+    }
+
+    function handleResetGlossary(btn) {
+      armButton(btn, `再按一次確認清除`, `清除檢核`, function () {
+        appState.glossaryStatus = {};
+        appState.glossaryFlipped = {};
+        appState.glossaryFilter = `all`;
+        renderAll();
+        persistState();
+      });
+    }
+
+    function handleResetQuiz(btn) {
+      armButton(btn, `再按一次確認重做`, `重做選擇題`, function () {
+        appState.quizAnswers = {};
+        appState.wrongRetryAnswers = {};
+        renderAll();
+        persistState();
+      });
+    }
+
+    function handleClearWrongBank(btn) {
+      armButton(btn, `再按一次確認清空`, `清空錯題本`, function () {
+        appState.wrongBank = [];
+        appState.wrongRetryAnswers = {};
+        renderAll();
+        persistState();
+      });
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `再按一次清空全部`;
+        window.setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            if (span) span.textContent = `重設全部紀錄`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `重設全部紀錄`;
+      appState = {
+        activeTab: `phonetics`,
+        phoneticsFilter: `all`,
+        glossaryFilter: `all`,
+        quizSubView: `all`,
+        phoneticsAnswers: {},
+        glossaryStatus: {},
+        glossaryFlipped: {},
+        quizAnswers: {},
+        wrongBank: [],
+        wrongRetryAnswers: {}
+      };
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      await loadPersistedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
