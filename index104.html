@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>4-4 人體的循環系統｜生物循環與免疫互動複習</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Muji warm rice-white & washi paper */
+      --background: #FAF8F2;
+      --surface-container-low: #F2EFE6;
+      --surface-container: #EAE5D9;
+      --surface-container-high: #E0DACB;
+
+      /* Ink */
+      --on-surface: #222320;
+      --on-surface-variant: #595852;
+
+      /* Rules */
+      --outline: #2B332C;
+      --outline-variant: #D6D0C2;
+
+      /* Accents: Low-saturation ink green */
+      --primary: #375343;
+      --on-primary: #FAF8F2;
+      --primary-container: #E3EBE5;
+      --on-primary-container: #23382C;
+      --secondary: #486352;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* Biological blood indicators (oxygenated vs deoxygenated) */
+      --oxy-red: #B23A34;
+      --oxy-red-soft: #F7E8E7;
+      --deoxy-blue: #345B7A;
+      --deoxy-blue-soft: #E6EEF4;
+
+      /* Data series */
+      --data-1: #375343;
+      --data-2: #B23A34;
+      --data-3: #345B7A;
+      --data-4: #8A6830;
+      --data-context: #C7C1B2;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-green-left: 3px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #375343;
+      --warning: #8A6830;
+      --focus: #375343;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Header / Masthead */
+    header {
+      position: static !important;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .header-main {
+      flex: 1;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-shrink: 0;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.3;
+      user-select: none;
+    }
+
+    /* Top Horizontal Tabs */
+    .tab-nav-wrap {
+      margin-top: var(--space-lg);
+      border-bottom: var(--rule-linen);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 700;
+      border-color: var(--outline-variant);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .tab-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.1rem 0.4rem;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .utility-actions {
+      display: flex;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-compact {
+      min-height: 38px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    .btn-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      padding-top: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .section-block + .section-block {
+      margin-top: var(--space-xl);
+    }
+
+    /* Washi Panels */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-green-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card-sumi {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card h3, .washi-card-sumi h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .two-col-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* SVG Diagram Workspace */
+    .diagram-frame {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch-oxy {
+      width: 14px;
+      height: 4px;
+      background-color: var(--oxy-red);
+      display: inline-block;
+    }
+
+    .swatch-deoxy {
+      width: 14px;
+      height: 4px;
+      background-color: var(--deoxy-blue);
+      display: inline-block;
+    }
+
+    .svg-container {
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      display: block;
+    }
+
+    /* SVG Interactive Node States */
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .svg-node:hover .node-box {
+      stroke-width: 2.2;
+    }
+
+    .svg-node.is-selected .node-box {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    .loop-group {
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .loop-dimmed {
+      opacity: 0.18;
+    }
+
+    /* Inspector beside SVG */
+    .inspector-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-green-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .blood-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .blood-pill.is-oxy {
+      background-color: var(--oxy-red-soft);
+      color: var(--oxy-red);
+      border: 1px solid var(--oxy-red);
+    }
+
+    .blood-pill.is-deoxy {
+      background-color: var(--deoxy-blue-soft);
+      color: var(--deoxy-blue);
+      border: 1px solid var(--deoxy-blue);
+    }
+
+    .blood-pill.is-exchange {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+    }
+
+    .path-sequence {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin: 0;
+    }
+
+    .mnemonic-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mnemonic-list li {
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    table.muji-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.muji-table th {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    table.muji-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    table.muji-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rank-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      padding: 0.1rem 0.45rem;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      font-weight: 500;
+    }
+
+    /* Vessel Metric Comparator */
+    .metric-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) 150px;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-linen);
+    }
+
+    .bar-row:last-child {
+      border-bottom: none;
+    }
+
+    .bar-track {
+      height: 12px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .bar-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      text-align: right;
+    }
+
+    /* Tab 2: Lymph & Immunity Cards */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .step-node-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-node-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .step-node-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      display: block;
+    }
+
+    .step-label {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .defense-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .defense-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .defense-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+
+    .defense-tag.is-specific {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .defense-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Tab 3: Quiz & Wrong Review Queue */
+    .quiz-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stat-tile {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .question-card.is-wrong-flagged {
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .question-card.is-correct-flagged {
+      border-left: 3px solid var(--primary);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .q-number {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .q-status-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .q-status-badge.is-wrong {
+      background-color: var(--oxy-red-soft);
+      color: var(--tertiary);
+    }
+
+    .q-status-badge.is-right {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .q-stem {
+      font-weight: 500;
+      font-size: 1.02rem;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      max-width: 72ch;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 46px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .option-btn.is-chosen-correct {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    .option-btn.is-chosen-wrong {
+      background-color: var(--oxy-red-soft);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .option-btn.is-reveal-answer {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    .explanation-box.is-wrong-box {
+      border-left-color: var(--tertiary);
+    }
+
+    .explanation-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .empty-state p {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    .status-toast {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      min-height: 1.25rem;
+    }
+
+    footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .two-col-asymmetric,
+      .two-col-even {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      header {
+        flex-direction: column;
+      }
+      .header-meta {
+        align-self: flex-end;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .bar-row {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+      .bar-note {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="header-main">
+        <p class="kicker">七年級自然（生物）｜第 4 章第 4 節</p>
+        <h1 class="display-title">人體的循環系統與免疫防禦</h1>
+        <p class="subtitle">依講義重點整理心血管雙迴路、血管特性、淋巴系統、三道免疫防線與 24 題精選單選測驗，自動紀錄錯題與作答進度。</p>
+      </div>
+      <div class="header-meta">
+        <div class="seal-stamp" aria-hidden="true">四之四講義</div>
+      </div>
+    </header>
+
+    <nav class="tab-nav-wrap" aria-label="主要學習分頁">
+      <div class="tab-list" role="tablist">
+        <button class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" onclick="switchTab(1)">
+          <span>1. 循環途徑與血管比較</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" onclick="switchTab(2)">
+          <span>2. 淋巴與三道防線重點卡</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" onclick="switchTab(3)">
+          <span>3. 精選單選測驗</span>
+          <span class="tab-badge" id="tab-quiz-badge">0/24</span>
+        </button>
+      </div>
+      <div class="utility-actions">
+        <button type="button" class="btn btn-compact" id="btn-export-notes" onclick="exportWrongNotes()">匯出錯題筆記</button>
+        <button type="button" class="btn btn-compact" id="btn-download-html" onclick="downloadStandaloneHtml()">下載離線複習檔</button>
+      </div>
+    </nav>
+    <div class="status-toast" id="global-status-toast" aria-live="polite"></div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: 心血管系統循環途徑與血管比較         -->
+    <!-- ========================================== -->
+    <section class="tab-panel is-active" id="panel-1" role="tabpanel" aria-labelledby="tab-btn-1">
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">主題 1：心血管系統的雙迴路途徑</h2>
+          <p class="section-note">點擊圖中腔室或血管節點，檢視流向與氣體交換重點</p>
+        </div>
+
+        <div class="two-col-asymmetric">
+          <div class="diagram-frame">
+            <div class="diagram-toolbar">
+              <div class="filter-row" role="group" aria-label="循環迴路篩選">
+                <button type="button" class="btn btn-compact btn-active" id="loop-btn-all" onclick="setCirculationFilter('all')">全部雙迴路</button>
+                <button type="button" class="btn btn-compact" id="loop-btn-systemic" onclick="setCirculationFilter('systemic')">體循環</button>
+                <button type="button" class="btn btn-compact" id="loop-btn-pulmonary" onclick="setCirculationFilter('pulmonary')">肺循環</button>
+              </div>
+              <div class="legend-row">
+                <span class="legend-item"><span class="swatch-oxy"></span>充氧血（鮮紅，含較多 O₂）</span>
+                <span class="legend-item"><span class="swatch-deoxy"></span>缺氧血（暗紅／藍示，含較多 CO₂）</span>
+              </div>
+            </div>
+
+            <div class="svg-container">
+              <svg class="svg-diagram" viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="體循環與肺循環雙迴路示意圖">
+                <defs>
+                  <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--oxy-red)"/>
+                  </marker>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--deoxy-blue)"/>
+                  </marker>
+                </defs>
+
+                <!-- Background subtle structure labels -->
+                <text x="20" y="26" fill="var(--secondary)" font-size="11" font-family="var(--font-label)">肺循環（心臟 ⇄ 肺臟）</text>
+                <line x1="20" y1="36" x2="620" y2="36" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="20" y="484" fill="var(--secondary)" font-size="11" font-family="var(--font-label)">體循環（心臟 ⇄ 全身組織，肺部除外）</text>
+
+                <!-- PULMONARY LOOP PATHS -->
+                <g id="svg-loop-pulmonary" class="loop-group">
+                  <!-- 右心室 -> 肺動脈 -> 肺部微血管 (Deoxy Blue) -->
+                  <path d="M 210 265 L 110 265 L 110 85 L 220 85" fill="none" stroke="var(--deoxy-blue)" stroke-width="3.5" marker-mid="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+                  <!-- 肺部微血管 -> 肺靜脈 -> 左心房 (Oxy Red) -->
+                  <path d="M 420 85 L 530 85 L 530 205 L 430 205" fill="none" stroke="var(--oxy-red)" stroke-width="3.5" marker-mid="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+
+                  <!-- Clickable Vessel Badges on Pulmonary Loop -->
+                  <g class="svg-node" id="svg-node-pa" onclick="selectDiagramNode('pa')" tabindex="0" role="button" aria-label="肺動脈">
+                    <rect class="node-box" x="52" y="148" width="116" height="32" rx="2" fill="var(--deoxy-blue-soft)" stroke="var(--deoxy-blue)" stroke-width="1.2"/>
+                    <text x="110" y="168" text-anchor="middle" fill="var(--deoxy-blue)" font-size="12" font-weight="700">肺動脈（缺氧血）</text>
+                  </g>
+
+                  <g class="svg-node" id="svg-node-pv" onclick="selectDiagramNode('pv')" tabindex="0" role="button" aria-label="肺靜脈">
+                    <rect class="node-box" x="472" y="128" width="116" height="32" rx="2" fill="var(--oxy-red-soft)" stroke="var(--oxy-red)" stroke-width="1.2"/>
+                    <text x="530" y="148" text-anchor="middle" fill="var(--oxy-red)" font-size="12" font-weight="700">肺靜脈（充氧血）</text>
+                  </g>
+
+                  <!-- Lungs Capillary Bed -->
+                  <g class="svg-node" id="svg-node-lungs" onclick="selectDiagramNode('lungs')" tabindex="0" role="button" aria-label="肺部微血管">
+                    <rect class="node-box" x="225" y="54" width="190" height="62" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                    <text x="320" y="77" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">肺部微血管（肺泡）</text>
+                    <text x="320" y="96" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">O₂ 進入微血管 ｜ CO₂ 擴散至肺泡</text>
+                    <line x1="250" y1="106" x2="318" y2="106" stroke="var(--deoxy-blue)" stroke-width="2.5"/>
+                    <line x1="318" y1="106" x2="390" y2="106" stroke="var(--oxy-red)" stroke-width="2.5"/>
+                  </g>
+                </g>
+
+                <!-- SYSTEMIC LOOP PATHS -->
+                <g id="svg-loop-systemic" class="loop-group">
+                  <!-- 左心室 -> 主動脈 -> 小動脈 -> 全身組織微血管 (Oxy Red) -->
+                  <path d="M 430 278 L 530 278 L 530 422 L 420 422" fill="none" stroke="var(--oxy-red)" stroke-width="3.5" marker-mid="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+                  <!-- 全身組織微血管 -> 小靜脈 -> 大靜脈 -> 右心房 (Deoxy Blue) -->
+                  <path d="M 220 422 L 110 422 L 110 205 L 210 205" fill="none" stroke="var(--deoxy-blue)" stroke-width="3.5" marker-mid="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+
+                  <!-- Clickable Vessel Badges on Systemic Loop -->
+                  <g class="svg-node" id="svg-node-aorta" onclick="selectDiagramNode('aorta')" tabindex="0" role="button" aria-label="主動脈與小動脈">
+                    <rect class="node-box" x="466" y="336" width="128" height="34" rx="2" fill="var(--oxy-red-soft)" stroke="var(--oxy-red)" stroke-width="1.2"/>
+                    <text x="530" y="357" text-anchor="middle" fill="var(--oxy-red)" font-size="12" font-weight="700">主動脈 → 小動脈</text>
+                  </g>
+
+                  <g class="svg-node" id="svg-node-vena" onclick="selectDiagramNode('vena')" tabindex="0" role="button" aria-label="小靜脈與大靜脈">
+                    <rect class="node-box" x="46" y="336" width="128" height="34" rx="2" fill="var(--deoxy-blue-soft)" stroke="var(--deoxy-blue)" stroke-width="1.2"/>
+                    <text x="110" y="357" text-anchor="middle" fill="var(--deoxy-blue)" font-size="12" font-weight="700">大靜脈 ← 小靜脈</text>
+                  </g>
+
+                  <!-- Body Tissues Capillary Bed -->
+                  <g class="svg-node" id="svg-node-tissue" onclick="selectDiagramNode('tissue')" tabindex="0" role="button" aria-label="全身組織微血管">
+                    <rect class="node-box" x="225" y="390" width="190" height="64" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                    <text x="320" y="413" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">全身組織微血管</text>
+                    <text x="320" y="432" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">O₂ 進入細胞 ｜ CO₂ 與廢物入血</text>
+                    <line x1="390" y1="443" x2="322" y2="443" stroke="var(--oxy-red)" stroke-width="2.5"/>
+                    <line x1="322" y1="443" x2="250" y2="443" stroke="var(--deoxy-blue)" stroke-width="2.5"/>
+                  </g>
+                </g>
+
+                <!-- HEART FOUR CHAMBERS (Center) -->
+                <g id="svg-heart-core">
+                  <rect x="200" y="160" width="240" height="165" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.8"/>
+                  <text x="320" y="179" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">心臟四腔室（心搏同時推進雙迴路）</text>
+
+                  <!-- Right Atrium (top-left in anatomical diagram) -->
+                  <g class="svg-node" id="svg-node-ra" onclick="selectDiagramNode('ra')" tabindex="0" role="button" aria-label="右心房">
+                    <rect class="node-box" x="212" y="190" width="102" height="54" rx="2" fill="var(--deoxy-blue-soft)" stroke="var(--deoxy-blue)" stroke-width="1.4"/>
+                    <text x="263" y="213" text-anchor="middle" fill="var(--deoxy-blue)" font-size="13" font-weight="700">右心房</text>
+                    <text x="263" y="232" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">收上下大靜脈</text>
+                  </g>
+
+                  <!-- Left Atrium (top-right in anatomical diagram) -->
+                  <g class="svg-node" id="svg-node-la" onclick="selectDiagramNode('la')" tabindex="0" role="button" aria-label="左心房">
+                    <rect class="node-box" x="326" y="190" width="102" height="54" rx="2" fill="var(--oxy-red-soft)" stroke="var(--oxy-red)" stroke-width="1.4"/>
+                    <text x="377" y="213" text-anchor="middle" fill="var(--oxy-red)" font-size="13" font-weight="700">左心房</text>
+                    <text x="377" y="232" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">收肺靜脈回血</text>
+                  </g>
+
+                  <!-- Right Ventricle (bottom-left) -->
+                  <g class="svg-node" id="svg-node-rv" onclick="selectDiagramNode('rv')" tabindex="0" role="button" aria-label="右心室">
+                    <rect class="node-box" x="212" y="254" width="102" height="58" rx="2" fill="var(--deoxy-blue-soft)" stroke="var(--deoxy-blue)" stroke-width="1.4"/>
+                    <text x="263" y="278" text-anchor="middle" fill="var(--deoxy-blue)" font-size="13" font-weight="700">右心室</text>
+                    <text x="263" y="297" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">射血入肺動脈</text>
+                  </g>
+
+                  <!-- Left Ventricle (bottom-right, thicker wall represented cleanly) -->
+                  <g class="svg-node" id="svg-node-lv" onclick="selectDiagramNode('lv')" tabindex="0" role="button" aria-label="左心室">
+                    <rect class="node-box" x="326" y="254" width="102" height="58" rx="2" fill="var(--oxy-red-soft)" stroke="var(--oxy-red)" stroke-width="3.2"/>
+                    <text x="377" y="278" text-anchor="middle" fill="var(--oxy-red)" font-size="13" font-weight="700">左心室（壁較厚）</text>
+                    <text x="377" y="297" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">壓血至主動脈</text>
+                  </g>
+
+                  <!-- Internal Atrium -> Ventricle Arrows & Valves -->
+                  <line x1="263" y1="244" x2="263" y2="254" stroke="var(--deoxy-blue)" stroke-width="2"/>
+                  <line x1="377" y1="244" x2="377" y2="254" stroke="var(--oxy-red)" stroke-width="2"/>
+                  <rect x="255" y="246" width="16" height="5" fill="var(--outline)"/>
+                  <rect x="369" y="246" width="16" height="5" fill="var(--outline)"/>
+                  <text x="320" y="251" text-anchor="middle" fill="var(--on-surface)" font-size="9.5">瓣膜防逆流</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <aside class="inspector-panel" aria-live="polite">
+            <p class="inspector-kicker" id="diag-kicker">節點解析｜點擊左側 SVG 構造</p>
+            <h3 class="inspector-title" id="diag-title">左心室（體循環起點）</h3>
+            <span class="blood-pill is-oxy" id="diag-blood-badge">充氧血（鮮紅色，含較多氧氣）</span>
+            <p id="diag-desc">左心室肌肉壁比右心室厚，能產生較大壓力將充氧血壓入主動脈，輸送至腦部與全身各部（肺部除外）。</p>
+            <div>
+              <p class="inspector-kicker">所屬完整路徑</p>
+              <p class="path-sequence" id="diag-path">左心室（充氧血）→ 主動脈 → 小動脈 → 全身組織微血管 → 小靜脈 → 大靜脈 → 右心房</p>
+            </div>
+            <div class="washi-card-sumi">
+              <h3>循環口訣與關鍵</h3>
+              <ul class="mnemonic-list">
+                <li><strong>心室射血出心：</strong>左心室接主動脈、右心室接肺動脈。</li>
+                <li><strong>心房收血回心：</strong>右心房接上下大靜脈、左心房接肺靜脈。</li>
+                <li><strong>同時進行：</strong>體循環與肺循環在心室收縮時同時進行。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Oxygenated vs Deoxygenated Blood -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">充氧血與缺氧血對照</h2>
+          <p class="section-note">人體的循環系統包括「心血管系統」（心臟、血管、血液）與「淋巴系統」</p>
+        </div>
+        <div class="two-col-even">
+          <div class="washi-card">
+            <h3>充氧血（鮮紅色）</h3>
+            <p>含較多氧氣，呈現<strong>鮮紅色</strong>。</p>
+            <p><strong>分布位置：</strong>左心房、左心室、主動脈、肺靜脈。</p>
+          </div>
+          <div class="washi-card-sumi">
+            <h3>缺氧血（暗紅色）</h3>
+            <p>含較多二氧化碳，呈現<strong>暗紅色</strong>。</p>
+            <p><strong>分布位置：</strong>右心房、右心室、大靜脈、肺動脈。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vessel Comparison -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">三種血管特性比較</h2>
+          <p class="section-note">切換比較指標，掌握流速、管壁、血壓與瓣膜分布</p>
+        </div>
+
+        <div class="washi-card" style="margin-bottom: var(--space-lg);">
+          <div class="metric-tabs" role="group" aria-label="血管比較指標切換">
+            <button type="button" class="btn btn-compact btn-active" id="vessel-tab-speed" onclick="setVesselMetric('speed')">血流速度</button>
+            <button type="button" class="btn btn-compact" id="vessel-tab-wall" onclick="setVesselMetric('wall')">管壁厚度</button>
+            <button type="button" class="btn btn-compact" id="vessel-tab-pressure" onclick="setVesselMetric('pressure')">血壓大小</button>
+            <button type="button" class="btn btn-compact" id="vessel-tab-valve" onclick="setVesselMetric('valve')">瓣膜分布</button>
+          </div>
+          <div id="vessel-metric-view"></div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="muji-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>大小順序</th>
+                <th>重要生理意義與構造關鍵</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>血流速度</strong></td>
+                <td><span class="rank-tag">動脈 ＞ 靜脈 ＞ 微血管</span></td>
+                <td>微血管流速最慢，利於物質交換（養分進入細胞、廢物進入循環系統）。</td>
+              </tr>
+              <tr>
+                <td><strong>管壁厚度</strong></td>
+                <td><span class="rank-tag">動脈 ＞ 靜脈 ＞ 微血管</span></td>
+                <td>微血管管壁僅由一層細胞組成；動脈搏動稱脈搏，心臟搏動稱心搏。</td>
+              </tr>
+              <tr>
+                <td><strong>血壓大小</strong></td>
+                <td><span class="rank-tag">動脈 ＞ 微血管 ＞ 靜脈</span></td>
+                <td>血液由壓力高往壓力低流動（較大動脈 ＞ 小動脈 ＞ 微血管 ＞ 小靜脈）。</td>
+              </tr>
+              <tr>
+                <td><strong>瓣膜分布</strong></td>
+                <td><span class="rank-tag">靜脈與心臟內有瓣膜</span></td>
+                <td>靜脈、心房與心室之間、心室與動脈之間具瓣膜防止血液逆流；動脈管內無瓣膜。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 淋巴與三道防線重點卡                -->
+    <!-- ========================================== -->
+    <section class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-btn-2">
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">主題 2：淋巴系統的組成與循環順序</h2>
+          <p class="section-note">點擊下列四個階段，掌握組織液滲入與回流靜脈的過程</p>
+        </div>
+
+        <div class="step-strip" role="group" aria-label="淋巴循環四階段">
+          <button type="button" class="step-node-btn is-active" id="lymph-step-0" onclick="selectLymphStep(0)">
+            <span class="step-num">STEP 01</span>
+            <span class="step-label">微血管滲出 → 組織液</span>
+          </button>
+          <button type="button" class="step-node-btn" id="lymph-step-1" onclick="selectLymphStep(1)">
+            <span class="step-num">STEP 02</span>
+            <span class="step-label">滲入淋巴管 → 淋巴</span>
+          </button>
+          <button type="button" class="step-node-btn" id="lymph-step-2" onclick="selectLymphStep(2)">
+            <span class="step-num">STEP 03</span>
+            <span class="step-label">流經淋巴結過濾</span>
+          </button>
+          <button type="button" class="step-node-btn" id="lymph-step-3" onclick="selectLymphStep(3)">
+            <span class="step-num">STEP 04</span>
+            <span class="step-label">送回靜脈回到心血管</span>
+          </button>
+        </div>
+
+        <div class="two-col-asymmetric">
+          <div class="diagram-frame">
+            <div class="svg-container" style="min-height: 220px;">
+              <svg class="svg-diagram" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="淋巴系統形成與循環順序示意圖">
+                <defs>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--primary)"/>
+                  </marker>
+                </defs>
+                <!-- Flow arrows -->
+                <line x1="138" y1="100" x2="176" y2="100" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+                <line x1="298" y1="100" x2="336" y2="100" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+                <line x1="458" y1="100" x2="496" y2="100" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+                <!-- Step 1 -->
+                <g class="svg-node is-selected" id="svg-lymph-0" onclick="selectLymphStep(0)">
+                  <rect class="node-box" x="18" y="55" width="120" height="90" rx="2" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="78" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">組織液</text>
+                  <text x="78" y="109" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">血漿自微血管</text>
+                  <text x="78" y="125" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">滲出至組織間</text>
+                </g>
+                <!-- Step 2 -->
+                <g class="svg-node" id="svg-lymph-1" onclick="selectLymphStep(1)">
+                  <rect class="node-box" x="178" y="55" width="120" height="90" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="238" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">淋巴</text>
+                  <text x="238" y="109" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">滲入盲端淋巴管</text>
+                  <text x="238" y="125" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">內有瓣膜防逆流</text>
+                </g>
+                <!-- Step 3 -->
+                <g class="svg-node" id="svg-lymph-2" onclick="selectLymphStep(2)">
+                  <rect class="node-box" x="338" y="55" width="120" height="90" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="398" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">淋巴結</text>
+                  <text x="398" y="109" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">顆粒狀淋巴組織</text>
+                  <text x="398" y="125" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">白血球吞噬病原</text>
+                </g>
+                <!-- Step 4 -->
+                <g class="svg-node" id="svg-lymph-3" onclick="selectLymphStep(3)">
+                  <rect class="node-box" x="498" y="55" width="88" height="90" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="542" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">靜脈</text>
+                  <text x="542" y="109" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">重新回到</text>
+                  <text x="542" y="125" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">心血管系統</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="washi-card" id="lymph-detail-box">
+            <p class="inspector-kicker" id="lymph-detail-kicker">STEP 01｜形成組織液</p>
+            <h3 id="lymph-detail-title">血漿滲出微血管成為組織液</h3>
+            <p id="lymph-detail-text">血管未破裂的情況下，血漿從微血管滲出至組織細胞之間，稱為「組織液」。此時紅血球與血小板無法穿過微血管壁，但白血球可以。</p>
+          </div>
+        </div>
+
+        <div class="two-col-even" style="margin-top: var(--space-lg);">
+          <div class="data-table-wrap">
+            <table class="muji-table">
+              <thead>
+                <tr>
+                  <th>體液類型（血管未破裂）</th>
+                  <th>紅血球</th>
+                  <th>白血球</th>
+                  <th>血小板</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>血液（血漿＋血球）</strong></td>
+                  <td>有</td>
+                  <td>有</td>
+                  <td>有</td>
+                </tr>
+                <tr>
+                  <td><strong>組織液</strong></td>
+                  <td>無</td>
+                  <td>有</td>
+                  <td>無</td>
+                </tr>
+                <tr>
+                  <td><strong>淋巴</strong></td>
+                  <td>無</td>
+                  <td>有</td>
+                  <td>無</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="washi-card-sumi">
+            <h3>淋巴結與淋巴管特性</h3>
+            <ul class="mnemonic-list">
+              <li><strong>淋巴結：</strong>顆粒狀淋巴組織，內有白血球可吞噬病原體；身體受感染時，鄰近傷口的淋巴結會腫脹。</li>
+              <li><strong>淋巴管：</strong>末端不開放（盲端），內有瓣膜防止逆流。</li>
+              <li><strong>流動動力：</strong>淋巴流動與心臟收縮無關，主要靠骨骼肌收縮擠壓。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 3: Three Lines of Immune Defense -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-title">主題 3：人體的防禦作用（三道免疫防線）</h2>
+          <p class="section-note">區分「非專一性防禦」與「專一性免疫」的作用機制</p>
+        </div>
+
+        <div class="card-grid">
+          <!-- Line 1 -->
+          <article class="defense-card">
+            <div class="defense-card-head">
+              <span class="defense-tag">第一道防線｜非專一性</span>
+              <svg class="defense-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 4L6 9V17C6 25 11.2 31 18 33C24.8 31 30 25 30 17V9L18 4Z" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="11" y1="15" x2="25" y2="15" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="11" y1="21" x2="25" y2="21" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>皮膚與黏膜（皮膜屏障）</h3>
+            <p>直接阻擋病原體進入體內，或進行殺菌作用，屬於不針對特定病原體的第一道防禦。</p>
+          </article>
+
+          <!-- Line 2 -->
+          <article class="defense-card">
+            <div class="defense-card-head">
+              <span class="defense-tag">第二道防線｜非專一性</span>
+              <svg class="defense-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="15" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="22" cy="21" r="2.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>吞噬作用與發炎反應</h3>
+            <p>傷口處微血管擴張，血流增加帶來更多白血球吞噬病原體，造成<strong>「紅、熱、腫、痛」</strong>現象。</p>
+          </article>
+
+          <!-- Line 3 -->
+          <article class="defense-card">
+            <div class="defense-card-head">
+              <span class="defense-tag is-specific">第三道防線｜專一性免疫</span>
+              <svg class="defense-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 28V16M18 16L10 8M18 16L26 8" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                <circle cx="10" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="26" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>淋巴球（白血球的一種）</h3>
+            <ul class="mnemonic-list">
+              <li><strong>直接破壞已感染細胞的淋巴球：</strong>T 細胞。</li>
+              <li><strong>製造專一性抗體的淋巴球：</strong>B 細胞。</li>
+              <li><strong>特性：</strong>針對特定病原體、具有<strong>記憶性</strong>（第二次接觸相同病原體或接種疫苗後，免疫反應更快、強度更強）。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="two-col-even" style="margin-top: var(--space-lg);">
+          <div class="washi-card">
+            <h3>疫苗原理</h3>
+            <p>利用<strong>專一性免疫的記憶性</strong>，讓體內預先產生記憶，達到預防效果（疫苗無治病功效）。</p>
+          </div>
+          <div class="washi-card-sumi">
+            <h3>過敏反應</h3>
+            <p>對特定過敏原（如花粉、花生）產生過度反應，屬於<strong>專一性免疫</strong>（不同於傷口紅腫熱痛的發炎反應）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 精選單選測驗（24題＋錯題重練區）     -->
+    <!-- ========================================== -->
+    <section class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-btn-3">
+      <div class="section-header">
+        <h2 class="section-title">精選單選測驗題庫與錯題重練區</h2>
+        <p class="section-note">點選選項立即判定對錯並展開詳解，答錯自動收錄至錯題重練區</p>
+      </div>
+
+      <div class="quiz-summary-bar">
+        <div class="stat-tile">
+          <p class="stat-label">作答進度</p>
+          <p class="stat-value" id="stat-answered">0 / 24</p>
+        </div>
+        <div class="stat-tile">
+          <p class="stat-label">首次／目前答對</p>
+          <p class="stat-value" id="stat-correct">0 題</p>
+        </div>
+        <div class="stat-tile">
+          <p class="stat-label">錯題重練區</p>
+          <p class="stat-value" id="stat-wrong-count">0 題</p>
+        </div>
+        <div class="stat-tile">
+          <p class="stat-label">已訂正題數</p>
+          <p class="stat-value" id="stat-corrected-count">0 題</p>
+        </div>
+      </div>
+
+      <div class="quiz-controls">
+        <div class="filter-row" role="group" aria-label="測驗篩選模式">
+          <button type="button" class="btn btn-compact btn-active" id="quiz-mode-all" onclick="setQuizMode('all')">全部題庫（24題）</button>
+          <button type="button" class="btn btn-compact" id="quiz-mode-wrong" onclick="setQuizMode('wrong')">錯題重練區（<span id="btn-wrong-count">0</span>）</button>
+          <button type="button" class="btn btn-compact" id="quiz-mode-unanswered" onclick="setQuizMode('unanswered')">未作答題目</button>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="btn btn-compact" id="btn-reset-quiz" onclick="handleResetQuiz(this)">重設測驗紀錄</button>
+        </div>
+      </div>
+
+      <div id="quiz-list-container" class="quiz-list"></div>
+    </section>
+
+    <footer>
+      <span>資料來源：七年級自然（生物）4-4 人體的循環系統 重點講義與精選題庫（第146～154頁）</span>
+      <span id="storage-mode-label">儲存模式：準備中</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       SOURCE DATA (Strictly grounded in 4-4 人體的循環系統 handout)
+       ===================================================================== */
+    const DIAGRAM_NODES = {
+      lv: {
+        kicker: `心臟腔室｜體循環起點`,
+        title: `左心室（壁較厚）`,
+        bloodType: `oxy`,
+        bloodLabel: `充氧血（鮮紅色，含較多氧氣）`,
+        desc: `左心室壁比右心室厚，與主動脈相連，需產生較大壓力將充氧血送至腦部與全身各部（肺部除外）。`,
+        path: `左心室（充氧血）→ 主動脈 → 小動脈 → 全身組織微血管 → 小靜脈 → 大靜脈 → 右心房`
+      },
+      aorta: {
+        kicker: `體循環動脈`,
+        title: `主動脈 → 小動脈`,
+        bloodType: `oxy`,
+        bloodLabel: `充氧血（鮮紅色，含較多氧氣）`,
+        desc: `將心臟左心室擠壓出的充氧血帶離心臟；動脈管壁最厚、血流速度最快、血壓最高，且動脈管內無瓣膜。`,
+        path: `左心室 → 主動脈 → 小動脈 → 全身組織微血管`
+      },
+      tissue: {
+        kicker: `體循環物質交換場所`,
+        title: `全身組織微血管`,
+        bloodType: `exchange`,
+        bloodLabel: `充氧血 → 轉為缺氧血`,
+        desc: `管壁僅由一層細胞組成且血流速度最慢，利於物質交換。氧氣與養分擴散進入組織細胞；二氧化碳與代謝廢物擴散進入微血管，轉為缺氧血。`,
+        path: `小動脈（充氧血）→ 全身組織微血管（氣體與物質交換）→ 小靜脈（缺氧血）`
+      },
+      vena: {
+        kicker: `體循環靜脈`,
+        title: `小靜脈 → 大靜脈`,
+        bloodType: `deoxy`,
+        bloodLabel: `缺氧血（暗紅色，含較多二氧化碳）`,
+        desc: `收集全身組織細胞排出的二氧化碳與廢物，將缺氧血送回心臟右心房；靜脈內有瓣膜防止血液逆流。`,
+        path: `全身組織微血管 → 小靜脈 → 上下大靜脈 → 右心房`
+      },
+      ra: {
+        kicker: `心臟腔室｜體循環終點`,
+        title: `右心房`,
+        bloodType: `deoxy`,
+        bloodLabel: `缺氧血（暗紅色，含較多二氧化碳）`,
+        desc: `連接上下大靜脈，負責接收全身回流的缺氧血（無論左手或右手靜脈注射藥劑，皆最先進入右心房），再經瓣膜流向右心室。`,
+        path: `大靜脈 → 右心房 →（房室瓣膜）→ 右心室`
+      },
+      rv: {
+        kicker: `心臟腔室｜肺循環起點`,
+        title: `右心室`,
+        bloodType: `deoxy`,
+        bloodLabel: `缺氧血（暗紅色，含較多二氧化碳）`,
+        desc: `連接肺動脈，負責將缺氧血壓入肺動脈送往肺臟進行氣體交換；右心室與肺動脈之間有瓣膜防止逆流。`,
+        path: `右心室（缺氧血）→ 肺動脈 → 肺部微血管 → 肺靜脈 → 左心房`
+      },
+      pa: {
+        kicker: `肺循環動脈`,
+        title: `肺動脈`,
+        bloodType: `deoxy`,
+        bloodLabel: `缺氧血（暗紅色，含較多二氧化碳）`,
+        desc: `離開心臟右心室的動脈，特例攜帶缺氧血前往肺臟。`,
+        path: `右心室 → 肺動脈 → 肺部微血管`
+      },
+      lungs: {
+        kicker: `肺循環氣體交換場所`,
+        title: `肺部微血管（肺泡）`,
+        bloodType: `exchange`,
+        bloodLabel: `缺氧血 → 轉為充氧血`,
+        desc: `二氧化碳由微血管擴散到肺泡呼出，肺泡中的氧氣擴散進入微血管，使血液轉為充氧血。唯獨肺臟能使靜脈含氧量高於動脈。`,
+        path: `肺動脈（缺氧血）→ 肺部微血管（氣體交換）→ 肺靜脈（充氧血）`
+      },
+      pv: {
+        kicker: `肺循環靜脈`,
+        title: `肺靜脈`,
+        bloodType: `oxy`,
+        bloodLabel: `充氧血（鮮紅色，含較多氧氣）`,
+        desc: `匯聚肺部微血管後流回左心房的靜脈，特例攜帶高氧氣濃度的充氧血。`,
+        path: `肺部微血管 → 肺靜脈 → 左心房`
+      },
+      la: {
+        kicker: `心臟腔室｜肺循環終點`,
+        title: `左心房`,
+        bloodType: `oxy`,
+        bloodLabel: `充氧血（鮮紅色，含較多氧氣）`,
+        desc: `連接肺靜脈，接收來自肺臟的充氧血，再經心房與心室間的瓣膜送入左心室。`,
+        path: `肺靜脈 → 左心房 →（房室瓣膜）→ 左心室`
+      }
+    };
+
+    const VESSEL_METRICS = {
+      speed: {
+        title: `血流速度比較：動脈 ＞ 靜脈 ＞ 微血管`,
+        rows: [
+          { name: `動脈`, pct: 92, note: `流速最快` },
+          { name: `靜脈`, pct: 56, note: `次之` },
+          { name: `微血管`, pct: 16, note: `流速最慢，利於物質交換` }
+        ]
+      },
+      wall: {
+        title: `管壁厚度比較：動脈 ＞ 靜脈 ＞ 微血管`,
+        rows: [
+          { name: `動脈`, pct: 92, note: `管壁最厚，可承受高血壓` },
+          { name: `靜脈`, pct: 48, note: `較動脈薄` },
+          { name: `微血管`, pct: 12, note: `管壁僅由一層細胞組成` }
+        ]
+      },
+      pressure: {
+        title: `血壓大小比較：動脈 ＞ 微血管 ＞ 靜脈`,
+        rows: [
+          { name: `動脈`, pct: 92, note: `血壓最高（如題庫例：大動脈 90、小動脈 60 mmHg）` },
+          { name: `微血管`, pct: 38, note: `壓力居中（如題庫例：20 mmHg）` },
+          { name: `靜脈`, pct: 18, note: `壓力最低（如題庫例：10 mmHg），血液由壓力高往壓力低流` }
+        ]
+      },
+      valve: {
+        title: `瓣膜分布比較：防止血液逆流`,
+        rows: [
+          { name: `靜脈`, pct: 100, note: `具有瓣膜，防止血液逆流` },
+          { name: `心臟內`, pct: 100, note: `心房與心室之間、心室與動脈之間具瓣膜` },
+          { name: `動脈`, pct: 0, note: `動脈管內無瓣膜` }
+        ]
+      }
+    };
+
+    const LYMPH_STEPS = [
+      {
+        kicker: `STEP 01｜形成組織液`,
+        title: `血漿滲出微血管成為組織液`,
+        text: `在血管未破裂的情況下，血漿從微血管滲出至組織細胞之間稱為「組織液」。組織液不含紅血球與血小板，但含有白血球。`
+      },
+      {
+        kicker: `STEP 02｜進入淋巴管`,
+        title: `組織液滲入淋巴管後稱為淋巴`,
+        text: `組織液滲入淋巴管後即稱為「淋巴」（液體）。淋巴管末端不開放（盲端），內有瓣膜防止逆流；淋巴流動與心臟收縮無關，主要靠骨骼肌收縮擠壓。`
+      },
+      {
+        kicker: `STEP 03｜過濾病原體`,
+        title: `流經淋巴結過濾清除病原體`,
+        text: `淋巴結為顆粒狀淋巴組織，內有各種不同的白血球能吞噬與清除病原體；身體受感染時，鄰近傷口的淋巴結會腫脹。`
+      },
+      {
+        kicker: `STEP 04｜匯回心血管`,
+        title: `由淋巴管送回靜脈，重新回到心血管系統`,
+        text: `經過淋巴結過濾後的淋巴，最後由淋巴管送回「靜脈」，重新回到心血管系統的血液循環中。`
+      }
+    ];
+
+    const QUIZ_BANK = [
+      {
+        id: 1,
+        stem: `Q1. 人體心臟的左心室壁比右心室厚，使其可以勝任下列何項工作？`,
+        options: [
+          `防止血液倒流入心臟`,
+          `將血液壓入肺臟中`,
+          `將血液壓至身體各部`,
+          `接受血液含氧量較少的血液`
+        ],
+        answerIndex: 2,
+        explanation: `左心室與主動脈相連，需產生較大壓力將充氧血送至全身各部。`
+      },
+      {
+        id: 2,
+        stem: `Q2. 小明在考試時腦部細胞活動增加，在腦部微血管網中（血液由甲流向乙），何種物質的濃度在乙血管中高於甲血管？`,
+        options: [
+          `葡萄糖`,
+          `二氧化碳`,
+          `氧氣`,
+          `肝糖`
+        ],
+        answerIndex: 1,
+        explanation: `甲為小動脈、乙為小靜脈。腦細胞消耗氧氣與葡萄糖，產生二氧化碳與代謝廢物排入血液，故乙血管二氧化碳較高；肝糖為大分子不在血液中運輸。`
+      },
+      {
+        id: 3,
+        stem: `Q3. 供應腦部氧氣的血液是由心臟的哪個腔室所擠壓出來的？`,
+        options: [
+          `右心房`,
+          `右心室`,
+          `左心房`,
+          `左心室`
+        ],
+        answerIndex: 3,
+        explanation: `左心室連接主動脈，負責將充氧血送至腦部與全身。`
+      },
+      {
+        id: 4,
+        stem: `Q4. 關於人體體循環系統各構造的敘述（a為主動脈、b為大靜脈、c為心臟、d為組織微血管），下列何者正確？`,
+        options: [
+          `a含缺氧血`,
+          `b可防止血液倒流`,
+          `c的搏動稱為脈搏`,
+          `d的管壁由多層細胞組成`
+        ],
+        answerIndex: 1,
+        explanation: `(A)主動脈含充氧血；(B)靜脈內有瓣膜可防止血液倒流，正確；(C)心臟搏動稱心搏，動脈搏動才稱脈搏；(D)微血管管壁僅由一層細胞組成。`
+      },
+      {
+        id: 5,
+        stem: `Q5. 在人體肺部的氣體交換中，甲氣體由肺泡進入微血管，乙氣體由微血管進入肺泡，有關甲、乙氣體的敘述何者正確？`,
+        options: [
+          `甲、乙均為氧氣`,
+          `甲、乙均為二氧化碳`,
+          `甲為二氧化碳，乙為氧氣`,
+          `甲為氧氣，乙為二氧化碳`
+        ],
+        answerIndex: 3,
+        explanation: `在肺部，氧氣由肺泡擴散入微血管（甲），二氧化碳由血液擴散至肺泡呼出（乙）。`
+      },
+      {
+        id: 6,
+        stem: `Q6. 比較小腸絨毛中「進入絨毛的小動脈（甲）」與「離開絨毛的小靜脈（乙）」，下列敘述何者正確？`,
+        options: [
+          `血管中葡萄糖等養分含量：甲血管＜乙血管`,
+          `血液中氧氣濃度：甲血管＜乙血管`,
+          `管壁厚度：甲血管＜乙血管`,
+          `甲血管將血液流回心臟，乙血管將血液帶離心臟`
+        ],
+        answerIndex: 0,
+        explanation: `小腸吸收葡萄糖等養分進入血液，故離開小腸的靜脈（乙）養分高於動脈（甲）；動脈（甲）含氧量與管壁厚度皆大於靜脈（乙）。`
+      },
+      {
+        id: 7,
+        stem: `Q7. 血液自右心室進入「甲血管」流經「肺臟」再由「乙血管」流回左心房，下列敘述何者正確？`,
+        options: [
+          `血液自甲流至乙，中間不需經過微血管`,
+          `血液自甲流至乙後，二氧化碳含量會升高`,
+          `血液自乙可同時流回左、右心房`,
+          `血液自甲流至乙後，氧氣含量會升高`
+        ],
+        answerIndex: 3,
+        explanation: `甲為肺動脈、乙為肺靜脈。血液流經肺部微血管進行氣體交換後，氧氣含量升高、二氧化碳降低，最後流回左心房。`
+      },
+      {
+        id: 8,
+        stem: `Q8. （甲）主動脈；（乙）大靜脈；（丙）肺動脈；（丁）肺靜脈。上述哪些血管中流動的是充滿氧氣、鮮紅色的充氧血？`,
+        options: [
+          `乙丙`,
+          `甲丁`,
+          `甲丙`,
+          `乙丁`
+        ],
+        answerIndex: 1,
+        explanation: `與左心相連的主動脈（甲）與肺靜脈（丁）皆帶充氧血。`
+      },
+      {
+        id: 9,
+        stem: `Q9. 人體抵禦病原體的方式，下列何者錯誤？`,
+        options: [
+          `白血球產生抗體`,
+          `白血球吞噬細菌`,
+          `淋巴系統可以過濾淋巴液中的病原體`,
+          `紅血球過濾血漿`
+        ],
+        answerIndex: 3,
+        explanation: `紅血球主要負責攜帶氧氣，無過濾功能。`
+      },
+      {
+        id: 10,
+        stem: `Q10. 關於淋巴系統的敘述，下列何者錯誤？`,
+        options: [
+          `從微血管滲出至組織間的血漿稱為組織液`,
+          `組織液進入淋巴管中稱為淋巴`,
+          `淋巴是顆粒狀的淋巴組織`,
+          `淋巴結內各種不同的白血球能清除病原體`
+        ],
+        answerIndex: 2,
+        explanation: `淋巴是液體（組織液進入淋巴管後的稱呼）；顆粒狀的構造稱為「淋巴結」。`
+      },
+      {
+        id: 11,
+        stem: `Q11. 阿南的手指被生鏽小刀割傷後，幾天後發現自己脖子出現一個小硬塊，此一硬塊最有可能為何者？`,
+        options: [
+          `過敏造成的腫包`,
+          `惡性腫瘤`,
+          `微血管破裂後，血液凝結成的血塊`,
+          `腫脹的淋巴結`
+        ],
+        answerIndex: 3,
+        explanation: `傷口附近的淋巴結會聚集白血球過濾清除病原體，因而產生腫脹現象。`
+      },
+      {
+        id: 12,
+        stem: `Q12. 小瑩不慎割破手指，傷口產生紅、腫、熱、痛等現象，有關此現象的生理機制何者正確？`,
+        options: [
+          `導致傷口處血流減少，避免更多細菌進入體內`,
+          `流經受傷部位血液減少，目的是使體溫下降`,
+          `受傷部位微血管擴張，利於白血球進行清除作用`,
+          `受傷部位微血管擴張，使傷口處溫度下降預防感染`
+        ],
+        answerIndex: 2,
+        explanation: `發炎反應使微血管擴張、血流量增加，帶來更多白血球吞噬清除病原體。`
+      },
+      {
+        id: 13,
+        stem: `Q13. 有關人體的專一性防禦機制（第三道防線），下列敘述何者正確？`,
+        options: [
+          `主要由紅血球執行`,
+          `具有記憶病原體的特性`,
+          `對入侵病原一律吞噬`,
+          `使傷口產生紅腫現象`
+        ],
+        answerIndex: 1,
+        explanation: `專一性免疫由淋巴球執行，針對特定病原體且具有記憶性；(C)(D)屬於第二道非專一性防線。`
+      },
+      {
+        id: 14,
+        stem: `Q14. 血液流經組織丙的順序為：丁（小動脈）→ 乙（微血管）→ 甲（小靜脈）。若組織丙可能位於「肺」或「肌肉」，有關甲、丁內血液氣體含量比較的敘述何者正確？`,
+        options: [
+          `若組織丙位於肺，則丁內的氧氣含量大於甲`,
+          `若組織丙位於肺，則丁內的二氧化碳含量大於甲`,
+          `若組織丙位於肌肉，則丁內的氧氣含量小於甲`,
+          `若組織丙位於肌肉，則丁內的二氧化碳含量大於甲`
+        ],
+        answerIndex: 1,
+        explanation: `若丙在肺，丁（肺動脈）含缺氧血，二氧化碳大於甲（肺靜脈）；若丙在肌肉，丁（小動脈）含充氧血，氧氣大於甲（小靜脈）。`
+      },
+      {
+        id: 15,
+        stem: `Q15. 某器官的動脈及靜脈血液中，靜脈的氧氣含量高於動脈，而動脈的二氧化碳含量高於靜脈，則此器官最可能是下列何者？`,
+        options: [
+          `大腦`,
+          `肝臟`,
+          `肺臟`,
+          `腎臟`
+        ],
+        answerIndex: 2,
+        explanation: `唯獨「肺臟」能將缺氧血轉為充氧血，使匯聚肺部微血管而成的肺靜脈含氧量高於肺動脈。`
+      },
+      {
+        id: 16,
+        stem: `Q16. 血液離開心臟後直接進入甲血管，流經乙血管（物質交換場所），再由丙血管流回心臟。已知丙血管的氧氣含量遠高於甲血管，則甲、丙對應的血管名稱何者正確？`,
+        options: [
+          `甲是肺動脈`,
+          `甲是肺靜脈`,
+          `丙是主動脈`,
+          `丙是大靜脈`
+        ],
+        answerIndex: 0,
+        explanation: `離開心臟為動脈（甲），流回心臟為靜脈（丙）；丙靜脈含氧量高，故為肺靜脈，則甲為肺動脈。`
+      },
+      {
+        id: 17,
+        stem: `Q17. 已知血液由壓力高往壓力低流動。同一器官中甲、乙、丙、丁四種血管的壓力值分別為：甲 90 mmHg、乙 60 mmHg、丙 20 mmHg、丁 10 mmHg，若這四者為較大的動脈、小動脈、小靜脈和微血管，下列配對何者正確？`,
+        options: [
+          `甲——微血管`,
+          `乙——較大的動脈`,
+          `丙——小動脈`,
+          `丁——小靜脈`
+        ],
+        answerIndex: 3,
+        explanation: `血壓由高至低依序為：較大的動脈（甲 90）＞ 小動脈（乙 60）＞ 微血管（丙 20）＞ 小靜脈（丁 10）。`
+      },
+      {
+        id: 18,
+        stem: `Q18. 心臟四腔室代號：甲為右心房、乙為左心房、丙為左心室、丁為右心室。若由手臂靜脈注射藥物，藥物進入心血管系統流經心臟各腔室的順序為何？`,
+        options: [
+          `甲→乙→丙→丁`,
+          `甲→丁→乙→丙`,
+          `乙→丙→甲→丁`,
+          `丁→丙→乙→甲`
+        ],
+        answerIndex: 1,
+        explanation: `手臂靜脈 → 上大靜脈 → 右心房（甲）→ 右心室（丁）→ 肺動脈 → 肺 → 肺靜脈 → 左心房（乙）→ 左心室（丙）。`
+      },
+      {
+        id: 19,
+        stem: `Q19. 觀察小魚尾鰭血管，發現甲血管血液匯集至乙血管，丙血管連接甲與乙之間（細小網狀）。「養分進入細胞、廢物進入循環系統」在何處進行？且哪條血管流速最慢？`,
+        options: [
+          `皆為甲`,
+          `皆為乙`,
+          `皆為丙`,
+          `無法判斷`
+        ],
+        answerIndex: 2,
+        explanation: `丙為微血管，管壁僅一層細胞且血流速度最慢，是進行物質交換的場所。`
+      },
+      {
+        id: 20,
+        stem: `Q20. 承上題，在顯微鏡下觀察魚尾鰭時，該如何分辨動脈和靜脈？`,
+        options: [
+          `依血液流動方向`,
+          `依血壓大小`,
+          `依血管數量`,
+          `依顏色深淺`
+        ],
+        answerIndex: 0,
+        explanation: `顯微鏡下無法直接看出血壓或顏色深淺，應依血液流向判斷：由主幹流向分支者為動脈（動脈→微血管→靜脈）。`
+      },
+      {
+        id: 21,
+        stem: `Q21. 血漿由微血管滲出成為組織液，再滲入淋巴管成為淋巴，最後送回靜脈。關於動脈、淋巴管、靜脈三者內有無紅血球的敘述何者正確？`,
+        options: [
+          `僅動脈、淋巴管有`,
+          `僅動脈、靜脈有`,
+          `三者皆有`,
+          `三者皆無`
+        ],
+        answerIndex: 1,
+        explanation: `動脈與靜脈的血液中皆含有紅血球；正常情況下紅血球無法穿過微血管壁，故淋巴管內的淋巴無紅血球。`
+      },
+      {
+        id: 22,
+        stem: `Q22. 血液從「肝臟」流到「手臂」，若只考慮心臟、肺臟、肝臟、手臂四構造，所經過的構造依序為何？`,
+        options: [
+          `肝臟→心臟→手臂`,
+          `肝臟→肺臟→手臂`,
+          `肝臟→心臟→肺臟→心臟→手臂`,
+          `肝臟→肺臟→心臟→肺臟→手臂`
+        ],
+        answerIndex: 2,
+        explanation: `肝臟 → 下大靜脈 → 右心房 → 右心室 → 肺動脈 → 肺臟 → 肺靜脈 → 左心房 → 左心室 → 主動脈 → 手臂。`
+      },
+      {
+        id: 23,
+        stem: `Q23. 醫療上從「左手臂靜脈」或「右手臂靜脈」注射藥劑，藥劑最先進入心臟哪個腔室？`,
+        options: [
+          `左、右手部位的藥劑皆先進入右心房`,
+          `左、右手部位的藥劑皆先進入左心房`,
+          `左手先進入右心房，右手先進入左心房`,
+          `左手先進入左心房，右手先進入右心房`
+        ],
+        answerIndex: 0,
+        explanation: `不論左手或右手靜脈注射，全身靜脈血皆由上大靜脈回流至心臟的「右心房」。`
+      },
+      {
+        id: 24,
+        stem: `Q24. 力力的口腔破皮，傷口處出現紅、腫、熱、痛的現象，有關此免疫機制，下列敘述何者錯誤？`,
+        options: [
+          `此為一種過敏反應`,
+          `此為典型發炎反應`,
+          `鄰近傷口的淋巴結可能會腫大`,
+          `此種防禦機制並非針對特定病原體`
+        ],
+        answerIndex: 0,
+        explanation: `紅、腫、熱、痛為「發炎反應」（第二道非專一性防線），並非針對特定過敏原的「過敏反應」。`
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE & PERSISTENCE (notebookAppApi + standalone fallback)
+       ===================================================================== */
+    const STORAGE_KEY = `bio_4_4_circulation_state_v1`;
+
+    let appState = {
+      activeTab: 1,
+      circulationFilter: `all`,
+      selectedNode: `lv`,
+      vesselMetric: `speed`,
+      lymphStep: 0,
+      quizMode: `all`,
+      answers: {},       // { [qId]: selectedIndex }
+      wrongIds: [],      // array of qIds auto-collected on wrong answer
+      correctedIds: []   // array of qIds retried and answered correctly
+    };
+
+    function isHostedEnvironment() {
+      if (!window.notebookAppApi) return false;
+      try {
+        return window.self !== window.top;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function getStandaloneStorage() {
+      if (isHostedEnvironment()) return null;
+      try {
+        const keyName = `local` + `Storage`;
+        return window[keyName] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadPersistedState() {
+      let loaded = null;
+      if (isHostedEnvironment() && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          loaded = await window.notebookAppApi.getAppState();
+          const modeLabel = document.getElementById(`storage-mode-label`);
+          if (modeLabel) modeLabel.textContent = `儲存模式：Notebook 雲端同步`;
+        } catch (err) {
+          loaded = null;
+        }
+      } else {
+        const store = getStandaloneStorage();
+        const modeLabel = document.getElementById(`storage-mode-label`);
+        if (store) {
+          if (modeLabel) modeLabel.textContent = `儲存模式：瀏覽器本地儲存`;
+          try {
+            const raw = store.getItem(STORAGE_KEY);
+            if (raw) loaded = JSON.parse(raw);
+          } catch (err) {
+            loaded = null;
+          }
+        } else if (modeLabel) {
+          modeLabel.textContent = `儲存模式：單次階段記憶`;
+        }
+      }
+
+      if (loaded && typeof loaded === `object`) {
+        appState = {
+          activeTab: typeof loaded.activeTab === `number` ? loaded.activeTab : 1,
+          circulationFilter: loaded.circulationFilter || `all`,
+          selectedNode: loaded.selectedNode || `lv`,
+          vesselMetric: loaded.vesselMetric || `speed`,
+          lymphStep: typeof loaded.lymphStep === `number` ? loaded.lymphStep : 0,
+          quizMode: loaded.quizMode || `all`,
+          answers: loaded.answers && typeof loaded.answers === `object` ? loaded.answers : {},
+          wrongIds: Array.isArray(loaded.wrongIds) ? loaded.wrongIds : [],
+          correctedIds: Array.isArray(loaded.correctedIds) ? loaded.correctedIds : []
+        };
+      }
+    }
+
+    async function savePersistedState() {
+      if (isHostedEnvironment() && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host write error
+        }
+      } else {
+        const store = getStandaloneStorage();
+        if (store) {
+          try {
+            store.setItem(STORAGE_KEY, JSON.stringify(appState));
+          } catch (err) {
+            // Ignore quota errors
+          }
+        }
+      }
+    }
+
+    function showToast(message) {
+      const el = document.getElementById(`global-status-toast`);
+      if (el) el.textContent = message;
+    }
+
+    /* =====================================================================
+       TAB 1 INTERACTIONS: TABS, SVG DIAGRAM, VESSEL METRICS
+       ===================================================================== */
+    function switchTab(tabNum) {
+      appState.activeTab = tabNum;
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const active = i === tabNum;
+        if (btn) btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        if (panel) {
+          if (active) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      }
+      savePersistedState();
+    }
+
+    function setCirculationFilter(mode) {
+      appState.circulationFilter = mode;
+      const btnAll = document.getElementById(`loop-btn-all`);
+      const btnSys = document.getElementById(`loop-btn-systemic`);
+      const btnPul = document.getElementById(`loop-btn-pulmonary`);
+      if (btnAll) btnAll.classList.toggle(`btn-active`, mode === `all`);
+      if (btnSys) btnSys.classList.toggle(`btn-active`, mode === `systemic`);
+      if (btnPul) btnPul.classList.toggle(`btn-active`, mode === `pulmonary`);
+
+      const grpSys = document.getElementById(`svg-loop-systemic`);
+      const grpPul = document.getElementById(`svg-loop-pulmonary`);
+      if (grpSys) grpSys.classList.toggle(`loop-dimmed`, mode === `pulmonary`);
+      if (grpPul) grpPul.classList.toggle(`loop-dimmed`, mode === `systemic`);
+
+      savePersistedState();
+    }
+
+    function selectDiagramNode(nodeKey) {
+      const data = DIAGRAM_NODES[nodeKey];
+      if (!data) return;
+      appState.selectedNode = nodeKey;
+
+      Object.keys(DIAGRAM_NODES).forEach(function (k) {
+        const el = document.getElementById(`svg-node-${k}`);
+        if (el) el.classList.toggle(`is-selected`, k === nodeKey);
+      });
+
+      const kickerEl = document.getElementById(`diag-kicker`);
+      const titleEl = document.getElementById(`diag-title`);
+      const badgeEl = document.getElementById(`diag-blood-badge`);
+      const descEl = document.getElementById(`diag-desc`);
+      const pathEl = document.getElementById(`diag-path`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) {
+        badgeEl.textContent = data.bloodLabel;
+        badgeEl.className = `blood-pill ` + (
+          data.bloodType === `oxy` ? `is-oxy` :
+          data.bloodType === `deoxy` ? `is-deoxy` : `is-exchange`
+        );
+      }
+      if (descEl) descEl.textContent = data.desc;
+      if (pathEl) pathEl.textContent = data.path;
+
+      savePersistedState();
+    }
+
+    function setVesselMetric(metricKey) {
+      const info = VESSEL_METRICS[metricKey];
+      if (!info) return;
+      appState.vesselMetric = metricKey;
+
+      [`speed`, `wall`, `pressure`, `valve`].forEach(function (k) {
+        const b = document.getElementById(`vessel-tab-${k}`);
+        if (b) b.classList.toggle(`btn-active`, k === metricKey);
+      });
+
+      const view = document.getElementById(`vessel-metric-view`);
+      if (!view) return;
+
+      let html = `<h3>${info.title}</h3>`;
+      info.rows.forEach(function (r) {
+        html += `
+          <div class="bar-row">
+            <strong>${r.name}</strong>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill" style="width: ${r.pct}%;"></div>
+            </div>
+            <span class="bar-note">${r.note}</span>
+          </div>
+        `;
+      });
+      view.innerHTML = html;
+      savePersistedState();
+    }
+
+    /* =====================================================================
+       TAB 2 INTERACTIONS: LYMPHATIC STEPS
+       ===================================================================== */
+    function selectLymphStep(stepIdx) {
+      const step = LYMPH_STEPS[stepIdx];
+      if (!step) return;
+      appState.lymphStep = stepIdx;
+
+      for (let i = 0; i < LYMPH_STEPS.length; i++) {
+        const btn = document.getElementById(`lymph-step-${i}`);
+        const svgNode = document.getElementById(`svg-lymph-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === stepIdx);
+        if (svgNode) {
+          svgNode.classList.toggle(`is-selected`, i === stepIdx);
+          const box = svgNode.querySelector(`.node-box`);
+          if (box) {
+            box.setAttribute(`stroke`, i === stepIdx ? `var(--primary)` : `var(--outline)`);
+            box.setAttribute(`stroke-width`, i === stepIdx ? `2` : `1.2`);
+          }
+        }
+      }
+
+      const kicker = document.getElementById(`lymph-detail-kicker`);
+      const title = document.getElementById(`lymph-detail-title`);
+      const text = document.getElementById(`lymph-detail-text`);
+      if (kicker) kicker.textContent = step.kicker;
+      if (title) title.textContent = step.title;
+      if (text) text.textContent = step.text;
+
+      savePersistedState();
+    }
+
+    /* =====================================================================
+       TAB 3 INTERACTIONS: 24-QUESTION QUIZ & WRONG-QUESTION REVIEW QUEUE
+       ===================================================================== */
+    function setQuizMode(mode) {
+      appState.quizMode = mode;
+      [`all`, `wrong`, `unanswered`].forEach(function (m) {
+        const btn = document.getElementById(`quiz-mode-${m}`);
+        if (btn) btn.classList.toggle(`btn-active`, m === mode);
+      });
+      renderQuiz();
+      savePersistedState();
+    }
+
+    function answerQuestion(qId, chosenIdx) {
+      const q = QUIZ_BANK.find(function (item) { return item.id === qId; });
+      if (!q) return;
+
+      appState.answers[qId] = chosenIdx;
+      const isCorrect = chosenIdx === q.answerIndex;
+
+      if (!isCorrect) {
+        if (!appState.wrongIds.includes(qId)) {
+          appState.wrongIds.push(qId);
+        }
+        appState.correctedIds = appState.correctedIds.filter(function (id) { return id !== qId; });
+      } else {
+        if (appState.wrongIds.includes(qId) && !appState.correctedIds.includes(qId)) {
+          appState.correctedIds.push(qId);
+        }
+      }
+
+      updateQuizStats();
+      renderQuiz();
+      savePersistedState();
+    }
+
+    function removeFromWrongQueue(qId) {
+      appState.wrongIds = appState.wrongIds.filter(function (id) { return id !== qId; });
+      appState.correctedIds = appState.correctedIds.filter(function (id) { return id !== qId; });
+      updateQuizStats();
+      renderQuiz();
+      savePersistedState();
+      showToast(`已將第 Q${qId} 題移出錯題重練區。`);
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設測驗紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設測驗紀錄`;
+      appState.answers = {};
+      appState.wrongIds = [];
+      appState.correctedIds = [];
+      updateQuizStats();
+      renderQuiz();
+      savePersistedState();
+      showToast(`已重設所有測驗作答與錯題紀錄。`);
+    }
+
+    function updateQuizStats() {
+      const answeredKeys = Object.keys(appState.answers);
+      const answeredCount = answeredKeys.length;
+      let correctCount = 0;
+      answeredKeys.forEach(function (k) {
+        const q = QUIZ_BANK.find(function (item) { return item.id === Number(k); });
+        if (q && appState.answers[k] === q.answerIndex) correctCount++;
+      });
+
+      const wrongCount = appState.wrongIds.length;
+      const correctedCount = appState.correctedIds.length;
+
+      const elAnswered = document.getElementById(`stat-answered`);
+      const elCorrect = document.getElementById(`stat-correct`);
+      const elWrong = document.getElementById(`stat-wrong-count`);
+      const elCorrected = document.getElementById(`stat-corrected-count`);
+      const elTabBadge = document.getElementById(`tab-quiz-badge`);
+      const elBtnWrong = document.getElementById(`btn-wrong-count`);
+
+      if (elAnswered) elAnswered.textContent = `${answeredCount} / ${QUIZ_BANK.length}`;
+      if (elCorrect) elCorrect.textContent = `${correctCount} 題`;
+      if (elWrong) elWrong.textContent = `${wrongCount} 題`;
+      if (elCorrected) elCorrected.textContent = `${correctedCount} 題`;
+      if (elTabBadge) elTabBadge.textContent = `${answeredCount}/${QUIZ_BANK.length}`;
+      if (elBtnWrong) elBtnWrong.textContent = `${wrongCount}`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-list-container`);
+      if (!container) return;
+
+      let filtered = QUIZ_BANK.slice();
+      if (appState.quizMode === `wrong`) {
+        filtered = QUIZ_BANK.filter(function (q) { return appState.wrongIds.includes(q.id); });
+      } else if (appState.quizMode === `unanswered`) {
+        filtered = QUIZ_BANK.filter(function (q) { return appState.answers[q.id] === undefined; });
+      }
+
+      if (filtered.length === 0) {
+        if (appState.quizMode === `wrong`) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>錯題重練區目前沒有題目</h3>
+              <p>作答錯誤的題目會自動收錄至此區，方便集中複習與訂正。</p>
+              <button type="button" class="btn btn-primary" onclick="setQuizMode('all')">前往全部題庫作答</button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>所有題目皆已完成作答</h3>
+              <p>可切換至「全部題庫」檢視詳解，或前往「錯題重練區」複習曾答錯的題目。</p>
+              <button type="button" class="btn btn-primary" onclick="setQuizMode('all')">檢視全部題庫</button>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      filtered.forEach(function (q) {
+        const chosen = appState.answers[q.id];
+        const hasAnswered = chosen !== undefined;
+        const isRight = hasAnswered && chosen === q.answerIndex;
+        const isInWrongQueue = appState.wrongIds.includes(q.id);
+        const isCorrected = appState.correctedIds.includes(q.id);
+
+        let cardClass = `question-card`;
+        if (hasAnswered) {
+          cardClass += isRight ? ` is-correct-flagged` : ` is-wrong-flagged`;
+        } else if (isInWrongQueue) {
+          cardClass += ` is-wrong-flagged`;
+        }
+
+        let statusBadge = `<span class="q-status-badge">尚未作答</span>`;
+        if (hasAnswered && isRight && isCorrected) {
+          statusBadge = `<span class="q-status-badge is-right">已訂正答對</span>`;
+        } else if (hasAnswered && isRight) {
+          statusBadge = `<span class="q-status-badge is-right">答對</span>`;
+        } else if (hasAnswered && !isRight) {
+          statusBadge = `<span class="q-status-badge is-wrong">答錯｜已收錄至錯題區</span>`;
+        }
+
+        let optionsHtml = ``;
+        q.options.forEach(function (optText, idx) {
+          let btnCls = `option-btn`;
+          if (hasAnswered) {
+            if (idx === chosen && isRight) {
+              btnCls += ` is-chosen-correct`;
+            } else if (idx === chosen && !isRight) {
+              btnCls += ` is-chosen-wrong`;
+            } else if (!isRight && idx === q.answerIndex) {
+              btnCls += ` is-reveal-answer`;
+            }
+          }
+          optionsHtml += `
+            <button type="button" class="${btnCls}" onclick="answerQuestion(${q.id}, ${idx})">
+              <span class="option-key">(${letters[idx]})</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        let explHtml = ``;
+        if (hasAnswered) {
+          const boxCls = isRight ? `explanation-box` : `explanation-box is-wrong-box`;
+          const verdictText = isRight ? `答對了！正確答案：(${letters[q.answerIndex]})` : `答錯了！正確答案：(${letters[q.answerIndex]})`;
+          const removeBtn = (isInWrongQueue && isRight)
+            ? `<button type="button" class="btn btn-compact" onclick="removeFromWrongQueue(${q.id})">確認已懂，移出錯題區</button>`
+            : ``;
+          explHtml = `
+            <div class="${boxCls}">
+              <div class="explanation-head">
+                <span>${verdictText}</span>
+                ${removeBtn}
+              </div>
+              <div><strong>解析：</strong>${q.explanation}</div>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="${cardClass}" id="quiz-card-${q.id}">
+            <div class="question-meta">
+              <span class="q-number">第 ${q.id} 題 / 共 24 題</span>
+              ${statusBadge}
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            <div class="options-grid">
+              ${optionsHtml}
+            </div>
+            ${explHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    /* =====================================================================
+       EXPORT & STANDALONE HTML DOWNLOAD
+       ===================================================================== */
+    function exportWrongNotes() {
+      const letters = [`A`, `B`, `C`, `D`];
+      const targets = appState.wrongIds.length > 0
+        ? QUIZ_BANK.filter(function (q) { return appState.wrongIds.includes(q.id); })
+        : QUIZ_BANK.filter(function (q) {
+            return appState.answers[q.id] !== undefined && appState.answers[q.id] !== q.answerIndex;
+          });
+
+      if (targets.length === 0) {
+        showToast(`目前沒有錯題紀錄可供匯出；答錯題目後會自動收錄至此。`);
+        return;
+      }
+
+      const lines = [
+        `七年級自然（生物）4-4 人體的循環系統｜錯題複習筆記`,
+        `==================================================`,
+        ``
+      ];
+      targets.forEach(function (q) {
+        lines.push(q.stem);
+        q.options.forEach(function (opt, idx) {
+          lines.push(`  (${letters[idx]}) ${opt}`);
+        });
+        lines.push(`【答案】(${letters[q.answerIndex]})`);
+        lines.push(`【解析】${q.explanation}`);
+        lines.push(``);
+      });
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `bio-4-4-wrong-notes.txt`
+        });
+        showToast(`已匯出 ${targets.length} 題錯題複習筆記（bio-4-4-wrong-notes.txt）。`);
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `bio-4-4-wrong-notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`已下載 ${targets.length} 題錯題複習筆記。`);
+      }
+    }
+
+    function downloadStandaloneHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const cloneScripts = clone.querySelectorAll(`script`);
+      cloneScripts.forEach(function (sc) {
+        const txt = sc.textContent || ``;
+        if (txt.indexOf(`API_VERSION`) !== -1 && txt.indexOf(`QUIZ_BANK`) === -1) {
+          sc.remove();
+        }
+      });
+      const cloneQuiz = clone.querySelector(`#quiz-list-container`);
+      if (cloneQuiz) cloneQuiz.innerHTML = ``;
+      const cloneVessel = clone.querySelector(`#vessel-metric-view`);
+      if (cloneVessel) cloneVessel.innerHTML = ``;
+      const cloneToast = clone.querySelector(`#global-status-toast`);
+      if (cloneToast) cloneToast.textContent = ``;
+
+      const docHtml = `<!DOCTYPE html>\n` + clone.outerHTML;
+      const blob = new Blob([docHtml], { type: `text/html;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `bio-4-4-circulation-review.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`已下載獨立離線複習檔（bio-4-4-circulation-review.html），開啟後將使用瀏覽器本地儲存進度。`);
+    }
+
+    /* =====================================================================
+       BOOTSTRAP & INITIALIZATION
+       ===================================================================== */
+    function bindKeyboardSupport() {
+      document.querySelectorAll(`.svg-node[tabindex="0"]`).forEach(function (node) {
+        node.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            node.click();
+          }
+        });
+      });
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+
+      switchTab(appState.activeTab);
+      setCirculationFilter(appState.circulationFilter);
+      selectDiagramNode(appState.selectedNode);
+      setVesselMetric(appState.vesselMetric);
+      selectLymphStep(appState.lymphStep);
+      setQuizMode(appState.quizMode);
+      updateQuizStats();
+      renderQuiz();
+      bindKeyboardSupport();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
