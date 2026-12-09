@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>清帝國時期農商業的發展｜七年級社會互動複習</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base tokens adapted with requested #FAF8F2 & low-saturation ink green */
+      --background: #FAF8F2;
+      --surface-container-low: #F1EDE2;
+      --surface-container: #E7E1D3;
+      --surface-container-high: #DCD5C4;
+
+      /* Ink */
+      --on-surface: #1C1B18;
+      --on-surface-variant: #524E45;
+
+      /* Rules */
+      --outline: #1C1B18;
+      --outline-variant: #D0C9B8;
+
+      /* Accents: low-saturation ink green + moss + cinnabar seal */
+      --primary: #374F40;
+      --on-primary: #FAF8F2;
+      --primary-container: #E3EAE3;
+      --on-primary-container: #22352A;
+      --secondary: #4A5D46;
+      --tertiary: #963829;
+      --tertiary-container: #F3E2DF;
+      --error: #9B2B23;
+      --on-error: #FAF8F2;
+      --error-container: #F5E5E3;
+
+      /* Data series for SVG map & comparison tags */
+      --data-1: #374F40;
+      --data-2: #963829;
+      --data-3: #8A6B3F;
+      --data-4: #4B6670;
+      --data-context: #C5BEB0;
+
+      /* Fonts (Non-Latin Traditional Chinese first) */
+      --font-headline: 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.06em;
+
+      /* 3. Shared tokens */
+      --positive: #2E5A3F;
+      --positive-container: #E2ECE4;
+      --warning: #8A6228;
+      --warning-container: #F2EAD9;
+      --focus: #374F40;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.15vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs);
+    }
+    .masthead-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .masthead-subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+    .masthead-aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      padding: var(--space-xs) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.25;
+      user-select: none;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .stat-pill strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-warn {
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Primary Horizontal Tabs */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.4rem;
+      height: 1.4rem;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] .tab-badge {
+      background-color: var(--on-primary);
+      color: var(--primary);
+    }
+    .tab-badge.has-mistakes {
+      background-color: var(--tertiary);
+      color: var(--on-error);
+    }
+    .tab-btn[aria-selected="true"] .tab-badge.has-mistakes {
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-xl);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: 0.9375rem;
+    }
+
+    /* Washi Cards (Kiln defining treatment) */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      height: 100%;
+    }
+    .washi-card.is-accent-tertiary {
+      border-left-color: var(--tertiary);
+    }
+    .washi-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .washi-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border: var(--rule-linen);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .tag-tertiary {
+      color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .kv-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .kv-row {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--rule-linen);
+      font-size: 0.9375rem;
+    }
+    .kv-row:last-child {
+      border-bottom: 0;
+    }
+    .kv-key {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .kv-val {
+      color: var(--on-surface);
+    }
+    .card-note {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    @container (max-width: 340px) {
+      .kv-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    /* Callout band */
+    .callout-strip {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-strip strong {
+      font-weight: 700;
+    }
+
+    /* Map + Ports Layout */
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .map-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .map-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .svg-map-wrap {
+      min-height: 430px;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-map-wrap svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+    .map-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .map-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+    .map-node.is-dimmed {
+      opacity: 0.24;
+    }
+    .map-detail-box {
+      background-color: var(--background);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .map-detail-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .map-detail-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Ports comparison table */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .clean-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .clean-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Tab 2: Study Notes Search & Accordion */
+    .search-toolbar {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .input-group {
+      flex: 1 1 260px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .text-input:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 0;
+    }
+    .notes-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .notes-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .notes-group-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: var(--space-sm) 0 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-sumi);
+    }
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .accordion-item.is-memorized {
+      border-left: 3px solid var(--positive);
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .accordion-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .accordion-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-top: var(--rule-linen);
+    }
+    .accordion-panel.is-open {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .note-bullets {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .note-bullets li {
+      color: var(--on-surface);
+    }
+    .note-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .accordion-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .memorized-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .memorized-btn.is-active {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Tab 3 & 4: Quiz & Wrong Questions */
+    .quiz-dashboard {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background-color: var(--background);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .q-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-nav-pill {
+      min-width: 40px;
+      min-height: 36px;
+      padding: 0 var(--space-xs);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .q-nav-pill:hover {
+      background-color: var(--surface-container);
+    }
+    .q-nav-pill.is-correct {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .q-nav-pill.is-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+      font-weight: 600;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card.is-correct {
+      border-left: 3px solid var(--positive);
+    }
+    .question-card.is-wrong {
+      border-left: 3px solid var(--error);
+    }
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .question-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .question-stem {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.is-selected-correct {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .option-btn.is-selected-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+      font-weight: 600;
+    }
+    .option-btn.is-answer-reveal {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .explanation-box {
+      background-color: var(--background);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+    }
+    .explanation-box.is-wrong {
+      border-left-color: var(--error);
+    }
+    .explanation-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .explanation-box.is-wrong .explanation-label {
+      color: var(--error);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+    .empty-state-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .empty-state-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+    }
+
+    .inline-status {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .page-footer {
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 820px) {
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .masthead-aside {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .tab-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .tab-btn {
+        justify-content: center;
+        text-align: center;
+        font-size: 0.85rem;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div>
+        <p class="kicker">七年級社會（歷史）第五章</p>
+        <h1 class="masthead-title">清帝國時期農商業的發展</h1>
+        <p class="masthead-subhead">臺灣史農商業發展互動複習與精選測驗講義</p>
+        <div class="masthead-meta">
+          <span class="stat-pill">講義熟記 <strong id="header-memo-count">0 / 18</strong></span>
+          <span class="stat-pill">測驗進度 <strong id="header-quiz-count">0 / 20</strong></span>
+          <span class="stat-pill">錯題本 <strong id="header-wrong-count">0 題</strong></span>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="exportStandaloneHtml()">下載獨立複習網頁</button>
+          <span id="export-feedback" class="inline-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="masthead-aside">
+        <div class="seal-stamp" aria-hidden="true">清代農商</div>
+      </div>
+    </header>
+
+    <nav class="tab-nav" role="tablist" aria-label="複習單元切換">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-compare" aria-selected="true" aria-controls="panel-compare" onclick="switchTab('compare')">
+        <span>四大水圳與三大港口對照表</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-notes" aria-selected="false" aria-controls="panel-notes" onclick="switchTab('notes')">
+        <span>第五章完整講義逐條複習</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+        <span>20 題精選單選測驗</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-wrong" aria-selected="false" aria-controls="panel-wrong" onclick="switchTab('wrong')">
+        <span>錯題重練區</span>
+        <span id="wrong-tab-badge" class="tab-badge">0</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- Tab 1: Comparison Tables & Taiwan SVG Map -->
+      <section id="panel-compare" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-compare">
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">清代四大重要水利設施比較</h2>
+            <span class="tag">灌溉水源為拓墾成敗關鍵</span>
+          </div>
+          <p class="section-desc">隨著拓墾擴展，漢人合資興建大規模水利設施。水圳使水田面積大幅增加，稻米與甘蔗產量大增，不僅自足，還能輸往中國大陸。土地開墾順序大致為「由南而北，由西而東」。</p>
+          <div class="card-grid-2">
+            <div class="card-wrapper">
+              <article class="washi-card">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">瑠公圳</h3>
+                  <span class="tag">北部</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">灌溉地區</span><span class="kv-val">臺北盆地</span></li>
+                  <li class="kv-row"><span class="kv-key">興建者</span><span class="kv-val">郭錫瑠父子</span></li>
+                  <li class="kv-row"><span class="kv-key">引水溪流</span><span class="kv-val">新店溪</span></li>
+                </ul>
+                <p class="card-note">特色：臺北地區最重要的灌溉渠道。</p>
+              </article>
+            </div>
+
+            <div class="card-wrapper">
+              <article class="washi-card">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">貓霧捒圳（葫蘆墩圳）</h3>
+                  <span class="tag">中部</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">灌溉地區</span><span class="kv-val">臺中盆地</span></li>
+                  <li class="kv-row"><span class="kv-key">興建者</span><span class="kv-val">張達京</span></li>
+                  <li class="kv-row"><span class="kv-key">引水溪流</span><span class="kv-val">大甲溪</span></li>
+                </ul>
+                <p class="card-note">特色：漢人與原住民（岸裡社）以「割地換水」方式合作修築。</p>
+              </article>
+            </div>
+
+            <div class="card-wrapper">
+              <article class="washi-card">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">八堡圳</h3>
+                  <span class="tag">中部</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">灌溉地區</span><span class="kv-val">彰化平原</span></li>
+                  <li class="kv-row"><span class="kv-key">興建者</span><span class="kv-val">施世榜</span></li>
+                  <li class="kv-row"><span class="kv-key">引水溪流</span><span class="kv-val">濁水溪</span></li>
+                </ul>
+                <p class="card-note">特色：清代灌溉規模最大的水圳。</p>
+              </article>
+            </div>
+
+            <div class="card-wrapper">
+              <article class="washi-card">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">曹公圳</h3>
+                  <span class="tag">南部</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">灌溉地區</span><span class="kv-val">高雄地區</span></li>
+                  <li class="kv-row"><span class="kv-key">興建者</span><span class="kv-val">曹謹（鳳山知縣）</span></li>
+                  <li class="kv-row"><span class="kv-key">引水溪流</span><span class="kv-val">高屏溪</span></li>
+                </ul>
+                <p class="card-note">特色：官方主導興建的水圳。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">一府二鹿三艋舺與茶、糖、樟腦空間分布圖</h2>
+            <span class="tag">點擊地圖標點或篩選圖層查看重點</span>
+          </div>
+
+          <div class="map-layout">
+            <div class="map-panel">
+              <div class="map-filter-row" role="group" aria-label="地圖圖層篩選">
+                <button type="button" class="filter-chip is-active" data-layer="all" onclick="setMapLayer('all')">全部標示</button>
+                <button type="button" class="filter-chip" data-layer="ports" onclick="setMapLayer('ports')">一府二鹿三艋舺</button>
+                <button type="button" class="filter-chip" data-layer="tea" onclick="setMapLayer('tea')">茶（北部）</button>
+                <button type="button" class="filter-chip" data-layer="camphor" onclick="setMapLayer('camphor')">樟腦（中北部）</button>
+                <button type="button" class="filter-chip" data-layer="sugar" onclick="setMapLayer('sugar')">糖（南部）</button>
+              </div>
+
+              <div class="svg-map-wrap">
+                <svg id="taiwan-svg-map" viewBox="0 0 400 540" role="img" aria-label="清代臺灣港口與茶糖樟腦分布示意圖">
+                  <!-- Subtle grid reference -->
+                  <line x1="20" y1="150" x2="380" y2="150" stroke="var(--outline-variant)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                  <line x1="20" y1="295" x2="380" y2="295" stroke="var(--outline-variant)" stroke-width="0.75" stroke-dasharray="4 4"/>
+                  <line x1="20" y1="420" x2="380" y2="420" stroke="var(--outline-variant)" stroke-width="0.75" stroke-dasharray="4 4"/>
+
+                  <!-- Region labels on left margin -->
+                  <text x="22" y="105" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">北部</text>
+                  <text x="22" y="235" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">中部</text>
+                  <text x="22" y="370" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">南部</text>
+
+                  <!-- Penghu context -->
+                  <path d="M56 286 L64 282 L66 292 L58 296 Z M54 301 L61 300 L60 307 L52 306 Z" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                  <!-- Taiwan Main Island Silhouette -->
+                  <path d="M268 48 L295 58 L314 78 L302 108 L296 142 L284 188 L266 248 L244 316 L218 378 L194 446 L186 498 L173 508 L161 486 L151 444 L132 406 L116 364 L118 326 L128 282 L144 236 L166 196 L186 154 L204 122 L228 88 L250 62 Z"
+                        fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+
+                  <!-- Central mountain spine indicator -->
+                  <path d="M270 105 C255 170, 232 238, 206 320 C192 365, 180 415, 174 455"
+                        fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+                  <!-- Production Zones (Tea, Camphor, Sugar) -->
+                  <g class="map-node" data-group="tea" tabindex="0" onclick="selectMapSpot('tea')" onkeydown="handleMapKey(event,'tea')">
+                    <ellipse cx="255" cy="94" rx="28" ry="18" fill="var(--data-1)" fill-opacity="0.18" stroke="var(--data-1)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="292" y="88" fill="var(--data-1)" font-size="11.5" font-weight="700" font-family="var(--font-body)">茶產區（北部）</text>
+                  </g>
+
+                  <g class="map-node" data-group="camphor" tabindex="0" onclick="selectMapSpot('camphor')" onkeydown="handleMapKey(event,'camphor')">
+                    <ellipse cx="222" cy="148" rx="26" ry="34" fill="var(--data-3)" fill-opacity="0.18" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="256" y="156" fill="var(--data-3)" font-size="11.5" font-weight="700" font-family="var(--font-body)">樟腦產區（中北部）</text>
+                  </g>
+
+                  <g class="map-node" data-group="sugar" tabindex="0" onclick="selectMapSpot('sugar')" onkeydown="handleMapKey(event,'sugar')">
+                    <ellipse cx="144" cy="368" rx="24" ry="38" fill="var(--data-2)" fill-opacity="0.18" stroke="var(--data-2)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="176" y="388" fill="var(--data-2)" font-size="11.5" font-weight="700" font-family="var(--font-body)">糖產區（南部）</text>
+                  </g>
+
+                  <!-- Northward shift & Reclamation direction arrows -->
+                  <g class="map-node" data-group="all">
+                    <path d="M90 382 C88 295, 118 190, 198 92" fill="none" stroke="var(--secondary)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <polygon points="200,89 191,92 197,98" fill="var(--secondary)"/>
+                    <text x="36" y="176" fill="var(--secondary)" font-size="10.5" font-family="var(--font-body)">由南而北</text>
+                    <text x="36" y="191" fill="var(--secondary)" font-size="10.5" font-family="var(--font-body)">重心北移</text>
+                  </g>
+
+                  <!-- Port 3 & Northern Ports: Tamsui, Dadaocheng, Bangka, Balifen -->
+                  <g class="map-node" data-group="ports tea camphor" tabindex="0" onclick="selectMapSpot('tamsui')" onkeydown="handleMapKey(event,'tamsui')">
+                    <circle cx="248" cy="64" r="5" fill="var(--data-4)" stroke="var(--background)" stroke-width="1.5"/>
+                    <text x="202" y="54" fill="var(--data-4)" font-size="11" font-weight="600" font-family="var(--font-body)">淡水 / 八里坌</text>
+                  </g>
+
+                  <g class="map-node" data-group="ports tea camphor" tabindex="0" onclick="selectMapSpot('bangka')" onkeydown="handleMapKey(event,'bangka')">
+                    <circle cx="264" cy="79" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>
+                    <text x="302" y="64" fill="var(--primary)" font-size="12" font-weight="700" font-family="var(--font-body)">三艋舺・大稻埕</text>
+                    <line x1="270" y1="76" x2="298" y2="62" stroke="var(--primary)" stroke-width="1"/>
+                  </g>
+
+                  <!-- Tea / Camphor towns: Daxi & Guanxi -->
+                  <g class="map-node" data-group="tea camphor" tabindex="0" onclick="selectMapSpot('daxi')" onkeydown="handleMapKey(event,'daxi')">
+                    <rect x="234" y="102" width="7" height="7" fill="var(--data-3)" stroke="var(--background)" stroke-width="1"/>
+                    <text x="246" y="111" fill="var(--on-surface)" font-size="10.5" font-family="var(--font-body)">大嵙崁・咸菜甕</text>
+                  </g>
+
+                  <!-- Port 2: Lukang -->
+                  <g class="map-node" data-group="ports" tabindex="0" onclick="selectMapSpot('lukang')" onkeydown="handleMapKey(event,'lukang')">
+                    <circle cx="152" cy="224" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>
+                    <text x="96" y="220" fill="var(--primary)" font-size="12" font-weight="700" font-family="var(--font-body)">二鹿・鹿港</text>
+                  </g>
+
+                  <!-- Port 1: Fucheng (Tainan / Lu'ermen / Anping) -->
+                  <g class="map-node" data-group="ports sugar" tabindex="0" onclick="selectMapSpot('fucheng')" onkeydown="handleMapKey(event,'fucheng')">
+                    <circle cx="117" cy="352" r="6.5" fill="var(--tertiary)" stroke="var(--background)" stroke-width="1.5"/>
+                    <text x="28" y="348" fill="var(--tertiary)" font-size="12" font-weight="700" font-family="var(--font-body)">一府・臺南府城</text>
+                    <text x="28" y="363" fill="var(--on-surface-variant)" font-size="10.5" font-family="var(--font-body)">（鹿耳門・安平）</text>
+                  </g>
+
+                  <!-- Takow (Kaohsiung) -->
+                  <g class="map-node" data-group="sugar" tabindex="0" onclick="selectMapSpot('takow')" onkeydown="handleMapKey(event,'takow')">
+                    <circle cx="132" cy="408" r="5" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5"/>
+                    <text x="58" y="413" fill="var(--data-2)" font-size="11.5" font-weight="600" font-family="var(--font-body)">打狗（高雄）</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="map-detail-box" aria-live="polite">
+                <h3 id="map-detail-title" class="map-detail-title">空間趨勢總覽：由南而北、重心北移</h3>
+                <p id="map-detail-text" class="map-detail-text">點擊上方地圖中任一港口或產區標記，可立即查看該據點在清初對渡貿易與 1860 年代開港通商後的歷史重點。</p>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="washi-card">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">三大貿易港口演變（一府二鹿三艋舺）</h3>
+                  <span class="tag">開港通商前</span>
+                </div>
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>順序</th>
+                      <th>古地名／今地名</th>
+                      <th>歷史老街與地位</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>一府</strong></td>
+                      <td>府城（今臺南市）</td>
+                      <td>清初以「鹿耳門」為唯一合法正口；著名老街為「神農老街」。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>二鹿</strong></td>
+                      <td>鹿港（今彰化縣鹿港鎮）</td>
+                      <td>隨中部開發開放對渡；代表老街為「九曲巷（防風防盜）／瑤林街、埔頭街（商業老街）」。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>三艋舺</strong></td>
+                      <td>艋舺（今臺北市萬華區）</td>
+                      <td>北部開發後興起（另有「八里坌」，今新北市八里區）；代表老街為「剝皮寮老街」。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="washi-card is-accent-tertiary">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">開港通商前商業組織：「郊」</h3>
+                  <span class="tag tag-tertiary">對渡中國大陸</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">設立目的</span><span class="kv-val">配送貨物、控制商品價格、避免惡性競爭；以「會館」作為辦公、聯絡場所。</span></li>
+                  <li class="kv-row"><span class="kv-key">貿易商品</span><span class="kv-val">出口：稻米、蔗糖；進口：紡織品（衣物）、藥材及其他日用品。</span></li>
+                  <li class="kv-row"><span class="kv-key">區域劃分</span><span class="kv-val">泉郊（對泉州貿易）、廈郊（對廈門貿易）、北郊。</span></li>
+                  <li class="kv-row"><span class="kv-key">商品劃分</span><span class="kv-val">糖郊、布郊等。</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">1860 年代開港通商後：三大出口商品比較</h2>
+            <span class="tag">進口商品：鴉片、紡織品</span>
+          </div>
+          <div class="card-grid-3">
+            <div class="card-wrapper">
+              <article class="washi-card">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">茶</h3>
+                  <span class="tag">產值最大</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">主要產地</span><span class="kv-val">臺灣北部</span></li>
+                  <li class="kv-row"><span class="kv-key">加工與出口</span><span class="kv-val">於「大稻埕」加工後，由「淡水」出口</span></li>
+                  <li class="kv-row"><span class="kv-key">銷往地區</span><span class="kv-val">美國、南洋等地</span></li>
+                </ul>
+                <p class="card-note">特色：清末產值最大（最多）的出口商品；帶動大稻埕洋行林立。</p>
+              </article>
+            </div>
+
+            <div class="card-wrapper">
+              <article class="washi-card is-accent-tertiary">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">糖</h3>
+                  <span class="tag tag-tertiary">歷史悠久</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">主要產地</span><span class="kv-val">臺灣南部</span></li>
+                  <li class="kv-row"><span class="kv-key">出口港口</span><span class="kv-val">由「安平」、「打狗（高雄）」出口</span></li>
+                  <li class="kv-row"><span class="kv-key">銷往地區</span><span class="kv-val">日本等地</span></li>
+                </ul>
+                <p class="card-note">特色：外銷歷史悠久（自荷治、鄭氏時期便已外銷）；英商在安平設「德記洋行」。</p>
+              </article>
+            </div>
+
+            <div class="card-wrapper">
+              <article class="washi-card">
+                <div class="washi-card-head">
+                  <h3 class="washi-card-title">樟腦</h3>
+                  <span class="tag">產量世界第一</span>
+                </div>
+                <ul class="kv-list">
+                  <li class="kv-row"><span class="kv-key">主要產地</span><span class="kv-val">臺灣中北部山區</span></li>
+                  <li class="kv-row"><span class="kv-key">出口港口</span><span class="kv-val">由「淡水」出口</span></li>
+                  <li class="kv-row"><span class="kv-key">銷往地區</span><span class="kv-val">歐美各國</span></li>
+                </ul>
+                <p class="card-note">特色：產量曾居世界第一；桃園「大嵙崁（今大溪）」與新竹「咸菜甕（今關西）」因茶與樟腦而興起。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="callout-strip">
+            <strong>貿易順差與政經重心北移：</strong>
+            <span>國際貿易快速成長，<strong>1878 年</strong>以後長期維持「出超」（出口值 ＞ 進口值）。因銷往海外的茶和樟腦主要位於中北部地區，促使臺灣政治、經濟重心「北移」（帶動臺北府設立與臺灣建省）。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Chapter 5 Full Notes Review -->
+      <section id="panel-notes" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-notes">
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">第五章完整講義逐條複習</h2>
+            <span class="tag">考前逐條檢視與熟記勾選</span>
+          </div>
+
+          <div class="search-toolbar">
+            <div class="search-row">
+              <div class="input-group">
+                <label class="input-label" for="notes-search">搜尋講義關鍵字（例如：金廣福、劃界封山、八堡圳、郊、大嵙崁）</label>
+                <input type="search" id="notes-search" class="text-input" oninput="filterNotes()" placeholder="輸入關鍵字即時篩選重點…">
+              </div>
+              <button type="button" class="btn btn-sm" onclick="expandAllNotes(true)">全部展開</button>
+              <button type="button" class="btn btn-sm" onclick="expandAllNotes(false)">全部收合</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="resetNotesFilter()">重設篩選</button>
+            </div>
+
+            <div class="map-filter-row" role="group" aria-label="講義分區篩選">
+              <button type="button" class="filter-chip is-active" data-cat="all" onclick="setNotesCategory('all')">全部分區</button>
+              <button type="button" class="filter-chip" data-cat="一、農商發展概況" onclick="setNotesCategory('一、農商發展概況')">一、農商概況</button>
+              <button type="button" class="filter-chip" data-cat="二、農業發展：土地開墾" onclick="setNotesCategory('二、農業發展：土地開墾')">二、土地開墾與番地</button>
+              <button type="button" class="filter-chip" data-cat="二、農業發展：水利設施" onclick="setNotesCategory('二、農業發展：水利設施')">二、水利設施</button>
+              <button type="button" class="filter-chip" data-cat="三、商業活動：郊與港口" onclick="setNotesCategory('三、商業活動：郊與港口')">三、商業組織郊與港口</button>
+              <button type="button" class="filter-chip" data-cat="四、國際貿易（1860年代以後）" onclick="setNotesCategory('四、國際貿易（1860年代以後）')">四、國際貿易</button>
+            </div>
+
+            <div class="notes-status-bar">
+              <span id="notes-match-status">顯示 18 / 18 條重點</span>
+              <span id="notes-memo-status">已熟記 0 / 18 條</span>
+            </div>
+          </div>
+
+          <div id="notes-container" class="section-block"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: 20-Question Multiple Choice Quiz -->
+      <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">20 題精選單選測驗</h2>
+            <span class="tag">點擊作答即時判定對錯與詳解</span>
+          </div>
+
+          <div class="quiz-dashboard">
+            <div class="quiz-metrics">
+              <div class="metric-tile">
+                <span class="metric-label">已作答題數</span>
+                <span id="quiz-answered-val" class="metric-val">0 / 20</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">答對題數</span>
+                <span id="quiz-correct-val" class="metric-val">0</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">答錯題數（自動收錄錯題區）</span>
+                <span id="quiz-wrong-val" class="metric-val">0</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">目前正確率</span>
+                <span id="quiz-rate-val" class="metric-val">--</span>
+              </div>
+            </div>
+
+            <div class="search-row" style="justify-content: space-between;">
+              <div id="quiz-nav-pills" class="q-nav-grid" aria-label="題號快速跳轉"></div>
+              <button type="button" id="reset-quiz-btn" class="btn btn-sm btn-warn" onclick="resetQuizProgress(this)">重新作答全部題目</button>
+            </div>
+          </div>
+
+          <div id="quiz-container" class="quiz-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Wrong Questions Review Zone -->
+      <section id="panel-wrong" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-wrong">
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">錯題重練區</h2>
+            <div style="display:flex; gap: var(--space-sm); align-items:center;">
+              <span id="wrong-count-tag" class="tag tag-tertiary">目前收錄 0 題</span>
+              <button type="button" id="clear-wrong-btn" class="btn btn-sm btn-ghost" onclick="clearWrongBank(this)" style="display:none;">清空錯題紀錄</button>
+            </div>
+          </div>
+          <p class="section-desc">凡是在「20 題精選單選測驗」答錯的題目皆會自動收錄於此。重練時可再次獨立作答並對照詳解；答對後可手動標記已精熟並移出錯題區。</p>
+          <div id="wrong-container" class="quiz-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>資料來源：《七年級社會（歷史）第五章：清帝國時期農商業的發展》完整重點講義與模擬測驗題庫</span>
+      <span id="storage-mode-label">儲存模式偵測中</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Source-Grounded Data (100% derived from provided source material)
+    // =========================================================================
+    const MAP_SPOTS = {
+      tea: {
+        title: `茶葉產區（臺灣北部）`,
+        text: `1860 年代開港通商後，北部生產的茶葉在「大稻埕」精製加工，由「淡水」出口，銷往「美國」、「南洋」等地，是清末產值最大（最多）的出口商品。`
+      },
+      camphor: {
+        title: `樟腦產區（臺灣中北部山區）`,
+        text: `中北部山區盛產樟樹，提煉出的樟腦由「淡水」出口銷往「歐美」各國，產量曾居世界第一。桃園「大嵙崁（大溪）」與新竹「咸菜甕（關西）」均因茶與樟腦而興起。`
+      },
+      sugar: {
+        title: `蔗糖產區（臺灣南部）`,
+        text: `自荷治、鄭氏時期便已外銷，歷史最悠久。清末南部生產的蔗糖由「安平」、「打狗（高雄）」出口，主要銷往「日本」等地。`
+      },
+      tamsui: {
+        title: `淡水與八里坌（今新北市八里區）`,
+        text: `開港前隨中北部開發，繼鹿港後開發「八里坌」；1860 年代開港通商後，「淡水」成為北部茶葉與樟腦最重要的出口港口。`
+      },
+      bangka: {
+        title: `三艋舺（萬華區）與大稻埕`,
+        text: `「一府二鹿三艋舺」中的第三大貿易港口「艋舺」位於今臺北市萬華區，代表老街為「剝皮寮」老街。開港後臺北「大稻埕」因茶葉貿易興盛，洋行林立。`
+      },
+      daxi: {
+        title: `大嵙崁（桃園大溪）與咸菜甕（新竹關西）`,
+        text: `桃園大溪區的「大嵙崁」（日治時期改名為「大溪」沿用至今）與新竹關西鎮的「咸菜甕」，均因茶與樟腦的生產而興起。`
+      },
+      lukang: {
+        title: `二鹿：鹿港（今彰化縣鹿港鎮）`,
+        text: `隨著中、北部開發而開放對渡的重要港口，居「一府、二鹿、三艋舺」第二位。代表歷史老街為防風防盜的「九曲巷」與商業老街「瑤林街、埔頭街」。`
+      },
+      fucheng: {
+        title: `一府：府城（今臺南市）・鹿耳門・安平`,
+        text: `清帝國初期實施單一正口政策，僅開放臺南「鹿耳門」與廈門對渡。府城代表老街為「神農」老街；1860 年代開港後，英國商人在今臺南市安平區設立「德記」洋行。`
+      },
+      takow: {
+        title: `打狗（高雄）`,
+        text: `1860 年代開港通商後，南部蔗糖主要經由「安平」與「打狗（高雄）」出口至日本等地。`
+      }
+    };
+
+    const STUDY_NOTES = [
+      {
+        id: `n1`,
+        category: `一、農商發展概況`,
+        title: `清帝國初期農業與對渡貿易`,
+        bullets: [
+          `漢人移民迅速增加，開墾範圍隨之擴張，農作物產量大幅提高，不僅自足，還能大量銷往「中國大陸」。`,
+          `對渡貿易：臺灣與中國大陸兩岸貿易相當繁盛。`
+        ]
+      },
+      {
+        id: `n2`,
+        category: `一、農商發展概況`,
+        title: `開港通商後（1860 年代以後）轉變`,
+        bullets: [
+          `茶、糖、樟腦大量出口，臺灣與世界其他地區的貿易日益頻繁。`
+        ]
+      },
+      {
+        id: `n3`,
+        category: `二、農業發展：土地開墾`,
+        title: `取得土地與合資開墾方式`,
+        bullets: [
+          `取得土地方式：向原住民「承租」土地，或向官府「申請墾照」取得土地進行開墾。`,
+          `開墾方式：「合資」開墾，或是墾戶按照「股份」分配土地。`
+        ]
+      },
+      {
+        id: `n4`,
+        category: `二、農業發展：土地開墾`,
+        title: `著名合資拓墾組織：金廣福公館`,
+        bullets: [
+          `新竹「金廣福公館」，是清代閩（福代表福建）、粵（廣代表廣東）人士「合資」設立的武裝拓墾組織。`
+        ]
+      },
+      {
+        id: `n5`,
+        category: `二、農業發展：土地開墾`,
+        title: `因合資開墾得名的地名`,
+        bullets: [
+          `臺南市「七股」區（七人合股開墾）、苗栗縣「頭份」市（頭一分土地），皆反映合資開墾並依股份分配土地的制度。`
+        ]
+      },
+      {
+        id: `n6`,
+        category: `二、農業發展：土地開墾`,
+        title: `清廷的番地開墾政策（生番地與熟番地）`,
+        bullets: [
+          `生番地：清廷實行「劃界封山」政策，禁止漢人進入開墾以避免衝突。`,
+          `熟番地：起初禁止漢人承租，但漢人「私租」熟番地普遍，迫使清廷准許。`
+        ]
+      },
+      {
+        id: `n7`,
+        category: `二、農業發展：土地開墾`,
+        title: `無主地、民有地與臺中盆地合作水圳`,
+        bullets: [
+          `無主地：要向政府申請開墾許可執照，拓墾完取得土地所有權後，需定期「向政府納稅」。`,
+          `民有地：漢人擁有的土地。`,
+          `臺中盆地合作水圳：以收成不穩為由，委請漢人「張達京」募資，與原住民（岸裡社）以「割地換水」合作方式修築「貓霧捒圳」（又稱葫蘆墩圳），成為清代臺中盆地主要灌溉系統。`
+        ]
+      },
+      {
+        id: `n8`,
+        category: `二、農業發展：水利設施`,
+        title: `水利設施關鍵因素與經濟效益`,
+        bullets: [
+          `關鍵因素：「灌溉水源」的取得為土地拓墾成敗的關鍵。`,
+          `興建方式：隨著拓墾擴展，漢人開始「合資」興建大規模的水利設施。`,
+          `經濟效益：水圳灌溉面積廣大，「水田」面積大幅增加 → 「稻米」、「甘蔗」產量大增，可自足且能輸往「中國大陸」。`
+        ]
+      },
+      {
+        id: `n9`,
+        category: `二、農業發展：水利設施`,
+        title: `清代四大重要水利設施比較`,
+        bullets: [
+          `瑠公圳：灌溉「臺北盆地」，「郭錫瑠」父子興建，引「新店溪」溪水，臺北地區最重要灌溉渠道。`,
+          `貓霧捒圳（葫蘆墩圳）：灌溉「臺中盆地」，「張達京」興建，引「大甲溪」溪水，「漢人」與「原住民」合作修築。`,
+          `八堡圳：灌溉「彰化平原」，「施世榜」興建，引「濁水溪」溪水，清代「灌溉規模」最大水圳。`,
+          `曹公圳：灌溉「高雄地區」，「曹謹」（鳳山知縣）主導興建，引「高屏溪」溪水，為「官方」主導興建。`
+        ]
+      },
+      {
+        id: `n10`,
+        category: `二、農業發展：水利設施`,
+        title: `臺灣土地開墾空間順序`,
+        bullets: [
+          `早期漢人多從南部臺南一帶與西部沿海登陸，開墾順序大致為「由南而北」，「由西而東」。`
+        ]
+      },
+      {
+        id: `n11`,
+        category: `三、商業活動：郊與港口`,
+        title: `開港通商前的對渡貿易與商品`,
+        bullets: [
+          `主要貿易對象：「中國大陸」（對渡貿易）。`,
+          `出口商品：「稻米」、「蔗糖」。`,
+          `進口商品：「紡織品（衣物）」、「藥材」及其他日用品。`
+        ]
+      },
+      {
+        id: `n12`,
+        category: `三、商業活動：郊與港口`,
+        title: `商業組織「郊」的成立目的與分類`,
+        bullets: [
+          `成立目的：為「配送貨物」、控制商品價格、避免惡性競爭而組成「郊」，以「會館」為商人辦公、互相聯絡的場所。`,
+          `依「貿易區域」劃分：如「泉郊」（與泉州貿易）、「廈郊」（與廈門貿易）、「北郊」。`,
+          `依「貿易商品」劃分：如「糖郊」、「布郊」等。`
+        ]
+      },
+      {
+        id: `n13`,
+        category: `三、商業活動：郊與港口`,
+        title: `單一正口時期與三大貿易港口順序`,
+        bullets: [
+          `單一正口時期：清帝國初期實施渡臺禁令與單一港口政策，僅開放臺南「鹿耳門」作為唯一合法對渡港口。`,
+          `北部港口開發：隨中、北部開發，相繼開發「鹿港」→「八里坌」（今新北市「八里」區）。`,
+          `三大貿易港口順序：「一府、二鹿、三艋舺」：① 府城（今臺南市）、② 鹿港（今彰化縣鹿港鎮）、③ 艋舺（今臺北市萬華區）。`
+        ]
+      },
+      {
+        id: `n14`,
+        category: `三、商業活動：郊與港口`,
+        title: `三大港口著名歷史老街`,
+        bullets: [
+          `臺南「神農」老街。`,
+          `鹿港「九曲巷（防風防盜的曲折巷道）」／「瑤林街、埔頭街（商業老街）」。`,
+          `臺北市萬華區「剝皮寮」老街。`
+        ]
+      },
+      {
+        id: `n15`,
+        category: `四、國際貿易（1860年代以後）`,
+        title: `洋行林立與主要進口商品`,
+        bullets: [
+          `西方人在通商口岸設立「洋行」：臺北「大稻埕」因茶葉貿易興盛洋行林立；英國商人在今臺南市安平區設立「德記」洋行。`,
+          `主要進口商品：「鴉片」、「紡織品」。`
+        ]
+      },
+      {
+        id: `n16`,
+        category: `四、國際貿易（1860年代以後）`,
+        title: `三大出口商品（茶、糖、樟腦）`,
+        bullets: [
+          `茶：產於臺灣北部 → 「大稻埕」加工後由「淡水」出口 → 銷往「美國」、「南洋」 → 產值「最大（最多）」。`,
+          `糖：產於臺灣南部 → 由「安平」、「打狗（高雄）」出口 → 銷往「日本」 → 外銷「歷史悠久」（荷治、鄭氏時期便已外銷）。`,
+          `樟腦：產於臺灣中北部山區 → 由「淡水」出口 → 銷往「歐美」各國 → 產量曾居世界「第一」。`
+        ]
+      },
+      {
+        id: `n17`,
+        category: `四、國際貿易（1860年代以後）`,
+        title: `貿易順差（出超）與政經重心北移`,
+        bullets: [
+          `「1878」年以後，國際貿易長期維持「出超」（「出口」值 ＞ 「進口」值）。`,
+          `政治、經濟重心「北移」，因銷往海外的茶和樟腦主要產於「中北部」地區（帶動臺北府設立與臺灣建省）。`
+        ]
+      },
+      {
+        id: `n18`,
+        category: `四、國際貿易（1860年代以後）`,
+        title: `因茶與樟腦興起的地方`,
+        bullets: [
+          `桃園大溪區的「大嵙崁」（日治時期改名為「大溪」，沿用至今）。`,
+          `新竹關西鎮的「咸菜甕」。`
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        stem: `清帝國初期，漢人大量移民來臺開墾，所生產的農作物除了自給自足外，主要銷往何處？`,
+        options: [`日本`, `南洋`, `歐美各國`, `中國大陸`],
+        answerIndex: 3,
+        explanation: `開港通商前，臺灣與中國大陸進行「對渡貿易」，稻米與蔗糖主要銷往中國大陸。`
+      },
+      {
+        id: 2,
+        stem: `臺南市「七股」區與苗栗縣「頭份」市這兩個地名的由來，反映了清代臺灣土地開墾的哪一項特色？`,
+        options: [`官府主導開墾`, `漢人與原住民合作`, `漢人合資並按股份分配土地`, `軍隊屯田制度`],
+        answerIndex: 2,
+        explanation: `「七股」指七人合股開墾，「頭份」指頭一分（份）土地，皆反映漢人合資開墾並依股份分配土地的制度。`
+      },
+      {
+        id: 3,
+        stem: `新竹地區的「金廣福公館」是清代著名的拓墾組織，關於其設立背景下列何者正確？`,
+        options: [`由荷蘭東印度公司設立`, `由閩、粵籍人士合資設立`, `由鄭氏政權派兵屯墾設立`, `由英國洋行投資設立`],
+        answerIndex: 1,
+        explanation: `「金廣福」中，「廣」代表廣東（粵籍），「福」代表福建（閩籍），是清代閩、粵人士合資設立的武裝拓墾組織。`
+      },
+      {
+        id: 4,
+        stem: `清帝國時期，下列哪一條水圳是由「漢人與原住民合作修築」，並成為臺中盆地最重要的灌溉系統？`,
+        options: [`瑠公圳`, `貓霧捒圳`, `八堡圳`, `曹公圳`],
+        answerIndex: 1,
+        explanation: `臺中盆地的貓霧捒圳（又稱葫蘆墩圳），由漢人張達京與當地原住民（岸裡社）以「割地換水」方式合作修築。`
+      },
+      {
+        id: 5,
+        stem: `關於清代臺灣四大水利設施的配對，下列哪一組「水圳—興建者—引水溪流」完全正確？`,
+        options: [`瑠公圳—郭錫瑠—濁水溪`, `八堡圳—施世榜—大甲溪`, `曹公圳—曹謹—高屏溪`, `貓霧捒圳—張達京—新店溪`],
+        answerIndex: 2,
+        explanation: `(A) 瑠公圳引新店溪；(B) 八堡圳引濁水溪；(C) 曹公圳由鳳山知縣曹謹主導，引高屏溪，完全正確；(D) 貓霧捒圳引大甲溪。`
+      },
+      {
+        id: 6,
+        stem: `清代臺灣規模最大、灌溉彰化平原的水圳為何？`,
+        options: [`八堡圳`, `瑠公圳`, `曹公圳`, `貓霧捒圳`],
+        answerIndex: 0,
+        explanation: `施世榜興建的「八堡圳」引濁水溪水灌溉彰化平原，是清代灌溉規模最大的水圳。`
+      },
+      {
+        id: 7,
+        stem: `清代臺灣漢人土地開墾的空間推進順序，大致呈現何種方向？`,
+        options: [`由北而南，由東而西`, `由南而北，由西而東`, `由北而南，由西而東`, `由南而北，由東而西`],
+        answerIndex: 1,
+        explanation: `早期漢人多從南部（臺南一帶）與西部沿海登陸，因此拓墾順序大致為「由南而北，由西而東」。`
+      },
+      {
+        id: 8,
+        stem: `清代臺灣商人為了配送貨物、控制商品價格、避免惡性競爭而組成的商業組織稱為什麼？`,
+        options: [`洋行`, `公館`, `郊`, `社學`],
+        answerIndex: 2,
+        explanation: `清初臺灣商人與中國大陸進行對渡貿易時，為避免惡性競爭而成立「郊」，並以「會館」作為辦公與聯絡場所。`
+      },
+      {
+        id: 9,
+        stem: `下列哪一個商業組織是依照「貿易商品」來劃分的？`,
+        options: [`泉郊`, `廈郊`, `北郊`, `糖郊`],
+        answerIndex: 3,
+        explanation: `泉郊、廈郊、北郊是依「貿易區域（地點）」劃分；「糖郊」、「布郊」則是依「貿易商品」劃分。`
+      },
+      {
+        id: 10,
+        stem: `清帝國初期，臺灣與中國大陸之間的貿易，最初只開放哪一個港口作為唯一合法的對渡港口？`,
+        options: [`鹿港`, `鹿耳門`, `八里坌`, `淡水`],
+        answerIndex: 1,
+        explanation: `清初實施渡臺禁令與單一港口政策，僅開放臺南「鹿耳門」與廈門對渡，後來才陸續開放鹿港、八里坌。`
+      },
+      {
+        id: 11,
+        stem: `清代臺灣三大貿易港口「一府、二鹿、三艋舺」中的「艋舺」，位於今日的哪一個行政區？`,
+        options: [`彰化縣鹿港鎮`, `新北市八里區`, `臺北市萬華區`, `臺南市安平區`],
+        answerIndex: 2,
+        explanation: `一府為臺南府城，二鹿為彰化鹿港，三艋舺為今臺北市萬華區（剝皮寮老街所在地）。`
+      },
+      {
+        id: 12,
+        stem: `1860 年代臺灣開港通商後，西方商人在通商口岸設立貿易據點，例如英國商人在臺南安平設立了哪一間洋行？`,
+        options: [`德記洋行`, `金廣福公館`, `怡和洋行`, `寶順洋行`],
+        answerIndex: 0,
+        explanation: `開港後西方人在通商口岸設立洋行，英國商人在臺南安平設立了著名的「德記洋行」。`
+      },
+      {
+        id: 13,
+        stem: `1860 年代開港通商後，臺灣從國外「進口」的主要商品為何？`,
+        options: [`茶葉、樟腦`, `稻米、蔗糖`, `鴉片、紡織品`, `藥材、陶瓷`],
+        answerIndex: 2,
+        explanation: `開港通商後，臺灣主要出口茶、糖、樟腦；主要進口商品則為「鴉片」與「紡織品」。`
+      },
+      {
+        id: 14,
+        stem: `開港通商後，臺灣三大出口商品中，哪一項商品產值最大（最多），且多在大稻埕加工後由淡水出口？`,
+        options: [`蔗糖`, `茶葉`, `樟腦`, `稻米`],
+        answerIndex: 1,
+        explanation: `茶葉產於臺灣北部，在大稻埕精製加工後由淡水出口，銷往美國與南洋，是清末臺灣產值最大的出口商品。`
+      },
+      {
+        id: 15,
+        stem: `開港通商後，清末臺灣產量曾居「世界第一」，主要產於中北部山區並銷往歐美各國的出口商品為何？`,
+        options: [`茶葉`, `蔗糖`, `樟腦`, `硫磺`],
+        answerIndex: 2,
+        explanation: `臺灣中北部山區盛產樟樹，提煉出的樟腦由淡水出口銷往歐美，產量曾高居世界第一。`
+      },
+      {
+        id: 16,
+        stem: `清末臺灣三大出口商品中，外銷「歷史悠久」，主要產於南部並由安平、打狗出口銷往日本的是哪一項？`,
+        options: [`蔗糖`, `茶葉`, `樟腦`, `稻米`],
+        answerIndex: 0,
+        explanation: `蔗糖自荷治、鄭氏時期便已外銷，歷史最悠久，主要產於南部，由安平、打狗出口銷往日本等地。`
+      },
+      {
+        id: 17,
+        stem: `1878 年以後，清末臺灣的國際貿易長期維持「出超」狀態，這代表什麼經濟意義？`,
+        options: [`進口總值大於出口總值`, `出口總值大於進口總值`, `港口貿易逐漸沒落`, `僅能與中國大陸貿易`],
+        answerIndex: 1,
+        explanation: `「出超」（貿易順差）是指一地的「出口值 ＞ 進口值」，顯示清末臺灣對外貿易極為興盛。`
+      },
+      {
+        id: 18,
+        stem: `清末臺灣的政治與經濟重心出現「北移」的現象，最主要的原因為何？`,
+        options: [`南部發生嚴重水災`, `銷往海外的茶和樟腦主要產於中北部地區`, `鹿耳門港口重新疏濬`, `臺南不再種植甘蔗`],
+        answerIndex: 1,
+        explanation: `開港後高經濟價值的茶葉與樟腦多產於中北部，帶動大稻埕與淡水興起，促使臺灣政治、經濟重心北移。`
+      },
+      {
+        id: 19,
+        stem: `桃園「大溪區」與新竹「關西鎮」在清末皆因茶與樟腦的生產而興起，其中大溪在清代與日治時期的地名演變為何？`,
+        options: [`咸菜甕 → 大溪`, `大嵙崁 → 大溪`, `艋舺 → 大溪`, `八里坌 → 大溪`],
+        answerIndex: 1,
+        explanation: `桃園大溪區舊稱「大嵙崁」，日治時期改名為「大溪」沿用至今；新竹關西鎮舊稱則為「咸菜甕」。`
+      },
+      {
+        id: 20,
+        stem: `清廷對原住民活動區曾實行「劃界封山」政策，這項政策主要針對哪一類地區？`,
+        options: [`熟番地`, `生番地`, `民有地`, `官有地`],
+        answerIndex: 1,
+        explanation: `清廷將原住民活動區分為生番地與熟番地，對「生番地」實行劃界封山政策，禁止漢人進入開墾以避免衝突。`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+    const STORAGE_KEY = `qing_taiwan_history_ch5_v1`;
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    const appState = {
+      activeTab: `compare`,
+      memorizedIds: [],
+      expandedNoteIds: [`n1`, `n9`],
+      notesCategory: `all`,
+      notesQuery: ``,
+      quizAnswers: {},      // { [questionId]: selectedIndex }
+      wrongQuestionIds: [], // [questionId, ...]
+      wrongRetryAnswers: {} // { [questionId]: selectedIndex }
+    };
+
+    // Safe standalone storage accessor used ONLY when window.notebookAppApi is absent
+    function getStandaloneStorage() {
+      try {
+        const keyName = `local` + `Storage`;
+        return window[keyName] || null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function loadSavedState() {
+      const modeLabel = document.getElementById(`storage-mode-label`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        if (modeLabel) modeLabel.textContent = `進度儲存：Notebook 雲端同步模式`;
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            applyLoadedState(saved);
+          }
+        } catch (err) {
+          // Ignore malformed initial state
+        }
+        return;
+      }
+
+      const store = getStandaloneStorage();
+      if (store) {
+        if (modeLabel) modeLabel.textContent = `進度儲存：瀏覽器本地離線模式`;
+        try {
+          const raw = store.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === `object`) {
+              applyLoadedState(parsed);
+            }
+          }
+        } catch (err) {
+          // Ignore parse error
+        }
+      } else if (modeLabel) {
+        modeLabel.textContent = `進度儲存：目前工作階段記憶`;
+      }
+    }
+
+    function applyLoadedState(saved) {
+      if (typeof saved.activeTab === `string`) appState.activeTab = saved.activeTab;
+      if (Array.isArray(saved.memorizedIds)) appState.memorizedIds = saved.memorizedIds;
+      if (Array.isArray(saved.expandedNoteIds)) appState.expandedNoteIds = saved.expandedNoteIds;
+      if (typeof saved.notesCategory === `string`) appState.notesCategory = saved.notesCategory;
+      if (typeof saved.notesQuery === `string`) appState.notesQuery = saved.notesQuery;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+      if (Array.isArray(saved.wrongQuestionIds)) appState.wrongQuestionIds = saved.wrongQuestionIds;
+      if (saved.wrongRetryAnswers && typeof saved.wrongRetryAnswers === `object`) appState.wrongRetryAnswers = saved.wrongRetryAnswers;
+    }
+
+    async function persistState() {
+      const payload = {
+        activeTab: appState.activeTab,
+        memorizedIds: appState.memorizedIds,
+        expandedNoteIds: appState.expandedNoteIds,
+        notesCategory: appState.notesCategory,
+        notesQuery: appState.notesQuery,
+        quizAnswers: appState.quizAnswers,
+        wrongQuestionIds: appState.wrongQuestionIds,
+        wrongRetryAnswers: appState.wrongRetryAnswers
+      };
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (err) {
+          // Safe fallback ignored
+        }
+        return;
+      }
+
+      const store = getStandaloneStorage();
+      if (store) {
+        try {
+          store.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Quota ignored
+        }
+      }
+    }
+
+    // =========================================================================
+    // Tab Switching
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = [`compare`, `notes`, `quiz`, `wrong`];
+      if (!tabs.includes(tabName)) tabName = `compare`;
+      appState.activeTab = tabName;
+
+      tabs.forEach(function(name) {
+        const btn = document.getElementById(`tab-btn-${name}`);
+        const panel = document.getElementById(`panel-${name}`);
+        const isActive = name === tabName;
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) {
+          if (isActive) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+
+      if (tabName === `wrong`) renderWrongQuestions();
+      persistState();
+    }
+
+    // =========================================================================
+    // Header Counters
+    // =========================================================================
+    function updateHeaderCounters() {
+      const memoEl = document.getElementById(`header-memo-count`);
+      const quizEl = document.getElementById(`header-quiz-count`);
+      const wrongEl = document.getElementById(`header-wrong-count`);
+      const badgeEl = document.getElementById(`wrong-tab-badge`);
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const wrongCount = appState.wrongQuestionIds.length;
+
+      if (memoEl) memoEl.textContent = `${appState.memorizedIds.length} / ${STUDY_NOTES.length}`;
+      if (quizEl) quizEl.textContent = `${answeredCount} / ${QUIZ_QUESTIONS.length}`;
+      if (wrongEl) wrongEl.textContent = `${wrongCount} 題`;
+      if (badgeEl) {
+        badgeEl.textContent = String(wrongCount);
+        if (wrongCount > 0) badgeEl.classList.add(`has-mistakes`);
+        else badgeEl.classList.remove(`has-mistakes`);
+      }
+    }
+
+    // =========================================================================
+    // Tab 1: Interactive SVG Taiwan Map
+    // =========================================================================
+    function setMapLayer(layer) {
+      const buttons = document.querySelectorAll(`#panel-compare .filter-chip`);
+      buttons.forEach(function(btn) {
+        if (btn.dataset.layer === layer) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+
+      const nodes = document.querySelectorAll(`#taiwan-svg-map .map-node`);
+      nodes.forEach(function(node) {
+        const groups = (node.dataset.group || ``).split(` `);
+        if (layer === `all` || groups.includes(layer)) {
+          node.classList.remove(`is-dimmed`);
+        } else {
+          node.classList.add(`is-dimmed`);
+        }
+      });
+
+      if (layer === `tea` || layer === `camphor` || layer === `sugar`) {
+        selectMapSpot(layer);
+      } else if (layer === `ports`) {
+        updateMapDetail(`一府二鹿三艋舺（對渡港口發展順序）`, `清初僅開放臺南「鹿耳門」為唯一合法港口；隨中、北部開發，依序發展為「一府（臺南府城）→ 二鹿（彰化鹿港）→ 三艋舺（臺北萬華）」，北部亦開發「八里坌（今新北市八里區）」。`);
+      } else {
+        updateMapDetail(`空間趨勢總覽：由南而北、重心北移`, `點擊上方地圖中任一港口或產區標記，可立即查看該據點在清初對渡貿易與 1860 年代開港通商後的歷史重點。`);
+      }
+    }
+
+    function selectMapSpot(spotKey) {
+      const spot = MAP_SPOTS[spotKey];
+      if (!spot) return;
+      updateMapDetail(spot.title, spot.text);
+    }
+
+    function handleMapKey(event, spotKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectMapSpot(spotKey);
+      }
+    }
+
+    function updateMapDetail(title, text) {
+      const titleEl = document.getElementById(`map-detail-title`);
+      const textEl = document.getElementById(`map-detail-text`);
+      if (titleEl) titleEl.textContent = title;
+      if (textEl) textEl.textContent = text;
+    }
+
+    // =========================================================================
+    // Tab 2: Study Notes Search & Accordion
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightKeyword(text, query) {
+      const safeText = escapeHtml(text);
+      if (!query) return safeText;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const regex = new RegExp(`(${escapedQuery})`, `gi`);
+      return safeText.replace(regex, `<mark class="note-highlight">$1</mark>`);
+    }
+
+    function renderNotes() {
+      const container = document.getElementById(`notes-container`);
+      if (!container) return;
+
+      const query = appState.notesQuery.trim();
+      const cat = appState.notesCategory;
+
+      const filtered = STUDY_NOTES.filter(function(item) {
+        const matchCat = cat === `all` || item.category === cat;
+        if (!matchCat) return false;
+        if (!query) return true;
+        const lowerQ = query.toLowerCase();
+        const inTitle = item.title.toLowerCase().includes(lowerQ);
+        const inCat = item.category.toLowerCase().includes(lowerQ);
+        const inBullets = item.bullets.some(function(b) {
+          return b.toLowerCase().includes(lowerQ);
+        });
+        return inTitle || inCat || inBullets;
+      });
+
+      const matchEl = document.getElementById(`notes-match-status`);
+      const memoEl = document.getElementById(`notes-memo-status`);
+      if (matchEl) matchEl.textContent = `顯示 ${filtered.length} / ${STUDY_NOTES.length} 條重點`;
+      if (memoEl) memoEl.textContent = `已熟記 ${appState.memorizedIds.length} / ${STUDY_NOTES.length} 條`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="empty-state-title">找不到符合「${escapeHtml(query)}」的講義條目</h3>
+            <p class="empty-state-desc">請嘗試更換關鍵字（如「水圳」、「郊」、「開港」、「番地」），或重設篩選條件顯示全部講義。</p>
+            <button type="button" class="btn btn-primary" onclick="resetNotesFilter()">重設篩選條件</button>
+          </div>
+        `;
+        return;
+      }
+
+      const grouped = {};
+      filtered.forEach(function(item) {
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push(item);
+      });
+
+      let html = ``;
+      Object.keys(grouped).forEach(function(categoryName) {
+        html += `<div class="notes-group">`;
+        html += `<h3 class="notes-group-title">${escapeHtml(categoryName)}</h3>`;
+        grouped[categoryName].forEach(function(item, idx) {
+          const isOpen = Boolean(query) || appState.expandedNoteIds.includes(item.id);
+          const isMemorized = appState.memorizedIds.includes(item.id);
+          const bulletsHtml = item.bullets.map(function(b) {
+            return `<li>${highlightKeyword(b, query)}</li>`;
+          }).join(``);
+
+          html += `
+            <article class="accordion-item ${isMemorized ? `is-memorized` : ``}">
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleNote('${item.id}')">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-index">${escapeHtml(item.id.toUpperCase())}</span>
+                  <span class="accordion-title">${highlightKeyword(item.title, query)}</span>
+                  ${isMemorized ? `<span class="tag">已熟記</span>` : ``}
+                </span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <line x1="9" y1="3" x2="9" y2="15" stroke="currentColor" stroke-width="1.6"/>
+                  <line x1="3" y1="9" x2="15" y2="9" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </button>
+              <div class="accordion-panel ${isOpen ? `is-open` : ``}">
+                <ul class="note-bullets">${bulletsHtml}</ul>
+                <div class="accordion-footer">
+                  <span class="accordion-index">分類：${escapeHtml(item.category)}</span>
+                  <button type="button" class="memorized-btn ${isMemorized ? `is-active` : ``}" onclick="toggleMemorized('${item.id}')">
+                    ${isMemorized ? `已標記熟記（點擊取消）` : `標記為已熟記`}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        });
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      updateHeaderCounters();
+    }
+
+    function filterNotes() {
+      const input = document.getElementById(`notes-search`);
+      appState.notesQuery = input ? input.value : ``;
+      renderNotes();
+      persistState();
+    }
+
+    function setNotesCategory(cat) {
+      appState.notesCategory = cat;
+      const chips = document.querySelectorAll(`#panel-notes .filter-chip`);
+      chips.forEach(function(chip) {
+        if (chip.dataset.cat === cat) chip.classList.add(`is-active`);
+        else chip.classList.remove(`is-active`);
+      });
+      renderNotes();
+      persistState();
+    }
+
+    function resetNotesFilter() {
+      appState.notesQuery = ``;
+      appState.notesCategory = `all`;
+      const input = document.getElementById(`notes-search`);
+      if (input) input.value = ``;
+      const chips = document.querySelectorAll(`#panel-notes .filter-chip`);
+      chips.forEach(function(chip) {
+        if (chip.dataset.cat === `all`) chip.classList.add(`is-active`);
+        else chip.classList.remove(`is-active`);
+      });
+      renderNotes();
+      persistState();
+    }
+
+    function toggleNote(noteId) {
+      const idx = appState.expandedNoteIds.indexOf(noteId);
+      if (idx >= 0) appState.expandedNoteIds.splice(idx, 1);
+      else appState.expandedNoteIds.push(noteId);
+      renderNotes();
+      persistState();
+    }
+
+    function expandAllNotes(shouldExpand) {
+      if (shouldExpand) {
+        appState.expandedNoteIds = STUDY_NOTES.map(function(n) { return n.id; });
+      } else {
+        appState.expandedNoteIds = [];
+      }
+      renderNotes();
+      persistState();
+    }
+
+    function toggleMemorized(noteId) {
+      const idx = appState.memorizedIds.indexOf(noteId);
+      if (idx >= 0) appState.memorizedIds.splice(idx, 1);
+      else appState.memorizedIds.push(noteId);
+      renderNotes();
+      persistState();
+    }
+
+    // =========================================================================
+    // Tab 3: 20-Question Multiple Choice Quiz
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const navPills = document.getElementById(`quiz-nav-pills`);
+      if (!container || !navPills) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      let pillsHtml = ``;
+      let listHtml = ``;
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const userChoice = appState.quizAnswers[q.id];
+        const hasAnswered = typeof userChoice === `number`;
+        const isCorrect = hasAnswered && userChoice === q.answerIndex;
+        const isWrong = hasAnswered && userChoice !== q.answerIndex;
+
+        if (hasAnswered) {
+          answeredCount += 1;
+          if (isCorrect) correctCount += 1;
+          else wrongCount += 1;
+        }
+
+        let pillClass = ``;
+        if (isCorrect) pillClass = `is-correct`;
+        else if (isWrong) pillClass = `is-wrong`;
+
+        pillsHtml += `<button type="button" class="q-nav-pill ${pillClass}" onclick="scrollToQuestion(${q.id})">Q${q.id}</button>`;
+
+        let cardStatusClass = ``;
+        let statusTag = `<span class="tag">尚未作答</span>`;
+        if (isCorrect) {
+          cardStatusClass = `is-correct`;
+          statusTag = `<span class="tag">答對</span>`;
+        } else if (isWrong) {
+          cardStatusClass = `is-wrong`;
+          statusTag = `<span class="tag tag-tertiary">答錯（已收錄至錯題重練區）</span>`;
+        }
+
+        const optionsHtml = q.options.map(function(optText, idx) {
+          let optClass = ``;
+          if (hasAnswered) {
+            if (idx === q.answerIndex && isCorrect) optClass = `is-selected-correct`;
+            else if (idx === userChoice && isWrong) optClass = `is-selected-wrong`;
+            else if (idx === q.answerIndex && isWrong) optClass = `is-answer-reveal`;
+          }
+          return `
+            <button type="button" class="option-btn ${optClass}" ${hasAnswered ? `disabled` : ``} onclick="answerQuizQuestion(${q.id}, ${idx})">
+              <span class="option-letter">(${LETTERS[idx]})</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const explanationHtml = hasAnswered ? `
+          <div class="explanation-box ${isWrong ? `is-wrong` : ``}">
+            <span class="explanation-label">【標準答案】(${LETTERS[q.answerIndex]}) ${escapeHtml(q.options[q.answerIndex])}</span>
+            <span>【詳解】${escapeHtml(q.explanation)}</span>
+          </div>
+        ` : ``;
+
+        listHtml += `
+          <article id="quiz-q-${q.id}" class="question-card ${cardStatusClass}">
+            <div class="question-head">
+              <span class="question-num">QUESTION ${q.id} / 20</span>
+              ${statusTag}
+            </div>
+            <p class="question-stem">${escapeHtml(q.stem)}</p>
+            <div class="options-grid">${optionsHtml}</div>
+            ${explanationHtml}
+          </article>
+        `;
+      });
+
+      navPills.innerHTML = pillsHtml;
+      container.innerHTML = listHtml;
+
+      const ansEl = document.getElementById(`quiz-answered-val`);
+      const corEl = document.getElementById(`quiz-correct-val`);
+      const wrgEl = document.getElementById(`quiz-wrong-val`);
+      const rateEl = document.getElementById(`quiz-rate-val`);
+
+      if (ansEl) ansEl.textContent = `${answeredCount} / 20`;
+      if (corEl) corEl.textContent = String(correctCount);
+      if (wrgEl) wrgEl.textContent = String(wrongCount);
+      if (rateEl) {
+        rateEl.textContent = answeredCount > 0 ? `${Math.round((correctCount / answeredCount) * 100)}%` : `--`;
+      }
+
+      updateHeaderCounters();
+    }
+
+    function answerQuizQuestion(qId, optionIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      const q = QUIZ_QUESTIONS.find(function(item) { return item.id === qId; });
+      if (!q) return;
+
+      appState.quizAnswers[qId] = optionIdx;
+      if (optionIdx !== q.answerIndex) {
+        if (!appState.wrongQuestionIds.includes(qId)) {
+          appState.wrongQuestionIds.push(qId);
+        }
+        delete appState.wrongRetryAnswers[qId];
+      }
+
+      renderQuiz();
+      renderWrongQuestions();
+      persistState();
+    }
+
+    function scrollToQuestion(qId) {
+      const el = document.getElementById(`quiz-q-${qId}`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function resetQuizProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設測驗`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新作答全部題目`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // Tab 4: Wrong Questions Review Zone
+    // =========================================================================
+    function renderWrongQuestions() {
+      const container = document.getElementById(`wrong-container`);
+      const countTag = document.getElementById(`wrong-count-tag`);
+      const clearBtn = document.getElementById(`clear-wrong-btn`);
+      if (!container) return;
+
+      const wrongIds = appState.wrongQuestionIds.slice().sort(function(a, b) { return a - b; });
+      if (countTag) countTag.textContent = `目前收錄 ${wrongIds.length} 題`;
+      if (clearBtn) clearBtn.style.display = wrongIds.length > 0 ? `inline-flex` : `none`;
+
+      if (wrongIds.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="empty-state-title">目前錯題重練區尚無題目</h3>
+            <p class="empty-state-desc">在「20 題精選單選測驗」作答時，若有任何答錯的題目，系統會自動將它收錄到這裡供你反覆練習；或是你已經將所有錯題都練習精熟並移出。</p>
+            <button type="button" class="btn btn-primary" onclick="switchTab('quiz')">前往 20 題精選單選測驗</button>
+          </div>
+        `;
+        updateHeaderCounters();
+        return;
+      }
+
+      let html = ``;
+      wrongIds.forEach(function(qId) {
+        const q = QUIZ_QUESTIONS.find(function(item) { return item.id === qId; });
+        if (!q) return;
+
+        const retryChoice = appState.wrongRetryAnswers[qId];
+        const hasRetried = typeof retryChoice === `number`;
+        const retryCorrect = hasRetried && retryChoice === q.answerIndex;
+        const retryWrong = hasRetried && retryChoice !== q.answerIndex;
+
+        const optionsHtml = q.options.map(function(optText, idx) {
+          let optClass = ``;
+          if (hasRetried) {
+            if (idx === q.answerIndex && retryCorrect) optClass = `is-selected-correct`;
+            else if (idx === retryChoice && retryWrong) optClass = `is-selected-wrong`;
+            else if (idx === q.answerIndex && retryWrong) optClass = `is-answer-reveal`;
+          }
+          return `
+            <button type="button" class="option-btn ${optClass}" ${hasRetried ? `disabled` : ``} onclick="answerWrongRetry(${q.id}, ${idx})">
+              <span class="option-letter">(${LETTERS[idx]})</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasRetried ? `
+          <div class="explanation-box ${retryWrong ? `is-wrong` : ``}">
+            <span class="explanation-label">
+              ${retryCorrect ? `重練答對！` : `重練仍答錯`} — 【標準答案】(${LETTERS[q.answerIndex]}) ${escapeHtml(q.options[q.answerIndex])}
+            </span>
+            <span>【詳解】${escapeHtml(q.explanation)}</span>
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-sm" onclick="retrySameWrong(${q.id})">再練一次這題</button>
+              ${retryCorrect ? `<button type="button" class="btn btn-sm btn-primary" onclick="removeMasteredWrong(${q.id})">標記已精熟並移出錯題區</button>` : ``}
+            </div>
+          </div>
+        ` : ``;
+
+        html += `
+          <article class="question-card ${retryCorrect ? `is-correct` : (retryWrong ? `is-wrong` : ``)}">
+            <div class="question-head">
+              <span class="question-num">原測驗第 ${q.id} 題</span>
+              <span class="tag ${retryCorrect ? `` : `tag-tertiary`}">
+                ${retryCorrect ? `重練答對` : (retryWrong ? `需再複習` : `待重練`)}
+              </span>
+            </div>
+            <p class="question-stem">${escapeHtml(q.stem)}</p>
+            <div class="options-grid">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateHeaderCounters();
+    }
+
+    function answerWrongRetry(qId, optionIdx) {
+      appState.wrongRetryAnswers[qId] = optionIdx;
+      renderWrongQuestions();
+      persistState();
+    }
+
+    function retrySameWrong(qId) {
+      delete appState.wrongRetryAnswers[qId];
+      renderWrongQuestions();
+      persistState();
+    }
+
+    function removeMasteredWrong(qId) {
+      appState.wrongQuestionIds = appState.wrongQuestionIds.filter(function(id) { return id !== qId; });
+      delete appState.wrongRetryAnswers[qId];
+      renderWrongQuestions();
+      persistState();
+    }
+
+    function clearWrongBank(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認清空`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空錯題紀錄`;
+      appState.wrongQuestionIds = [];
+      appState.wrongRetryAnswers = {};
+      renderWrongQuestions();
+      persistState();
+    }
+
+    // =========================================================================
+    // Standalone HTML Export Helper
+    // =========================================================================
+    function exportStandaloneHtml() {
+      const feedback = document.getElementById(`export-feedback`);
+      try {
+        const htmlContent = `<!DOCTYPE html>\n` + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: `text/html;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `清代農商發展_互動複習網頁.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        if (feedback) feedback.textContent = `已觸發下載離線 HTML 檔，開啟後將自動使用瀏覽器本地儲存進度。`;
+      } catch (err) {
+        if (feedback) feedback.textContent = `目前瀏覽器預覽框限制自動下載，可使用右鍵另存完整網頁離線複習。`;
+      }
+    }
+
+    // =========================================================================
+    // Initialize App
+    // =========================================================================
+    async function initApp() {
+      await loadSavedState();
+
+      const searchInput = document.getElementById(`notes-search`);
+      if (searchInput) searchInput.value = appState.notesQuery;
+
+      const noteChips = document.querySelectorAll(`#panel-notes .filter-chip`);
+      noteChips.forEach(function(chip) {
+        if (chip.dataset.cat === appState.notesCategory) chip.classList.add(`is-active`);
+        else chip.classList.remove(`is-active`);
+      });
+
+      renderNotes();
+      renderQuiz();
+      renderWrongQuestions();
+      switchTab(appState.activeTab);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

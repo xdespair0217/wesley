@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>七年級數學段考錯題重練與完整詳解｜蘆洲國中 114 上第 2 次段考</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln + 無印極簡日系風 (暖米白底色配低飽和墨綠重點色) */
+      --background: #FAF8F2;
+      --surface-container-low: #F2EFE5;
+      --surface-container: #E9E4D6;
+      --surface-container-high: #DFD8C6;
+      --surface-card: #FFFFFF;
+
+      /* Ink */
+      --on-surface: #1F2420;
+      --on-surface-variant: #595E56;
+
+      /* Rules */
+      --outline: #3B5240;
+      --outline-variant: #D7D1C2;
+
+      /* Accents: 低飽和墨綠 + 窯燒朱印 */
+      --primary: #3B5240;
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE5;
+      --on-primary-container: #243628;
+      --secondary: #4A5D46;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* Semantic */
+      --positive: #2E6041;
+      --positive-container: #E4EFE7;
+      --warning: #8A6528;
+      --warning-container: #F5EFE0;
+      --error-container: #F6E6E4;
+      --focus: #3B5240;
+
+      /* Data / Diagram palette */
+      --data-1: #3B5240;
+      --data-2: #9E3B2B;
+      --data-3: #1F2420;
+      --data-4: #8A6528;
+      --data-context: #C9C3B4;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 3px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Type scale (Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Header */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-main {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+    .display-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .subhead-moss {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.5;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Top Horizontal Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-weight: 500;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.375rem;
+      height: 1.375rem;
+      padding: 0 0.35rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+    }
+    .tab-btn[aria-selected="true"] .tab-badge {
+      background: var(--on-primary);
+      color: var(--primary);
+      border-color: var(--on-primary);
+    }
+    .tab-badge.has-mistakes {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .panel-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-danger-outline {
+      background: var(--surface-card);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Tab 1: Formulas */
+    .formula-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .formula-card {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .formula-copy {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .formula-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+    .formula-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .formula-mnemonic {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .formula-detail {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .formula-refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .ref-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .ref-chip:hover {
+      background: var(--primary-container);
+    }
+    .formula-diagram {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+    .svg-box {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Tab 2: 25-Question Study Guide */
+    .guide-toolbar {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .guide-section {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    .guide-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline);
+      margin-bottom: var(--space-xs);
+    }
+    .guide-section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .guide-section-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Accordion Cards */
+    .accordion-card {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .accordion-card.is-mistake {
+      border-left: 3px solid var(--tertiary);
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container-low);
+    }
+    .q-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.2rem 0.5rem;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .q-preview {
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .q-trigger-right {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .status-pill.mistake {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .status-pill.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .chevron-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-micro) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    .accordion-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      border-top: var(--rule-linen);
+      background: var(--background);
+      gap: var(--space-md);
+    }
+    .accordion-body.open {
+      display: grid;
+    }
+    .q-full-stem {
+      font-weight: 500;
+      color: var(--on-surface);
+      background: var(--surface-card);
+      padding: var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .options-list-static {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .solution-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .answer-box {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .steps-box {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .box-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .pitfall-box {
+      background: var(--warning-container);
+      border-left: 3px solid var(--warning);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Tab 3: Interactive Quiz */
+    .quiz-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .washi-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .washi-card .note {
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .quiz-workspace {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-nav-panel {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .nav-cell {
+      min-height: 44px;
+      padding: 0;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-cell:hover {
+      background: var(--surface-container);
+    }
+    .nav-cell.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      font-weight: 700;
+    }
+    .nav-cell.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .nav-cell.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .nav-legend {
+      display: grid;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      display: inline-block;
+    }
+    .legend-swatch.correct { background: var(--positive-container); border-color: var(--positive); }
+    .legend-swatch.wrong { background: var(--error-container); border-color: var(--error); }
+    .legend-swatch.idle { background: var(--surface-container-low); }
+
+    .quiz-card {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-stem {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 50px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-btn.selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.selected-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .option-btn.selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.selected-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-btn.reveal-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .option-btn.reveal-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .feedback-panel {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .verdict-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .verdict-banner.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+    .verdict-banner.wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .quiz-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Tab 4: Mistake Notebook */
+    .empty-state {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state p {
+      margin: 0;
+      max-width: 54ch;
+      color: var(--on-surface-variant);
+    }
+    .mistake-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .mistake-card {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mistake-card.mastered {
+      border-left-color: var(--positive);
+    }
+    .mistake-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    /* Notice Toast / Inline Status */
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Math formatting helpers */
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: super;
+    }
+    .step-line {
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 860px) {
+      .formula-card {
+        grid-template-columns: 1fr;
+      }
+      .quiz-workspace {
+        grid-template-columns: 1fr;
+      }
+      .quiz-stats-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md);
+      }
+      .tabs-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+      .masthead {
+        flex-direction: column;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        align-self: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-main">
+        <span class="kicker">GRADE 7 MATHEMATICS · EXAM REVIEW WORKBOOK</span>
+        <h1 class="display-title">七年級數學段考錯題重練與完整詳解</h1>
+        <p class="subhead-moss">新北市立蘆洲國民中學 114 學年度第 1 學期第 2 次段考｜範圍：2-1～2-4</p>
+        <div class="masthead-meta">
+          <span class="meta-tag">因數與倍數</span>
+          <span class="meta-tag">最大公因數與最小公倍數</span>
+          <span class="meta-tag">分數四則運算與指數律</span>
+          <span class="meta-tag">全卷共 25 題 · 滿分 100 分</span>
+        </div>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">七上段考</div>
+    </header>
+
+    <nav class="tabs-bar" role="tablist" aria-label="學習功能分頁">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-formulas" aria-selected="true" aria-controls="panel-formulas" onclick="switchTab('formulas')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>五大易錯口訣</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-guide" aria-selected="false" aria-controls="panel-guide" onclick="switchTab('guide')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span>25 題詳解講義</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>25 題互動測驗</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-mistakes" aria-selected="false" aria-controls="panel-mistakes" onclick="switchTab('mistakes')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>錯題重練區</span>
+        <span class="tab-badge" id="mistake-count-badge">0</span>
+      </button>
+    </nav>
+
+    <!-- 分頁一：考前必背五大易錯口訣 -->
+    <section id="panel-formulas" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-formulas">
+      <div class="panel-intro">
+        <div>
+          <h2 class="section-title">考前必背五大易錯口訣</h2>
+          <p class="section-desc">整理本份段考最常失分的五個關鍵陷阱，搭配幾何與算式圖解，點擊對應題號可直接跳至詳解講義複習。</p>
+        </div>
+      </div>
+
+      <div class="formula-grid">
+        <!-- 口訣一 -->
+        <article class="formula-card">
+          <div class="formula-copy">
+            <span class="formula-index">KEY CONCEPT 01 · 最小公倍數短除法</span>
+            <h3 class="formula-heading">口訣一：三數求最小公倍數，任兩數有公因數就要繼續除</h3>
+            <div class="formula-mnemonic">「最小公倍數，兩兩互質才算完；標準分解式，有出現全取且次方取大。」</div>
+            <p class="formula-detail">計算 [24, 20, 12] 時，提出兩次 2 後得到 (6, 5, 3)。雖然三數已沒有共同公因數，但 6 和 3 仍有公因數 3！若在 (6, 5, 3) 停下會誤算成 360；必須再提 3（5 照抄下來）得到 (2, 5, 1) 兩兩互質，正確答案為 2 × 2 × 3 × 2 × 5 × 1 = 120。</p>
+            <div class="formula-refs">
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q10')">查看 Q10 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q12')">查看 Q12 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q19')">查看 Q19 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q24')">查看 Q24 詳解</button>
+            </div>
+          </div>
+          <div class="formula-diagram">
+            <svg class="svg-box" viewBox="0 0 380 220" role="img" aria-label="24、20、12 短除法步驟與兩兩互質示意圖">
+              <rect x="4" y="4" width="372" height="212" rx="4" fill="var(--surface-card)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- L-ladder 1 -->
+              <text x="36" y="42" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--primary)">2</text>
+              <polyline points="54,22 54,52 215,52" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="74" y="42" font-family="var(--font-label)" font-size="15" fill="var(--on-surface)">24</text>
+              <text x="128" y="42" font-family="var(--font-label)" font-size="15" fill="var(--on-surface)">20</text>
+              <text x="180" y="42" font-family="var(--font-label)" font-size="15" fill="var(--on-surface)">12</text>
+              <!-- L-ladder 2 -->
+              <text x="36" y="78" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--primary)">2</text>
+              <polyline points="54,58 54,88 215,88" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="74" y="78" font-family="var(--font-label)" font-size="15" fill="var(--on-surface)">12</text>
+              <text x="128" y="78" font-family="var(--font-label)" font-size="15" fill="var(--on-surface)">10</text>
+              <text x="184" y="78" font-family="var(--font-label)" font-size="15" fill="var(--on-surface)">6</text>
+              <!-- Row 3 with warning -->
+              <text x="36" y="114" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--tertiary)">3</text>
+              <polyline points="54,94 54,124 215,124" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="78" y="114" font-family="var(--font-label)" font-size="15" font-weight="600" fill="var(--tertiary)">6</text>
+              <text x="132" y="114" font-family="var(--font-label)" font-size="15" fill="var(--on-surface)">5</text>
+              <text x="184" y="114" font-family="var(--font-label)" font-size="15" font-weight="600" fill="var(--tertiary)">3</text>
+              <!-- Arrow explaining warning -->
+              <line x1="222" y1="110" x2="244" y2="110" stroke="var(--tertiary)" stroke-width="1.2"/>
+              <rect x="246" y="88" width="118" height="44" rx="2" fill="var(--error-container)" stroke="var(--tertiary)" stroke-width="1"/>
+              <text x="254" y="106" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--tertiary)">6 與 3 仍有公因數 3</text>
+              <text x="254" y="123" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">停在這裡會誤算 360</text>
+              <!-- Final row -->
+              <text x="78" y="152" font-family="var(--font-label)" font-size="16" font-weight="700" fill="var(--primary)">2</text>
+              <text x="132" y="152" font-family="var(--font-label)" font-size="16" font-weight="700" fill="var(--primary)">5</text>
+              <text x="184" y="152" font-family="var(--font-label)" font-size="16" font-weight="700" fill="var(--primary)">1</text>
+              <text x="246" y="152" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--primary)">已兩兩互質（5 直接照抄）</text>
+              <!-- Result bar -->
+              <rect x="20" y="170" width="340" height="32" rx="2" fill="var(--primary-container)"/>
+              <text x="190" y="191" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--on-primary-container)">[24, 20, 12] = 2 × 2 × 3 × 2 × 5 × 1 = 120</text>
+            </svg>
+            <span class="diagram-caption">圖一：短除法須除至任兩數皆互質為止（Q10 範例）</span>
+          </div>
+        </article>
+
+        <!-- 口訣二 -->
+        <article class="formula-card">
+          <div class="formula-copy">
+            <span class="formula-index">KEY CONCEPT 02 · 負數次方與分數大小比較</span>
+            <h3 class="formula-heading">口訣二：括號內負數偶次方變正；真分數次方越大反而越小</h3>
+            <div class="formula-mnemonic">「負數括號偶變正、奇仍負；正真分數越乘越接近零。」</div>
+            <p class="formula-detail">在 Q16 中，(-8)² 代表 (-8) × (-8) = +64，絕對不是 -64！在 Q21 中，比較甲 = (-7/13)²、乙 = (-7/13)³、丙 = (-7/13)⁴ 時，乙是奇數次方為負數（最小）；甲和丙是偶數次方皆為正數，因 7/13 小於 1，次方越大反而越小，所以甲 ＞ 丙 ＞ 乙。</p>
+            <div class="formula-refs">
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q16')">查看 Q16 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q21')">查看 Q21 詳解</button>
+            </div>
+          </div>
+          <div class="formula-diagram">
+            <svg class="svg-box" viewBox="0 0 380 220" role="img" aria-label="負數奇偶次方數線位置與真分數次方大小示意圖">
+              <rect x="4" y="4" width="372" height="212" rx="4" fill="var(--surface-card)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Top comparison cards -->
+              <rect x="20" y="18" width="164" height="48" rx="2" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="1"/>
+              <text x="102" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--positive)">(-8)² = (-8)×(-8) = +64</text>
+              <text x="102" y="56" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">負號在括號內 → 偶次方為正</text>
+
+              <rect x="196" y="18" width="164" height="48" rx="2" fill="var(--error-container)" stroke="var(--tertiary)" stroke-width="1"/>
+              <text x="278" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--tertiary)">(-0.5)³ = (-1/2)³ = -1/8</text>
+              <text x="278" y="56" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">奇數次方 → 結果仍為負</text>
+
+              <!-- Number line -->
+              <line x1="28" y1="138" x2="352" y2="138" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <polygon points="352,134 360,138 352,142" fill="var(--on-surface)"/>
+              <!-- Ticks: -1, 0, +1 -->
+              <line x1="65" y1="132" x2="65" y2="144" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="65" y="160" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">-1</text>
+
+              <line x1="190" y1="128" x2="190" y2="148" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="190" y="164" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--on-surface)">0</text>
+
+              <line x1="315" y1="132" x2="315" y2="144" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="315" y="160" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">+1</text>
+
+              <!-- Points Yi (-7/13)^3 ~ -0.156, Bing (-7/13)^4 ~ +0.084, Jia (-7/13)^2 ~ +0.29 -->
+              <circle cx="152" cy="138" r="5" fill="var(--tertiary)"/>
+              <text x="142" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--tertiary)">乙 (-7/13)³</text>
+              <line x1="152" y1="120" x2="152" y2="132" stroke="var(--tertiary)" stroke-width="1"/>
+
+              <circle cx="222" cy="138" r="5" fill="var(--warning)"/>
+              <text x="224" y="102" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--warning)">丙 (-7/13)⁴</text>
+              <line x1="222" y1="108" x2="222" y2="132" stroke="var(--warning)" stroke-width="1"/>
+
+              <circle cx="268" cy="138" r="5" fill="var(--primary)"/>
+              <text x="278" y="118" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--primary)">甲 (-7/13)²</text>
+              <line x1="268" y1="123" x2="268" y2="132" stroke="var(--primary)" stroke-width="1"/>
+
+              <!-- Conclusion bar -->
+              <rect x="20" y="176" width="340" height="28" rx="2" fill="var(--surface-container-low)"/>
+              <text x="190" y="195" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">越往右數值越大：甲 ＞ 丙 ＞ 乙</text>
+            </svg>
+            <span class="diagram-caption">圖二：正負次方符號與真分數數線相對位置（Q16、Q21）</span>
+          </div>
+        </article>
+
+        <!-- 口訣三 -->
+        <article class="formula-card">
+          <div class="formula-copy">
+            <span class="formula-index">KEY CONCEPT 03 · 封閉圖形植樹應用題</span>
+            <h3 class="formula-heading">口訣三：樹要最少則間隔最大，算出總間隔後扣掉頂點路燈</h3>
+            <div class="formula-mnemonic">「最大公因數求最大樹距；封閉一圈點數＝間隔數，記得扣 3 個頂點！」</div>
+            <p class="formula-detail">三角形水池三邊長 135m、225m、270m。樹距最大 = (135, 225, 270) = 45 公尺。三邊間隔數分別為 3、5、6，總間隔數 = 14 個點。因為三個頂點已經設置路燈不能種樹，必須扣除 3 個頂點：14 - 3 = 11 棵樹。</p>
+            <div class="formula-refs">
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q20')">查看 Q20 詳解</button>
+            </div>
+          </div>
+          <div class="formula-diagram">
+            <svg class="svg-box" viewBox="0 0 380 245" role="img" aria-label="三角形水池三頂點路燈與11棵樹間隔示意圖">
+              <rect x="4" y="4" width="372" height="237" rx="4" fill="var(--surface-card)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Triangle Pond: Top A(150, 32), Left B(54, 182), Right C(326, 182) -->
+              <!-- Wait: 135m(3 seg) A-B, 225m(5 seg) A-C, 270m(6 seg) B-C -->
+              <polygon points="146,34 50,182 330,182" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="174" y="136" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-primary-container)">三角形水池</text>
+              <text x="174" y="154" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">每間隔 45 公尺</text>
+
+              <!-- Side labels -->
+              <text x="66" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">135m (3段)</text>
+              <text x="272" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">225m (5段)</text>
+              <text x="190" y="206" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">270m (6段：扣兩端路燈剩 5 棵樹)</text>
+
+              <!-- Trees on A-B (t=1/3, 2/3): A=(146,34), B=(50,182) -->
+              <circle cx="114" cy="83.3" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="82" cy="132.7" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+
+              <!-- Trees on A-C (t=1/5, 2/5, 3/5, 4/5): A=(146,34), C=(330,182) -->
+              <circle cx="182.8" cy="63.6" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="219.6" cy="93.2" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="256.4" cy="122.8" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="293.2" cy="152.4" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+
+              <!-- Trees on B-C (t=1/6..5/6): B=(50,182), C=(330,182) -->
+              <circle cx="96.7" cy="182" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="143.3" cy="182" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="190" cy="182" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="236.7" cy="182" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <circle cx="283.3" cy="182" r="5" fill="var(--primary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+
+              <!-- Streetlights at 3 vertices -->
+              <rect x="139" y="27" width="14" height="14" rx="2" fill="var(--tertiary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <text x="160" y="34" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--tertiary)">頂點路燈</text>
+              <rect x="43" y="175" width="14" height="14" rx="2" fill="var(--tertiary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+              <rect x="323" y="175" width="14" height="14" rx="2" fill="var(--tertiary)" stroke="var(--surface-card)" stroke-width="1.5"/>
+
+              <!-- Legend -->
+              <rect x="20" y="216" width="10" height="10" rx="2" fill="var(--tertiary)"/>
+              <text x="35" y="225" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">頂點路燈 3 座（不種樹）</text>
+              <circle cx="204" cy="221" r="5" fill="var(--primary)"/>
+              <text x="214" y="225" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">樹共 2+4+5 = 11 棵（14-3）</text>
+            </svg>
+            <span class="diagram-caption">圖三：三角形水池頂點路燈與種樹間隔示意圖（Q20）</span>
+          </div>
+        </article>
+
+        <!-- 口訣四 -->
+        <article class="formula-card">
+          <div class="formula-copy">
+            <span class="formula-index">KEY CONCEPT 04 · 分數四則運算與分配律</span>
+            <h3 class="formula-heading">口訣四：去括號遇負全變號；先整負負得正，再提公因數</h3>
+            <div class="formula-mnemonic">「括號前是減號，裡面加減全反轉；乘除混合先全化假分數。」</div>
+            <p class="formula-detail">計算 7/13 - (7/11 - 6/13) 時，去括號後變為 7/13 - 7/11 + 6/13，把同分母相加得 1 - 7/11 = 4/11。遇到如 Q13 的連乘加減，先化簡負負得正為 (7/13)×(-27) + (7/13)×11 - (7/13)×16，再提出公因數 (7/13) 快速求解。</p>
+            <div class="formula-refs">
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q13')">查看 Q13 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q14')">查看 Q14 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q15')">查看 Q15 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q17')">查看 Q17 詳解</button>
+            </div>
+          </div>
+          <div class="formula-diagram">
+            <svg class="svg-box" viewBox="0 0 380 210" role="img" aria-label="去括號變號與分配律提取公因數流程圖">
+              <rect x="4" y="4" width="372" height="202" rx="4" fill="var(--surface-card)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Section A: Sign flip -->
+              <text x="20" y="28" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">去括號法則（Q15）</text>
+              <rect x="20" y="38" width="340" height="58" rx="2" fill="var(--surface-container-low)"/>
+              <text x="36" y="64" font-family="var(--font-label)" font-size="14" fill="var(--on-surface)">7/13  -  (  7/11  -  6/13  )</text>
+              <path d="M 88 70 Q 150 92 204 70" fill="none" stroke="var(--tertiary)" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <text x="190" y="88" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--tertiary)">負負得正：變成 + 6/13，湊成 7/13 + 6/13 = 1</text>
+
+              <!-- Section B: Factor out -->
+              <text x="20" y="122" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">分配律提出公因數（Q13）</text>
+              <rect x="20" y="132" width="340" height="62" rx="2" fill="var(--primary-container)"/>
+              <text x="190" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-primary-container)">(7/13)×(-27) + (7/13)×11 - (7/13)×16</text>
+              <text x="190" y="180" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--primary)">= (7/13) × (-27 + 11 - 16) = -224/13</text>
+            </svg>
+            <span class="diagram-caption">圖四：去括號變號與提取公因數簡算策略（Q13、Q15）</span>
+          </div>
+        </article>
+
+        <!-- 口訣五 -->
+        <article class="formula-card">
+          <div class="formula-copy">
+            <span class="formula-index">KEY CONCEPT 05 · 倍數判別與末尾零個數</span>
+            <h3 class="formula-heading">口訣五：11 的倍數看奇偶數位差；末尾幾個零看 (2×5) 組數</h3>
+            <div class="formula-mnemonic">「11 倍數奇減偶為 0 或 11 倍數；連乘末尾零，數 2 與 5 誰最少。」</div>
+            <p class="formula-detail">判別 2□0028 是否為 11 的倍數：由右至左奇數位和 (8 + 0 + □) 減偶數位和 (2 + 0 + 2) 得 4 + □ = 11，解出 □ = 7。計算連乘積 A = 12×15×32×35×65 末尾幾個 0 時，質因數分解後共 7 個 2 與 3 個 5，最多只能湊出 3 組 (2×5)，故末尾有 3 個零。</p>
+            <div class="formula-refs">
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q3')">查看 Q3 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q8')">查看 Q8 詳解</button>
+              <button type="button" class="ref-chip" onclick="jumpToGuideQuestion('Q22')">查看 Q22 詳解</button>
+            </div>
+          </div>
+          <div class="formula-diagram">
+            <svg class="svg-box" viewBox="0 0 380 220" role="img" aria-label="11的倍數奇偶數位差與2乘5湊零配對示意圖">
+              <rect x="4" y="4" width="372" height="212" rx="4" fill="var(--surface-card)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Top: 11 divisibility -->
+              <text x="20" y="24" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">11 的倍數判別（Q3：2□0028）</text>
+              <!-- 6 boxes -->
+              <g font-family="var(--font-label)" font-size="14" font-weight="600" text-anchor="middle">
+                <rect x="45" y="40" width="36" height="32" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/><text x="63" y="61" fill="var(--on-surface)">2</text>
+                <rect x="93" y="40" width="36" height="32" rx="2" fill="var(--primary-container)" stroke="var(--primary)"/><text x="111" y="61" fill="var(--primary)">□</text>
+                <rect x="141" y="40" width="36" height="32" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/><text x="159" y="61" fill="var(--on-surface)">0</text>
+                <rect x="189" y="40" width="36" height="32" rx="2" fill="var(--primary-container)" stroke="var(--primary)"/><text x="207" y="61" fill="var(--primary)">0</text>
+                <rect x="237" y="40" width="36" height="32" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/><text x="255" y="61" fill="var(--on-surface)">2</text>
+                <rect x="285" y="40" width="36" height="32" rx="2" fill="var(--primary-container)" stroke="var(--primary)"/><text x="303" y="61" fill="var(--primary)">8</text>
+              </g>
+              <text x="190" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--primary)">奇數位和 (8+0+□) - 偶數位和 (2+0+2) = 4+□ = 11 → □ = 7</text>
+
+              <line x1="20" y1="106" x2="360" y2="106" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Bottom: 2 x 5 pairing -->
+              <text x="20" y="126" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">連乘積末尾幾個 0（Q22：湊 2×5）</text>
+              <text x="20" y="150" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">質因數 2（共7個）： 2  2  2  2  2  2  2</text>
+              <text x="20" y="174" font-family="var(--font-label)" font-size="12" fill="var(--tertiary)">質因數 5（共3個）： 5  5  5</text>
+              <!-- Pairing boxes -->
+              <rect x="158" y="135" width="18" height="46" rx="2" fill="none" stroke="var(--primary)" stroke-width="1.2"/>
+              <rect x="179" y="135" width="18" height="46" rx="2" fill="none" stroke="var(--primary)" stroke-width="1.2"/>
+              <rect x="200" y="135" width="18" height="46" rx="2" fill="none" stroke="var(--primary)" stroke-width="1.2"/>
+              <text x="242" y="174" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--primary)">→ 只能配 3 組 (2×5)³ = 末尾 3 個 0</text>
+              <text x="20" y="202" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">餘下的 4 個 2 無法配對成 10，故決定關鍵在於「5 的個數」</text>
+            </svg>
+            <span class="diagram-caption">圖五：11 的倍數數位和判別與質因數 2×5 配對數（Q3、Q22）</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 分頁二：全卷 25 題逐題詳解講義 -->
+    <section id="panel-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-guide" hidden>
+      <div class="panel-intro">
+        <div>
+          <h2 class="section-title">全卷 25 題逐題詳解講義</h2>
+          <p class="section-desc">依試卷原序分為「一、選擇題」、「二、填充題」、「三、計算題」，支援關鍵字即時篩選與手風琴展開訂正。</p>
+        </div>
+      </div>
+
+      <div class="guide-toolbar">
+        <div class="search-row">
+          <div class="field-group">
+            <label class="field-label" for="guide-search-input">關鍵字即時搜尋（支援題號、數學名詞、數字或公式關鍵字，如：互質、路燈、360、Q16）</label>
+            <input type="search" id="guide-search-input" class="text-input" placeholder="輸入關鍵字篩選題目與詳解…" oninput="handleGuideSearch(this.value)">
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="clearGuideSearch()">清除搜尋</button>
+        </div>
+        <div class="filter-row">
+          <div class="chip-group" role="group" aria-label="題型分類篩選">
+            <button type="button" class="filter-chip active" data-filter="all" onclick="setGuideFilter('all')">全部 25 題</button>
+            <button type="button" class="filter-chip" data-filter="choice" onclick="setGuideFilter('choice')">一、選擇題 (6)</button>
+            <button type="button" class="filter-chip" data-filter="fill" onclick="setGuideFilter('fill')">二、填充題 (16)</button>
+            <button type="button" class="filter-chip" data-filter="calc" onclick="setGuideFilter('calc')">三、計算題 (3)</button>
+            <button type="button" class="filter-chip" data-filter="mistakes" onclick="setGuideFilter('mistakes')">僅看錯題</button>
+          </div>
+          <div class="chip-group">
+            <button type="button" class="btn btn-secondary" onclick="toggleAllGuideCards(true)">全部展開</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllGuideCards(false)">全部收合</button>
+          </div>
+        </div>
+        <div class="inline-status" id="guide-result-count">顯示全部 25 題</div>
+      </div>
+
+      <div id="guide-container"></div>
+    </section>
+
+    <!-- 分頁三：25 題互動重練測驗 -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz" hidden>
+      <div class="panel-intro">
+        <div>
+          <h2 class="section-title">25 題互動重練測驗</h2>
+          <p class="section-desc">將全卷選擇、填充與計算題整合為四選一互動測驗，點選後立即判定對錯並展開詳解；答錯題目將自動收錄至「錯題重練區」。</p>
+        </div>
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-quiz" onclick="handleResetQuiz(this)">重設全部作答</button>
+      </div>
+
+      <div class="quiz-stats-bar">
+        <div class="washi-card">
+          <span class="label">已完成題數</span>
+          <span class="value" id="stat-answered">0 / 25</span>
+          <span class="note">每題 4 分，滿分 100 分</span>
+        </div>
+        <div class="washi-card">
+          <span class="label">目前累積得分</span>
+          <span class="value" id="stat-score">0 分</span>
+          <span class="note" id="stat-correct-count">答對 0 題</span>
+        </div>
+        <div class="washi-card">
+          <span class="label">作答正確率</span>
+          <span class="value" id="stat-accuracy">—</span>
+          <span class="note">依已作答題數計算</span>
+        </div>
+        <div class="washi-card">
+          <span class="label">已收錄錯題</span>
+          <span class="value" id="stat-mistakes">0 題</span>
+          <span class="note">自動同步至錯題重練區</span>
+        </div>
+      </div>
+
+      <div class="quiz-workspace">
+        <aside class="quiz-nav-panel" aria-label="測驗題號導覽">
+          <div class="box-kicker">題號快速跳題（Q1–Q25）</div>
+          <div class="nav-grid" id="quiz-nav-grid"></div>
+          <div class="nav-legend">
+            <span class="legend-item"><span class="legend-swatch idle"></span> 尚未作答</span>
+            <span class="legend-item"><span class="legend-swatch correct"></span> 作答正確</span>
+            <span class="legend-item"><span class="legend-swatch wrong"></span> 答錯（已收錄錯題區）</span>
+          </div>
+        </aside>
+
+        <div class="quiz-card" id="quiz-active-card"></div>
+      </div>
+    </section>
+
+    <!-- 分頁四：錯題重練區 -->
+    <section id="panel-mistakes" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-mistakes" hidden>
+      <div class="panel-intro">
+        <div>
+          <h2 class="section-title">錯題重練區</h2>
+          <p class="section-desc">自動收錄測驗中答錯的題目，可在這裡重新獨立作答；重練答對後可標記為「已掌握」並移出清單。</p>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="btn btn-secondary" onclick="exportMistakesText()">匯出錯題複習摘要 (.txt)</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear-mastered" onclick="clearMasteredMistakes()">清除已掌握題目</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-clear-all-mistakes" onclick="handleClearAllMistakes(this)">清空全部錯題</button>
+        </div>
+      </div>
+
+      <div id="mistakes-container"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>資料來源：新北市立蘆洲國民中學 114 學年度第 1 學期第 2 次段考 七年級數學科試題與完整詳解（範圍 2-1～2-4）</span>
+      <span id="save-status-indicator">學習進度已與工作區同步</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: `Q1`,
+        num: 1,
+        section: `choice`,
+        sectionLabel: `一、選擇題`,
+        displayLabel: `Q1（選擇 1）`,
+        topic: `因數與倍數`,
+        stem: `根據 45 = 1×45 = 3×15 = 5×9，判斷下列敘述何者錯誤？`,
+        options: [
+          `45 是 45 的因數`,
+          `45 是 1 的倍數`,
+          `15 是 45 的因數`,
+          `9 是 45 的倍數`
+        ],
+        answerIndex: 3,
+        standardAnswer: `(D) 9 是 45 的倍數（此敘述錯誤）`,
+        steps: [
+          `1. 若甲數能被乙數整除（甲 = 乙 × 丙），則乙數是甲數的「因數」，甲數是乙數的「倍數」。`,
+          `2. 由 45 = 5 × 9 可知：9 是 45 的「因數」，45 才是 9 的「倍數」。`,
+          `3. 選項 (A)、(B)、(C) 均正確，故 (D) 敘述顛倒錯誤。`
+        ],
+        pitfall: `因數與倍數的關係最怕主詞與受詞寫反：較小的數通常是因數，較大的數（或相等）才是倍數。`
+      },
+      {
+        id: `Q2`,
+        num: 2,
+        section: `choice`,
+        sectionLabel: `一、選擇題`,
+        displayLabel: `Q2（選擇 2）`,
+        topic: `質數與合數`,
+        stem: `下列敘述哪一個正確？`,
+        options: [
+          `質數除了 1 及本身以外還有其他因數`,
+          `合數除了 1 及本身以外沒有其他因數`,
+          `2 是最小質數，而且是唯一的偶數`,
+          `所有的質數都是奇數`
+        ],
+        answerIndex: 2,
+        standardAnswer: `(C) 2 是最小質數，而且是唯一的偶數`,
+        steps: [
+          `1. 質數的定義：大於 1 的整數中，恰有「1 與本身」兩個正因數，故 (A) 錯。`,
+          `2. 合數的定義：除了 1 與本身外，還有其他正因數，故 (B) 錯。`,
+          `3. 2 只有 1 和 2 兩個正因數，是最小的質數，也是質數中唯一的偶數，故 (C) 正確、(D) 錯誤。`
+        ],
+        pitfall: `1 既不是質數也不是合數；而 2 是唯一身為偶數的質數，判斷「質數都是奇數」必錯。`
+      },
+      {
+        id: `Q3`,
+        num: 3,
+        section: `choice`,
+        sectionLabel: `一、選擇題`,
+        displayLabel: `Q3（選擇 3）`,
+        topic: `11 的倍數判別法`,
+        stem: `已知六位數 2□0028 是 11 的倍數，則 □ 中可以填入的數字為何？`,
+        options: [
+          `1`,
+          `3`,
+          `5`,
+          `7`
+        ],
+        answerIndex: 3,
+        standardAnswer: `(D) 7`,
+        steps: [
+          `1. 11 的倍數判別法：奇數位數字和與偶數位數字和的差為 0 或 11 的倍數。`,
+          `2. 奇數位和（由右至左第 1, 3, 5 位）= 8 + 0 + □ = 8 + □。`,
+          `3. 偶數位和（由右至左第 2, 4, 6 位）= 2 + 0 + 2 = 4。`,
+          `4. 兩者和的差 = (8 + □) - 4 = 4 + □。因為 □ 為 0～9 的整數，要使 4 + □ 為 11 的倍數，則 4 + □ = 11，解得 □ = 7。`
+        ],
+        pitfall: `位數要從「個位（最右邊）」開始交替間隔分組，並注意結果可能相差 0 或 11 的倍數。`
+      },
+      {
+        id: `Q4`,
+        num: 4,
+        section: `choice`,
+        sectionLabel: `一、選擇題`,
+        displayLabel: `Q4（選擇 4）`,
+        topic: `互質的判別`,
+        stem: `下列哪一組數互質？`,
+        options: [
+          `9、25`,
+          `13、39`,
+          `12、87`,
+          `21、91`
+        ],
+        answerIndex: 0,
+        standardAnswer: `(A) 9、25`,
+        steps: [
+          `1. 互質是指兩數的最大公因數為 1（沒有大於 1 的公因數）。`,
+          `2. (A) 9 = 3²，25 = 5²，沒有共同質因數，最大公因數為 1，互質。`,
+          `3. (B) 13、39 有公因數 13；(C) 12、87 有公因數 3（8+7=15）；(D) 21、91 有公因數 7（91 = 7×13）。`
+        ],
+        pitfall: `兩數互質不代表兩數都必須是質數！像 9 和 25 都是合數，但它們沒有共同質因數，仍然互質；另外 91 = 7×13 很常被誤認成質數。`
+      },
+      {
+        id: `Q5`,
+        num: 5,
+        section: `choice`,
+        sectionLabel: `一、選擇題`,
+        displayLabel: `Q5（選擇 5）`,
+        topic: `正因數排列與對稱性`,
+        stem: `將正整數 N 的所有正因數由小到大排列如下：1、2、a、b、c、32、N，則 a + b + c = ？`,
+        options: [
+          `22`,
+          `24`,
+          `26`,
+          `28`
+        ],
+        answerIndex: 3,
+        standardAnswer: `(D) 28`,
+        steps: [
+          `1. 正因數由小到大排列時，對稱頭尾相乘都等於 N。`,
+          `2. 由第 2 個「2」與倒數第 2 個「32」可知：N = 2 × 32 = 64。`,
+          `3. 寫出 64 的所有正因數：1、2、4、8、16、32、64，對照得 a = 4，b = 8，c = 16。`,
+          `4. 因此 a + b + c = 4 + 8 + 16 = 28。`
+        ],
+        pitfall: `利用「第 k 個因數 × 倒數第 k 個因數 = N」可瞬間求出 N，完全不需盲猜。`
+      },
+      {
+        id: `Q6`,
+        num: 6,
+        section: `choice`,
+        sectionLabel: `一、選擇題`,
+        displayLabel: `Q6（選擇 6）`,
+        topic: `帶分數加法`,
+        stem: `算式 2又1/2 + 3又1/3 + 4又1/4 的值寫成帶分數的形式，整數部分為何？`,
+        options: [
+          `9`,
+          `10`,
+          `11`,
+          `12`
+        ],
+        answerIndex: 1,
+        standardAnswer: `(B) 10`,
+        steps: [
+          `1. 將整數部分與分數部分分開相加：`,
+          `2. 整數部分 = 2 + 3 + 4 = 9。`,
+          `3. 分數部分 = 1/2 + 1/3 + 1/4 = 6/12 + 4/12 + 3/12 = 13/12 = 1又1/12。`,
+          `4. 合併結果 = 9 + 1又1/12 = 10又1/12，故整數部分為 10。`
+        ],
+        pitfall: `真分數相加後若大於 1（假分數），要記得進位給整數部分，不能直接選 2+3+4 = 9。`
+      },
+      {
+        id: `Q7`,
+        num: 7,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q7（填充 1）`,
+        topic: `標準分解式`,
+        stem: `小彌利用六位數 231192 的標準分解式 2ᵃ × b² × 13ᶜ × 19ᵈ，將 abcd 作為手機螢幕鎖定的密碼，則此密碼為？`,
+        options: [
+          `3221`,
+          `3321`,
+          `3312`,
+          `2321`
+        ],
+        answerIndex: 1,
+        standardAnswer: `3321`,
+        steps: [
+          `1. 將 231192 做質因數分解：`,
+          `2. 231192 ÷ 8 = 28899（先除盡 2³ = 8）。`,
+          `3. 28899 ÷ 9 = 3211（各位數和為 36，可除盡 3² = 9）。`,
+          `4. 3211 ÷ 13 = 247，再除以 13 得 247 ÷ 13 = 19。`,
+          `5. 因此 231192 = 2³ × 3² × 13² × 19¹，對照 2ᵃ × b² × 13ᶜ × 19ᵈ 得 a = 3、b = 3、c = 2、d = 1，密碼 abcd = 3321。`
+        ],
+        pitfall: `務必看清底數與指數位置！題目中的 b 是「底數」（b² 對應 3²），而 a、c、d 則是「指數」。`
+      },
+      {
+        id: `Q8`,
+        num: 8,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q8（填充 2）`,
+        topic: `3 與 4 的倍數判別`,
+        stem: `若四位數 3a14 是 3 的倍數，且 26a8 是 4 的倍數，其中 a 是 0～9 的整數，則 a = ？`,
+        options: [
+          `1`,
+          `4`,
+          `7`,
+          `8`
+        ],
+        answerIndex: 1,
+        standardAnswer: `4`,
+        steps: [
+          `1. 因為 3a14 為 3 的倍數：各位數字和 3 + a + 1 + 4 = 8 + a 必須是 3 的倍數，所以 a 可能是 1、4、7。`,
+          `2. 因為 26a8 為 4 的倍數：末兩位數「a8」必須是 4 的倍數。`,
+          `3. 將 1、4、7 分別代入「a8」檢驗：18（不整除）、48（整除）、78（不整除）。`,
+          `4. 唯一同時符合兩個條件的數字為 a = 4。`
+        ],
+        pitfall: `兩個倍數條件必須同時成立，不能只檢查完 3 的倍數就停止；4 的倍數只需看末兩位。`
+      },
+      {
+        id: `Q9`,
+        num: 9,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q9（填充 3-(1)）`,
+        topic: `最大公因數`,
+        stem: `求最大公因數 (140, 210, 35) = ？`,
+        options: [
+          `5`,
+          `7`,
+          `35`,
+          `70`
+        ],
+        answerIndex: 2,
+        standardAnswer: `35`,
+        steps: [
+          `1. 使用短除法，提出三數共同的公因數 5，得到 (28, 42, 7)。`,
+          `2. 再提出三數共同的公因數 7，得到 (4, 6, 1)。`,
+          `3. 此時三數已無共同公因數（有 1 必停），最大公因數 = 左側相乘 = 5 × 7 = 35。`
+        ],
+        pitfall: `求最大公因數時必須「三數皆可整除」才可提出；注意 4 與 6 雖有公因數 2，但 1 無法被 2 整除，不能再除下去。`
+      },
+      {
+        id: `Q10`,
+        num: 10,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q10（填充 3-(2)）`,
+        topic: `最小公倍數`,
+        stem: `求最小公倍數 [24, 20, 12] = ？`,
+        options: [
+          `60`,
+          `120`,
+          `240`,
+          `360`
+        ],
+        answerIndex: 1,
+        standardAnswer: `120`,
+        steps: [
+          `1. 用短除法先提公因數 2，得 (12, 10, 6)。`,
+          `2. 再提公因數 2，得 (6, 5, 3)。`,
+          `3. 求最小公倍數時，只要「任兩數」有公因數就要繼續除！6 和 3 還有公因數 3，提出 3 後（5 照抄）得 (2, 5, 1)，此時兩兩互質。`,
+          `4. 最小公倍數 = 2 × 2 × 3 × 2 × 5 × 1 = 120。`
+        ],
+        pitfall: `易錯提醒：算到 (6, 5, 3) 就停下會誤算成 2 × 2 × 6 × 5 × 3 = 360！務必除到兩兩互質為止。`
+      },
+      {
+        id: `Q11`,
+        num: 11,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q11（填充 3-(3)）`,
+        topic: `標準分解式求最大公因數`,
+        stem: `求最大公因數 (2×3²×7², 2²×3×5², 2²×5³×7) = ？`,
+        options: [
+          `2`,
+          `2²`,
+          `2×3×5×7`,
+          `2²×3²×5³×7²`
+        ],
+        answerIndex: 0,
+        standardAnswer: `2`,
+        steps: [
+          `1. 利用標準分解式求最大公因數口訣：取「三者共同擁有的質因數」，且「次方取最小」。`,
+          `2. 檢查質因數：3 不在第三數內；5 不在第一數內；7 不在第二數內。`,
+          `3. 三數共同擁有的質因數只有 2，各數中的次方分別為 2¹、2²、2²，最小次方為 2¹，故答案為 2。`
+        ],
+        pitfall: `只要有其中一個數缺少某質因數，該質因數就不能出現在最大公因數中。`
+      },
+      {
+        id: `Q12`,
+        num: 12,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q12（填充 3-(4)）`,
+        topic: `標準分解式求最小公倍數`,
+        stem: `求最小公倍數 [2²×3×7², 3³×5×7, 2×3²×11] = ？`,
+        options: [
+          `3`,
+          `2×3×5×7×11`,
+          `2²×3³×7²`,
+          `2²×3³×5×7²×11`
+        ],
+        answerIndex: 3,
+        standardAnswer: `2² × 3³ × 5 × 7² × 11`,
+        steps: [
+          `1. 利用標準分解式求最小公倍數口訣：取「出現過的所有質因數」（2, 3, 5, 7, 11 缺一不可），且「次方取最大」。`,
+          `2. 2 的最大次方為 2²；3 的最大次方為 3³；5 的最大次方為 5¹；7 的最大次方為 7²；11 的最大次方為 11¹。`,
+          `3. 故最小公倍數為 2² × 3³ × 5 × 7² × 11。`
+        ],
+        pitfall: `不要漏掉只出現過一次的質因數 5 和 11，且次方是取最大值而非相加。`
+      },
+      {
+        id: `Q13`,
+        num: 13,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q13（填充 4-(1)）`,
+        topic: `分數分配律運算`,
+        stem: `計算 (7/13)×(-27) - (-7/13)×11 - (7/13)×(+16) = ？`,
+        options: [
+          `-224/13`,
+          `-378/13`,
+          `224/13`,
+          `-7/13`
+        ],
+        answerIndex: 0,
+        standardAnswer: `-224/13（或 -17又3/13）`,
+        steps: [
+          `1. 先整理正負號（負負得正）：原式 = (7/13)×(-27) + (7/13)×11 - (7/13)×16。`,
+          `2. 提出公因數 (7/13)：= (7/13) × (-27 + 11 - 16)。`,
+          `3. 計算括號內：-27 + 11 - 16 = -16 - 16 = -32。`,
+          `4. 相乘得 (7/13) × (-32) = -224/13（即 -17又3/13）。`
+        ],
+        pitfall: `中間項「- (-7/13)×11」有兩個負號，負負得正變成 + (7/13)×11，若漏掉變號會誤算為 -378/13。`
+      },
+      {
+        id: `Q14`,
+        num: 14,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q14（填充 4-(2)）`,
+        topic: `分數與小數混合乘除`,
+        stem: `計算 (-6又1/2) ÷ (-2.6) - (5/8) ÷ 0.875 = ？`,
+        options: [
+          `-25/14`,
+          `25/14`,
+          `45/14`,
+          `5/14`
+        ],
+        answerIndex: 1,
+        standardAnswer: `25/14（或 1又11/14）`,
+        steps: [
+          `1. 先全部化為假分數：-6又1/2 = -13/2，-2.6 = -13/5，0.875 = 7/8。`,
+          `2. 除法改乘以倒數：原式 = (-13/2) × (-5/13) - (5/8) × (8/7)。`,
+          `3. 分別約分計算：第一組負負得正為 5/2；第二組約去 8 為 5/7。`,
+          `4. 通分相減：5/2 - 5/7 = 35/14 - 10/14 = 25/14（或 1又11/14）。`
+        ],
+        pitfall: `熟記常見小數化分數：0.875 = 7/8、2.6 = 13/5；另外 (-13/2) × (-5/13) 負負得正，符號不要弄錯。`
+      },
+      {
+        id: `Q15`,
+        num: 15,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q15（填充 4-(3)）`,
+        topic: `分數去括號加減`,
+        stem: `計算 7/13 - (7/11 - 6/13) = ？`,
+        options: [
+          `-80/143`,
+          `-4/11`,
+          `4/11`,
+          `18/11`
+        ],
+        answerIndex: 2,
+        standardAnswer: `4/11`,
+        steps: [
+          `1. 括號前面是減號，去括號時括號內要變號：`,
+          `2. 原式 = 7/13 - 7/11 + 6/13。`,
+          `3. 利用交換律把同分母放在一起：(7/13 + 6/13) - 7/11 = 1 - 7/11 = 4/11。`
+        ],
+        pitfall: `千萬不要先急著通分 13 和 11！先去括號變號，同分母 7/13 + 6/13 剛好湊成整數 1。`
+      },
+      {
+        id: `Q16`,
+        num: 16,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q16（填充 4-(4)）`,
+        topic: `負數指數與四則運算`,
+        stem: `計算 (-0.5)³ ÷ (-1/2)² × (-8)² + 4³ = ？`,
+        options: [
+          `-32`,
+          `0`,
+          `32`,
+          `96`
+        ],
+        answerIndex: 2,
+        standardAnswer: `32`,
+        steps: [
+          `1. 先算各次方值（注意括號內負數偶數次方為正、奇數次方為負）：`,
+          `   (-0.5)³ = (-1/2)³ = -1/8；(-1/2)² = 1/4；(-8)² = +64；4³ = 64。`,
+          `2. 先乘除後加減（由左至右）：(-1/8) ÷ (1/4) × 64 + 64 = (-1/8) × 4 × 64 + 64。`,
+          `3. 計算乘除部分：(-1/2) × 64 = -32。`,
+          `4. 最後相加：-32 + 64 = 32。`
+        ],
+        pitfall: `(-8)² 是 +64，不是 -64！若誤算成 -64 會得出 (-1/2)×(-64)+64 = 96。`
+      },
+      {
+        id: `Q17`,
+        num: 17,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q17（填充 4-(5)）`,
+        topic: `帶分數減法`,
+        stem: `計算 5又1/3 - (4又1/2 + 6又5/6) = ？`,
+        options: [
+          `-6`,
+          `-5`,
+          `6`,
+          `16又2/3`
+        ],
+        answerIndex: 0,
+        standardAnswer: `-6`,
+        steps: [
+          `1. 先算括號內相加：4又1/2 + 6又5/6 = 4又3/6 + 6又5/6 = 10又8/6 = 11又2/6 = 11又1/3。`,
+          `2. 再做減法：5又1/3 - 11又1/3 = -6。`
+        ],
+        pitfall: `小數減大數結果為負數；分數部分同為 1/3 剛好相消，只需算 5 - 11 = -6。`
+      },
+      {
+        id: `Q18`,
+        num: 18,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q18（填充 4-(6)）`,
+        topic: `同底數乘法指數律`,
+        stem: `若 (7/13)⁵ × (7/13)⁸ = (7/13)ᵐ，則 m = ？`,
+        options: [
+          `3`,
+          `13`,
+          `40`,
+          `169`
+        ],
+        answerIndex: 1,
+        standardAnswer: `13`,
+        steps: [
+          `1. 同底數相乘，底數不變，指數相加：aᵐ × aⁿ = aᵐ⁺ⁿ。`,
+          `2. 故 m = 5 + 8 = 13。`
+        ],
+        pitfall: `最常見的錯誤是把指數拿去相乘（5 × 8 = 40）；乘法才是次數相加，次方再乘方才是指數相乘。`
+      },
+      {
+        id: `Q19`,
+        num: 19,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q19（填充 5）`,
+        topic: `標準分解式求最小公倍數`,
+        stem: `設 Q = 120，R = 2×21×55，則最小公倍數 [Q, R] = ？（答案請用標準分解式表示）`,
+        options: [
+          `2 × 3 × 5`,
+          `2³ × 3 × 5`,
+          `2 × 3 × 5 × 7 × 11`,
+          `2³ × 3 × 5 × 7 × 11`
+        ],
+        answerIndex: 3,
+        standardAnswer: `2³ × 3 × 5 × 7 × 11`,
+        steps: [
+          `1. 先將兩數都寫成標準分解式（底數必須全為質數）：`,
+          `   Q = 120 = 2³ × 3 × 5。`,
+          `   R = 2 × (3×7) × (5×11) = 2 × 3 × 5 × 7 × 11。`,
+          `2. 最小公倍數取所有出現過的質因數的最大次方：[Q, R] = 2³ × 3 × 5 × 7 × 11。`
+        ],
+        pitfall: `R 題目給的是 2×21×55，其中的 21 與 55 都是合數，必須先拆成 3×7 與 5×11 才能比對次方。`
+      },
+      {
+        id: `Q20`,
+        num: 20,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q20（填充 6）`,
+        topic: `最大公因數與植樹問題`,
+        stem: `有一三角形水池，各邊長分別為 135 公尺、225 公尺和 270 公尺，今在三頂點各置一路燈，且在三路燈之間每隔相等距離種樹。請問：最少需要幾棵樹？`,
+        options: [
+          `11`,
+          `14`,
+          `15`,
+          `45`
+        ],
+        answerIndex: 0,
+        standardAnswer: `11`,
+        steps: [
+          `1. 樹距要「最大」，種的樹才會「最少」，因此求三邊長的最大公因數：(135, 225, 270) = 45 公尺。`,
+          `2. 計算封閉三角形周長的總間隔數 = (135 + 225 + 270) ÷ 45 = 3 + 5 + 6 = 14 個間隔（即封閉線上共 14 個點）。`,
+          `3. 因為「三頂點已經設置路燈」不能種樹，所以要扣掉 3 個頂點：14 - 3 = 11 棵樹。`
+        ],
+        pitfall: `算出 45 公尺是樹距，算出 14 是總間隔數（包含頂點），一定要記得最後扣除 3 個頂點的路燈！`
+      },
+      {
+        id: `Q21`,
+        num: 21,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q21（填充 7）`,
+        topic: `負真分數次方比大小`,
+        stem: `若 甲 = (-7/13)²，乙 = (-7/13)³，丙 = (-7/13)⁴，則甲、乙、丙三數的大小關係為？`,
+        options: [
+          `甲 ＞ 丙 ＞ 乙`,
+          `丙 ＞ 甲 ＞ 乙`,
+          `乙 ＞ 丙 ＞ 甲`,
+          `甲 ＞ 乙 ＞ 丙`
+        ],
+        answerIndex: 0,
+        standardAnswer: `甲 ＞ 丙 ＞ 乙`,
+        steps: [
+          `1. 先看正負號：乙是奇數次方（3 次），結果為負數，故乙最小。`,
+          `2. 甲和丙是偶數次方，皆為正數，相當於比較 (7/13)² 與 (7/13)⁴ 的大小。`,
+          `3. 因為底數 7/13 小於 1（正真分數），乘越多次反而越小，所以 (7/13)² ＞ (7/13)⁴，即 甲 ＞ 丙。`,
+          `4. 綜合得大小關係：甲 ＞ 丙 ＞ 乙。`
+        ],
+        pitfall: `真分數次方越大數值越小！不要習慣性以為「4 次方一定比 2 次方大」。`
+      },
+      {
+        id: `Q22`,
+        num: 22,
+        section: `fill`,
+        sectionLabel: `二、填充題`,
+        displayLabel: `Q22（填充 8）`,
+        topic: `質因數與乘積末尾零個數`,
+        stem: `已知 A = 12 × 15 × 32 × 35 × 65，請問 A 乘開後有幾個零？`,
+        options: [
+          `2`,
+          `3`,
+          `5`,
+          `7`
+        ],
+        answerIndex: 1,
+        standardAnswer: `3`,
+        steps: [
+          `1. 乘積末尾有幾個 0，取決於質因數分解後能湊出幾組「2 × 5」。`,
+          `2. 將各數做質因數分解：12 = 2² × 3，15 = 3 × 5，32 = 2⁵，35 = 5 × 7，65 = 5 × 13。`,
+          `3. 統計 2 和 5 的總個數：2 共有 2 + 5 = 7 個；5 共有 1 + 1 + 1 = 3 個。`,
+          `4. 2 和 5 最多只能配成 3 組 (2×5)³，故乘開後末尾有 3 個零。`
+        ],
+        pitfall: `不要把 2 的個數（7 個）當成答案；決定末尾幾個 0 的是「2 與 5 較少的那一方」。`
+      },
+      {
+        id: `Q23`,
+        num: 23,
+        section: `calc`,
+        sectionLabel: `三、計算題`,
+        displayLabel: `Q23（計算 1）`,
+        topic: `標準分解式與質因數`,
+        stem: `(1) 請寫出 8575 的標準分解式。(2) 請問 8575 的質因數有哪些？`,
+        options: [
+          `(1) 5 × 7³ ； (2) 5、7`,
+          `(1) 5² × 7³ ； (2) 5、7`,
+          `(1) 5² × 7³ ； (2) 25、343`,
+          `(1) 5³ × 7² ； (2) 5、7`
+        ],
+        answerIndex: 1,
+        standardAnswer: `(1) 5² × 7³ ； (2) 5、7`,
+        steps: [
+          `1. 用短除法分解 8575：`,
+          `   8575 ÷ 5 = 1715；1715 ÷ 5 = 343；`,
+          `   343 ÷ 7 = 49；49 ÷ 7 = 7。`,
+          `2. 因此 (1) 8575 的標準分解式為 5² × 7³。`,
+          `3. (2) 質因數只問「底數」有哪些質數，故為 5、7。`
+        ],
+        pitfall: `質因數是問「哪些質數」，不包含次方或乘開後的 25、343；此外 343 = 7³ 建議熟記。`
+      },
+      {
+        id: `Q24`,
+        num: 24,
+        section: `calc`,
+        sectionLabel: `三、計算題`,
+        displayLabel: `Q24（計算 2）`,
+        topic: `最小公倍數餘數應用`,
+        stem: `蘆洲國中七年級人數不足 600 人，今每 10 人一數，每 8 人一數，每 5 人一數均不足 4 人，則蘆洲國中七年級最多有幾位同學？`,
+        options: [
+          `564 位`,
+          `596 位`,
+          `600 位`,
+          `604 位`
+        ],
+        answerIndex: 1,
+        standardAnswer: `596 位`,
+        steps: [
+          `1. 每 10、8、5 人一數均「不足 4 人」，代表總人數是 [10, 8, 5] 的倍數再減 4。`,
+          `2. 先求最小公倍數 [10, 8, 5] = 40。`,
+          `3. 找 40 的倍數減 4 後小於 600 的最大值：40 × 15 - 4 = 600 - 4 = 596 位。`,
+          `4. 驗算：596 ÷ 10 = 59 餘 6（不足 4）；596 ÷ 8 = 74 餘 4（不足 4）；596 ÷ 5 = 119 餘 1（不足 4），完全符合。`
+        ],
+        pitfall: `「不足 4 人」要減 4，不是加 4！若誤加 4 會得出 604，且 604 也違反題目「不足 600 人」的條件。`
+      },
+      {
+        id: `Q25`,
+        num: 25,
+        section: `calc`,
+        sectionLabel: `三、計算題`,
+        displayLabel: `Q25（計算 3）`,
+        topic: `分數除法應用題`,
+        stem: `阿豪讀某一本書，第一個星期看完全部的 2/7，第二個星期看完剩餘的 2/5，尚有 150 頁，請問這本書一共有幾頁？`,
+        options: [
+          `210 頁`,
+          `300 頁`,
+          `350 頁`,
+          `525 頁`
+        ],
+        answerIndex: 2,
+        standardAnswer: `350 頁`,
+        steps: [
+          `1. 設全書總頁數為 1：`,
+          `2. 第一個星期看完全部的 2/7，剩餘：1 - 2/7 = 5/7。`,
+          `3. 第二個星期看完「剩餘的 2/5」：(5/7) × (2/5) = 2/7。`,
+          `4. 兩星期共看了 2/7 + 2/7 = 4/7，最後剩下：1 - 4/7 = 3/7。`,
+          `5. 剩下的 3/7 剛好是 150 頁，所以全書總頁數 = 150 ÷ (3/7) = 150 × (7/3) = 350 頁。`
+        ],
+        pitfall: `第二個星期看的是「剩餘的 2/5」，不是全部的 2/5！必須先算剩餘 (1 - 2/7) 再乘以 2/5。`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    let appState = {
+      activeTab: `formulas`,
+      quizIndex: 0,
+      quizAnswers: {},
+      mistakeIds: [],
+      mistakeAttempts: {},
+      guideOpenIds: [`Q1`],
+      guideFilter: `all`,
+      guideSearch: ``
+    };
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(function(q) { return q.id === id; }) || null;
+    }
+
+    async function saveAppState() {
+      const indicator = document.getElementById(`save-status-indicator`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers,
+            mistakeIds: appState.mistakeIds,
+            mistakeAttempts: appState.mistakeAttempts,
+            guideOpenIds: appState.guideOpenIds
+          });
+          if (indicator) indicator.textContent = `學習紀錄已同步儲存`;
+        } catch (err) {
+          if (indicator) indicator.textContent = `進度暫存於本機工作階段`;
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = [`formulas`, `guide`, `quiz`, `mistakes`];
+      tabs.forEach(function(t) {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isActive = t === tabName;
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) {
+          panel.classList.toggle(`active`, isActive);
+          if (isActive) {
+            panel.removeAttribute(`hidden`);
+          } else {
+            panel.setAttribute(`hidden`, ``);
+          }
+        }
+      });
+      if (tabName === `guide`) renderGuide();
+      if (tabName === `quiz`) renderQuiz();
+      if (tabName === `mistakes`) renderMistakes();
+      saveAppState();
+    }
+
+    function jumpToGuideQuestion(qId) {
+      appState.guideFilter = `all`;
+      appState.guideSearch = ``;
+      const searchInput = document.getElementById(`guide-search-input`);
+      if (searchInput) searchInput.value = ``;
+      if (appState.guideOpenIds.indexOf(qId) === -1) {
+        appState.guideOpenIds.push(qId);
+      }
+      updateFilterChipActive(`all`);
+      switchTab(`guide`);
+      const target = document.getElementById(`guide-card-${qId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function updateMistakeBadge() {
+      const badge = document.getElementById(`mistake-count-badge`);
+      if (!badge) return;
+      const count = appState.mistakeIds.length;
+      badge.textContent = String(count);
+      badge.classList.toggle(`has-mistakes`, count > 0);
+    }
+
+    /* ---------------- Tab 2: Study Guide ---------------- */
+    function handleGuideSearch(val) {
+      appState.guideSearch = val.trim();
+      renderGuide();
+    }
+
+    function clearGuideSearch() {
+      appState.guideSearch = ``;
+      const input = document.getElementById(`guide-search-input`);
+      if (input) input.value = ``;
+      renderGuide();
+    }
+
+    function updateFilterChipActive(filterKey) {
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach(function(c) {
+        c.classList.toggle(`active`, c.getAttribute(`data-filter`) === filterKey);
+      });
+    }
+
+    function setGuideFilter(filterKey) {
+      appState.guideFilter = filterKey;
+      updateFilterChipActive(filterKey);
+      renderGuide();
+    }
+
+    function toggleAccordion(qId) {
+      const idx = appState.guideOpenIds.indexOf(qId);
+      if (idx === -1) {
+        appState.guideOpenIds.push(qId);
+      } else {
+        appState.guideOpenIds.splice(idx, 1);
+      }
+      renderGuide();
+      saveAppState();
+    }
+
+    function toggleAllGuideCards(expand) {
+      if (expand) {
+        appState.guideOpenIds = getFilteredGuideQuestions().map(function(q) { return q.id; });
+      } else {
+        appState.guideOpenIds = [];
+      }
+      renderGuide();
+      saveAppState();
+    }
+
+    function toggleManualMistake(qId) {
+      const idx = appState.mistakeIds.indexOf(qId);
+      if (idx === -1) {
+        appState.mistakeIds.push(qId);
+      } else {
+        appState.mistakeIds.splice(idx, 1);
+        delete appState.mistakeAttempts[qId];
+      }
+      updateMistakeBadge();
+      renderGuide();
+      renderQuizStats();
+      saveAppState();
+    }
+
+    function getFilteredGuideQuestions() {
+      const kw = appState.guideSearch.toLowerCase();
+      return QUESTIONS.filter(function(q) {
+        if (appState.guideFilter === `choice` && q.section !== `choice`) return false;
+        if (appState.guideFilter === `fill` && q.section !== `fill`) return false;
+        if (appState.guideFilter === `calc` && q.section !== `calc`) return false;
+        if (appState.guideFilter === `mistakes` && appState.mistakeIds.indexOf(q.id) === -1) return false;
+        if (!kw) return true;
+        const haystack = [
+          q.id,
+          q.displayLabel,
+          q.topic,
+          q.stem,
+          q.standardAnswer,
+          q.steps.join(` `),
+          q.pitfall,
+          q.options.join(` `)
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(kw) !== -1;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderGuide() {
+      const container = document.getElementById(`guide-container`);
+      const countEl = document.getElementById(`guide-result-count`);
+      if (!container) return;
+
+      const filtered = getFilteredGuideQuestions();
+      if (countEl) {
+        countEl.textContent = `顯示 ${filtered.length} / 25 題`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <p>找不到符合條件的試題。請嘗試縮短搜尋關鍵字或切換回「全部 25 題」。</p>
+          <button type="button" class="btn btn-secondary" onclick="clearGuideSearch(); setGuideFilter('all');">顯示全部試題</button>
+        </div>`;
+        return;
+      }
+
+      const groups = [
+        { key: `choice`, title: `【一、選擇題】`, meta: `每題 4 分，共 24 分（Q1–Q6）` },
+        { key: `fill`, title: `【二、填充題】`, meta: `每格 4 分，共 64 分（Q7–Q22）` },
+        { key: `calc`, title: `【三、計算題】`, meta: `每題 4 分，共 12 分（Q23–Q25）` }
+      ];
+
+      let html = ``;
+      groups.forEach(function(g) {
+        const items = filtered.filter(function(q) { return q.section === g.key; });
+        if (items.length === 0) return;
+
+        html += `<div class="guide-section">
+          <div class="guide-section-header">
+            <h3 class="guide-section-title">${g.title}</h3>
+            <span class="guide-section-meta">${g.meta}</span>
+          </div>`;
+
+        items.forEach(function(q) {
+          const isOpen = appState.guideOpenIds.indexOf(q.id) !== -1;
+          const isMistake = appState.mistakeIds.indexOf(q.id) !== -1;
+          const userAns = appState.quizAnswers[q.id];
+          const isCorrect = typeof userAns === `number` && userAns === q.answerIndex;
+
+          let statusHtml = ``;
+          if (isMistake) {
+            statusHtml = `<span class="status-pill mistake">已收錄錯題</span>`;
+          } else if (isCorrect) {
+            statusHtml = `<span class="status-pill correct">測驗已答對</span>`;
+          }
+
+          let optionsBlock = ``;
+          if (q.section === `choice`) {
+            optionsBlock = `<div class="options-list-static">
+              ${q.options.map(function(opt, idx) {
+                return `<span>(${LETTERS[idx]}) ${escapeHtml(opt)}</span>`;
+              }).join(``)}
+            </div>`;
+          }
+
+          html += `<article class="accordion-card ${isMistake ? `is-mistake` : ``}" id="guide-card-${q.id}">
+            <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${q.id}')">
+              <span class="q-badge">${escapeHtml(q.displayLabel)}</span>
+              <span class="q-preview">${escapeHtml(q.stem)}</span>
+              <span class="q-trigger-right">
+                ${statusHtml}
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="accordion-body ${isOpen ? `open` : ``}">
+              <div class="q-full-stem">
+                <div class="box-kicker">考點：${escapeHtml(q.topic)}</div>
+                <div>${escapeHtml(q.stem)}</div>
+                ${optionsBlock}
+              </div>
+              <div class="solution-grid">
+                <div class="answer-box">【標準答案】${escapeHtml(q.standardAnswer)}</div>
+                <div class="steps-box">
+                  <div class="box-kicker">【完整解題步驟】</div>
+                  ${q.steps.map(function(s) { return `<p class="step-line">${escapeHtml(s)}</p>`; }).join(``)}
+                </div>
+                <div class="pitfall-box"><strong>易錯提醒：</strong>${escapeHtml(q.pitfall)}</div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn ${isMistake ? `btn-danger-outline` : `btn-secondary`}" onclick="toggleManualMistake('${q.id}')">
+                  ${isMistake ? `移出錯題重練區` : `手動加入錯題重練區`}
+                </button>
+                <button type="button" class="btn btn-ghost" onclick="jumpToQuizQuestion(${q.num - 1})">在互動測驗重做此題</button>
+              </div>
+            </div>
+          </article>`;
+        });
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    /* ---------------- Tab 3: Interactive Quiz ---------------- */
+    function jumpToQuizQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.quizIndex = idx;
+      switchTab(`quiz`);
+    }
+
+    function selectQuizQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.quizIndex = idx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function submitQuizAnswer(qId, optionIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      const q = getQuestionById(qId);
+      if (!q) return;
+
+      appState.quizAnswers[qId] = optionIdx;
+      if (optionIdx !== q.answerIndex) {
+        if (appState.mistakeIds.indexOf(qId) === -1) {
+          appState.mistakeIds.push(qId);
+        }
+        appState.mistakeAttempts[qId] = { selected: null, mastered: false };
+      }
+      updateMistakeBadge();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function retrySingleQuizQuestion(qId) {
+      delete appState.quizAnswers[qId];
+      renderQuiz();
+      saveAppState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設全部作答`;
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function renderQuizStats() {
+      const answeredIds = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredIds.forEach(function(id) {
+        const q = getQuestionById(id);
+        if (q && appState.quizAnswers[id] === q.answerIndex) {
+          correctCount += 1;
+        }
+      });
+
+      const elAnswered = document.getElementById(`stat-answered`);
+      const elScore = document.getElementById(`stat-score`);
+      const elCorrectCount = document.getElementById(`stat-correct-count`);
+      const elAccuracy = document.getElementById(`stat-accuracy`);
+      const elMistakes = document.getElementById(`stat-mistakes`);
+
+      if (elAnswered) elAnswered.textContent = `${answeredIds.length} / 25`;
+      if (elScore) elScore.textContent = `${correctCount * 4} 分`;
+      if (elCorrectCount) elCorrectCount.textContent = `答對 ${correctCount} 題`;
+      if (elAccuracy) {
+        elAccuracy.textContent = answeredIds.length > 0
+          ? `${Math.round((correctCount / answeredIds.length) * 100)}%`
+          : `—`;
+      }
+      if (elMistakes) elMistakes.textContent = `${appState.mistakeIds.length} 題`;
+    }
+
+    function renderQuiz() {
+      renderQuizStats();
+      const navGrid = document.getElementById(`quiz-nav-grid`);
+      const cardEl = document.getElementById(`quiz-active-card`);
+      if (!navGrid || !cardEl) return;
+
+      navGrid.innerHTML = QUESTIONS.map(function(q, idx) {
+        const ans = appState.quizAnswers[q.id];
+        let cls = `nav-cell`;
+        if (idx === appState.quizIndex) cls += ` current`;
+        if (typeof ans === `number`) {
+          cls += ans === q.answerIndex ? ` is-correct` : ` is-wrong`;
+        }
+        return `<button type="button" class="${cls}" onclick="selectQuizQuestion(${idx})" aria-label="第 ${q.num} 題">${q.num}</button>`;
+      }).join(``);
+
+      const q = QUESTIONS[appState.quizIndex];
+      const userAns = appState.quizAnswers[q.id];
+      const hasAnswered = typeof userAns === `number`;
+      const isCorrect = hasAnswered && userAns === q.answerIndex;
+      const typeNote = q.section === `choice` ? `原卷選擇題` : `已轉為四選一練習（原題型：${q.sectionLabel}）`;
+
+      const optionsHtml = q.options.map(function(opt, idx) {
+        let cls = `option-btn`;
+        let marker = ``;
+        if (hasAnswered) {
+          if (idx === q.answerIndex && userAns === idx) {
+            cls += ` selected-correct`;
+            marker = `<span class="status-pill correct">答對</span>`;
+          } else if (userAns === idx && idx !== q.answerIndex) {
+            cls += ` selected-wrong`;
+            marker = `<span class="status-pill mistake">誤選</span>`;
+          } else if (idx === q.answerIndex) {
+            cls += ` reveal-correct`;
+            marker = `<span class="status-pill correct">正解</span>`;
+          }
+        }
+        return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="submitQuizAnswer('${q.id}', ${idx})">
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${escapeHtml(opt)}</span>
+          ${marker}
+        </button>`;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        feedbackHtml = `<div class="feedback-panel">
+          <div class="verdict-banner ${isCorrect ? `correct` : `wrong`}">
+            ${isCorrect
+              ? `作答正確！標準答案為 (${LETTERS[q.answerIndex]}) ${escapeHtml(q.options[q.answerIndex])}`
+              : `作答錯誤！你選了 (${LETTERS[userAns]})，正確答案為 (${LETTERS[q.answerIndex]}) ${escapeHtml(q.options[q.answerIndex])}（已自動收錄至錯題重練區）`
+            }
+          </div>
+          <div class="steps-box">
+            <div class="box-kicker">【完整解題步驟】</div>
+            ${q.steps.map(function(s) { return `<p class="step-line">${escapeHtml(s)}</p>`; }).join(``)}
+          </div>
+          <div class="pitfall-box"><strong>易錯提醒：</strong>${escapeHtml(q.pitfall)}</div>
+          <div>
+            <button type="button" class="btn btn-ghost" onclick="retrySingleQuizQuestion('${q.id}')">清除此題紀錄再測一次</button>
+          </div>
+        </div>`;
+      }
+
+      cardEl.innerHTML = `
+        <div class="quiz-card-top">
+          <span class="q-badge">${escapeHtml(q.displayLabel)} · ${escapeHtml(q.topic)}</span>
+          <span class="kicker">${escapeHtml(typeNote)}</span>
+        </div>
+        <p class="quiz-stem">${escapeHtml(q.stem)}</p>
+        <div class="options-grid" role="group" aria-label="測驗選項">
+          ${optionsHtml}
+        </div>
+        ${feedbackHtml}
+        <div class="quiz-footer-nav">
+          <button type="button" class="btn btn-secondary" ${appState.quizIndex === 0 ? `disabled` : ``} onclick="selectQuizQuestion(${appState.quizIndex - 1})">上一題</button>
+          <span class="kicker">第 ${appState.quizIndex + 1} / 25 題</span>
+          <button type="button" class="btn btn-primary" ${appState.quizIndex === QUESTIONS.length - 1 ? `disabled` : ``} onclick="selectQuizQuestion(${appState.quizIndex + 1})">下一題</button>
+        </div>
+      `;
+    }
+
+    /* ---------------- Tab 4: Mistake Notebook ---------------- */
+    function submitMistakeRetry(qId, optionIdx) {
+      const q = getQuestionById(qId);
+      if (!q) return;
+      const isCorrect = optionIdx === q.answerIndex;
+      appState.mistakeAttempts[qId] = {
+        selected: optionIdx,
+        mastered: isCorrect
+      };
+      renderMistakes();
+      saveAppState();
+    }
+
+    function resetMistakeRetry(qId) {
+      appState.mistakeAttempts[qId] = { selected: null, mastered: false };
+      renderMistakes();
+      saveAppState();
+    }
+
+    function removeMistakeItem(qId) {
+      const idx = appState.mistakeIds.indexOf(qId);
+      if (idx !== -1) appState.mistakeIds.splice(idx, 1);
+      delete appState.mistakeAttempts[qId];
+      updateMistakeBadge();
+      renderMistakes();
+      renderQuizStats();
+      saveAppState();
+    }
+
+    function clearMasteredMistakes() {
+      appState.mistakeIds = appState.mistakeIds.filter(function(id) {
+        const att = appState.mistakeAttempts[id];
+        if (att && att.mastered) {
+          delete appState.mistakeAttempts[id];
+          return false;
+        }
+        return true;
+      });
+      updateMistakeBadge();
+      renderMistakes();
+      renderQuizStats();
+      saveAppState();
+    }
+
+    function handleClearAllMistakes(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清空`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空全部錯題`;
+      appState.mistakeIds = [];
+      appState.mistakeAttempts = {};
+      updateMistakeBadge();
+      renderMistakes();
+      renderQuizStats();
+      saveAppState();
+    }
+
+    function exportMistakesText() {
+      const targetQuestions = appState.mistakeIds.length > 0
+        ? appState.mistakeIds.map(getQuestionById).filter(Boolean)
+        : QUESTIONS;
+      const header = appState.mistakeIds.length > 0
+        ? `蘆洲國中七上第2次段考 錯題複習摘要（共 ${targetQuestions.length} 題）`
+        : `蘆洲國中七上第2次段考 全卷25題詳解摘要`;
+
+      const lines = [header, `========================================`, ``];
+      targetQuestions.forEach(function(q) {
+        lines.push(`${q.displayLabel} [${q.topic}]`);
+        lines.push(`題目：${q.stem}`);
+        lines.push(`標準答案：${q.standardAnswer}`);
+        lines.push(`詳解：`);
+        q.steps.forEach(function(s) { lines.push(`  ${s}`); });
+        lines.push(`易錯提醒：${q.pitfall}`);
+        lines.push(``);
+      });
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `grade7_math_mistakes_review.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `grade7_math_mistakes_review.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function renderMistakes() {
+      const container = document.getElementById(`mistakes-container`);
+      if (!container) return;
+
+      if (appState.mistakeIds.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <h3 class="section-title">目前尚未收錄任何錯題</h3>
+          <p>在「25 題互動測驗」中答錯的題目會自動收納到這裡，供你考前反覆練習；你也可以在「25 題詳解講義」中將不熟的題目手動加入錯題清單。</p>
+          <button type="button" class="btn btn-primary" onclick="switchTab('quiz')">前往 25 題互動測驗</button>
+        </div>`;
+        return;
+      }
+
+      const items = appState.mistakeIds.map(getQuestionById).filter(Boolean);
+      items.sort(function(a, b) { return a.num - b.num; });
+
+      let html = `<div class="mistake-list">`;
+      items.forEach(function(q) {
+        const att = appState.mistakeAttempts[q.id] || { selected: null, mastered: false };
+        const hasTried = typeof att.selected === `number`;
+        const isMastered = Boolean(att.mastered);
+
+        const optionsHtml = q.options.map(function(opt, idx) {
+          let cls = `option-btn`;
+          let marker = ``;
+          if (hasTried) {
+            if (idx === q.answerIndex && att.selected === idx) {
+              cls += ` selected-correct`;
+              marker = `<span class="status-pill correct">訂正答對</span>`;
+            } else if (att.selected === idx && idx !== q.answerIndex) {
+              cls += ` selected-wrong`;
+              marker = `<span class="status-pill mistake">仍誤選</span>`;
+            } else if (idx === q.answerIndex) {
+              cls += ` reveal-correct`;
+              marker = `<span class="status-pill correct">正解</span>`;
+            }
+          }
+          return `<button type="button" class="${cls}" ${hasTried ? `disabled` : ``} onclick="submitMistakeRetry('${q.id}', ${idx})">
+            <span class="option-letter">${LETTERS[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+            ${marker}
+          </button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (hasTried) {
+          feedbackHtml = `<div class="feedback-panel">
+            <div class="verdict-banner ${isMastered ? `correct` : `wrong`}">
+              ${isMastered
+                ? `訂正答對！這題你已經掌握解題步驟，可標記移出錯題區。`
+                : `再想一下！正確答案是 (${LETTERS[q.answerIndex]}) ${escapeHtml(q.options[q.answerIndex])}，請參考下方詳解再練一次。`
+              }
+            </div>
+            <div class="steps-box">
+              <div class="box-kicker">【完整解題步驟】</div>
+              ${q.steps.map(function(s) { return `<p class="step-line">${escapeHtml(s)}</p>`; }).join(``)}
+            </div>
+            <div class="pitfall-box"><strong>易錯提醒：</strong>${escapeHtml(q.pitfall)}</div>
+          </div>`;
+        }
+
+        html += `<article class="mistake-card ${isMastered ? `mastered` : ``}">
+          <div class="mistake-header">
+            <div class="chip-group">
+              <span class="q-badge">${escapeHtml(q.displayLabel)} · ${escapeHtml(q.topic)}</span>
+              ${isMastered ? `<span class="status-pill correct">本次重練已答對</span>` : `<span class="status-pill mistake">待訂正</span>`}
+            </div>
+            <div class="chip-group">
+              ${hasTried ? `<button type="button" class="btn btn-ghost" onclick="resetMistakeRetry('${q.id}')">再練一次</button>` : ``}
+              <button type="button" class="btn ${isMastered ? `btn-primary` : `btn-ghost`}" onclick="removeMistakeItem('${q.id}')">
+                ${isMastered ? `標記為已掌握（移出）` : `移出錯題區`}
+              </button>
+            </div>
+          </div>
+          <p class="quiz-stem">${escapeHtml(q.stem)}</p>
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>`;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeTab === `string`) appState.activeTab = saved.activeTab;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.mistakeIds)) appState.mistakeIds = saved.mistakeIds;
+            if (saved.mistakeAttempts && typeof saved.mistakeAttempts === `object`) appState.mistakeAttempts = saved.mistakeAttempts;
+            if (Array.isArray(saved.guideOpenIds)) appState.guideOpenIds = saved.guideOpenIds;
+          }
+        } catch (err) {
+          // Proceed with default state if state load is unavailable
+        }
+      }
+
+      updateMistakeBadge();
+      renderGuide();
+      renderQuiz();
+      renderMistakes();
+      switchTab(appState.activeTab || `formulas`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
