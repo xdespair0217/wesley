@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euro 6.3 SCR 系統與 CAN Depol 網路邏輯查修互動模擬器｜Berlingo K9 實戰版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 專業車用電控診斷儀器風格自訂樣式 */
+    :root {
+      --bg-base: #12161f;
+      --bg-panel: #161a22;
+      --bg-card: #1c222d;
+      --stellantis-blue: #0F2547;
+      --warm-gold: #D97706;
+      --amber-glow: #f59e0b;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: "Consolas", "Monaco", "Courier New", monospace;
+    }
+
+    /* 電流與 CAN 封包流動虛線動畫 */
+    @keyframes flowForward {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    @keyframes flowBidirectional {
+      0% {
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dashoffset: -16;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .wire-flow-power {
+      stroke-dasharray: 8 4;
+      animation: flowForward 0.8s linear infinite;
+    }
+
+    .wire-flow-can {
+      stroke-dasharray: 5 5;
+      animation: flowBidirectional 1.2s ease-in-out infinite;
+    }
+
+    .wire-dead {
+      stroke-dasharray: none;
+      animation: none;
+      opacity: 0.38;
+    }
+
+    /* 靜止不跳動的探棒熱區 */
+    .probe-hotspot {
+      cursor: pointer;
+    }
+
+    .probe-hotspot:hover .probe-ring {
+      stroke-width: 3;
+      fill-opacity: 0.45;
+    }
+
+    .probe-active .probe-ring {
+      stroke: #f59e0b !important;
+      stroke-width: 3.5 !important;
+      fill-opacity: 0.55 !important;
+    }
+
+    /* 數位三用電表 LCD 螢幕質感 */
+    .dmm-lcd {
+      background: linear-gradient(180deg, #8fa382 0%, #9cb08f 50%, #86997a 100%);
+      color: #141c11;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.22);
+    }
+
+    /* 21W 試燈發光效果 */
+    .test-lamp-on {
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+      box-shadow: 0 0 22px #f59e0b, 0 0 42px rgba(245, 158, 11, 0.65);
+    }
+
+    .test-lamp-dim {
+      background: radial-gradient(circle, #fde68a 0%, #92400e 65%, #451a03 100%);
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.4);
+    }
+
+    .test-lamp-off {
+      background: radial-gradient(circle, #475569 0%, #1e293b 80%);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #12161f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部診斷儀器標題與頁籤導航列 -->
+  <header class="bg-[#0F2547] border-b border-amber-500/40 shadow-lg sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- 品牌與實車識別 -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-500/20 border border-amber-400 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono-tech px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold tracking-wider">STELLANTIS / CITROËN</span>
+            <h1 class="text-base sm:text-lg font-bold text-white tracking-wide">Euro 6.3 SCR 系統與 CAN Depol 網路邏輯查修互動模擬器</h1>
+          </div>
+          <p class="text-xs text-slate-300 font-mono-tech mt-0.5">
+            實戰範本：2023 Berlingo K9 (CDH-2722) ｜ VIN: VR7ECYHZ3PJ529755 ｜ OPR: 16817 ｜ 內湖保養廠 謝或翰 廠長
+          </p>
+        </div>
+      </div>
+
+      <!-- 三個主頁籤切換 -->
+      <nav class="flex flex-wrap gap-2 bg-[#09172e] p-1.5 rounded-xl border border-slate-700/80">
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow">
+          1. 互動電路與實車量測台
+        </button>
+        <button onclick="switchTab('cases')" id="tab-btn-cases" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          2. 三大實戰故障案例剖析
+        </button>
+        <button onclick="switchTab('philosophy')" id="tab-btn-philosophy" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          3. 查修哲學與 BFRM 元件解密
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-4 py-4">
+
+    <!-- ==================== 頁籤一：互動電路與實車量測台 ==================== -->
+    <section id="view-simulator" class="space-y-4">
+      <!-- 頂部控制列：情境模擬切換器 + 點火開關狀態 -->
+      <div class="bg-[#161a22] border border-slate-700/80 rounded-xl p-3.5 shadow-md flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <!-- 情境選擇 -->
+        <div class="space-y-1.5 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">故障情境模擬切換器（選擇不同實戰狀況觀察電路與電表變化）</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2" id="scenario-buttons">
+            <button onclick="setScenario(0)" id="scen-0" class="scen-btn text-left p-2.5 rounded-lg border transition-all">
+              <div class="text-xs font-mono-tech font-bold text-emerald-400">情境 0｜標準健康狀態</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">供電、CAN 雙通道、SCR 建壓全數正常</div>
+            </button>
+            <button onclick="setScenario(1)" id="scen-1" class="scen-btn text-left p-2.5 rounded-lg border transition-all">
+              <div class="text-xs font-mono-tech font-bold text-amber-400">情境 1｜本案實錄（誤裝異料號）</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">電路全正常，但 12B1 料號不符握手失敗</div>
+            </button>
+            <button onclick="setScenario(2)" id="scen-2" class="scen-btn text-left p-2.5 rounded-lg border transition-all">
+              <div class="text-xs font-mono-tech font-bold text-rose-400">情境 2｜4V NR 退針 / E979 斷芯</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">13D1 正常，但 12B1 端 CAN H 斷路</div>
+            </button>
+            <button onclick="setScenario(3)" id="scen-3" class="scen-btn text-left p-2.5 rounded-lg border transition-all">
+              <div class="text-xs font-mono-tech font-bold text-purple-400">情境 3｜12B4 噴嘴短路連鎖燒毀</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">尿素噴射器短路連帶燒斷上游保險絲</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 點火開關狀態 -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 bg-[#12161f] p-2.5 rounded-xl border border-slate-700 shrink-0">
+          <div>
+            <div class="text-[11px] text-slate-400 font-bold mb-1">車輛電源狀態（量測電阻務必斷電）</div>
+            <div class="flex rounded-lg overflow-hidden border border-slate-600">
+              <button onclick="setIgnition('OFF')" id="ign-off" class="px-3 py-1.5 text-xs font-mono-tech font-bold transition-colors">
+                斷電拔電瓶 (OFF)
+              </button>
+              <button onclick="setIgnition('APC')" id="ign-apc" class="px-3 py-1.5 text-xs font-mono-tech font-bold transition-colors">
+                開紅火 (+APC / 12.6V)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 左右雙欄主工作區：左側 SVG 電路拓撲圖，右側數位電表與邏輯判讀 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        
+        <!-- 左側（8/12 寬度）：互動式動態 SVG 電路拓撲圖 -->
+        <div class="lg:col-span-8 bg-[#161a22] border border-slate-700/80 rounded-xl p-3 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#0F2547] border border-blue-500/40 text-blue-300 text-xs font-mono-tech font-bold">ServiceBox D3CZS8IR / D3HZU0EE / D3HZP4IE</span>
+              <span class="text-xs text-slate-400">點擊圖上測試點 <strong class="text-amber-400">[TP1 ~ TP7]</strong> 進行實車量測</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-mono-tech">
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-red-500 inline-block"></span> +BAT/供電</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> CAN H/L</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> 搭鐵/控制</span>
+            </div>
+          </div>
+
+          <!-- 響應式 SVG 畫布容器 (擴大高度至 660 讓底部與中間標籤徹底錯開不遮擋) -->
+          <div class="w-full overflow-x-auto bg-[#0f131a] rounded-lg border border-slate-800 p-1">
+            <svg id="circuit-svg" viewBox="0 0 940 660" class="w-full h-auto min-w-[700px] select-none">
+              <defs>
+                <marker id="arrow-gold" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                </marker>
+              </defs>
+
+              <!-- 背景網格線 -->
+              <g stroke="#1e293b" stroke-width="0.5" opacity="0.5">
+                <line x1="0" y1="110" x2="940" y2="110" />
+                <line x1="0" y1="220" x2="940" y2="220" />
+                <line x1="0" y1="330" x2="940" y2="330" />
+                <line x1="0" y1="440" x2="940" y2="440" />
+                <line x1="0" y1="550" x2="940" y2="550" />
+                <line x1="235" y1="0" x2="235" y2="660" />
+                <line x1="470" y1="0" x2="470" y2="660" />
+                <line x1="705" y1="0" x2="705" y2="660" />
+              </g>
+
+              <!-- ==================== 1. BFRM 引擎室保險絲與繼電器盒 (左上) ==================== -->
+              <g id="module-bfrm">
+                <rect x="20" y="22" width="380" height="240" rx="8" fill="#161d2b" stroke="#3b82f6" stroke-width="1.8" />
+                <rect x="20" y="22" width="380" height="28" rx="8" fill="#0F2547" />
+                <text x="32" y="41" fill="#ffffff" font-size="12.5" font-weight="bold" class="font-mono-tech">BFRM 引擎室保險絲與繼電器盒</text>
+                <text x="305" y="41" fill="#93c5fd" font-size="10.5" class="font-mono-tech">54V NR / 1V ND</text>
+
+                <!-- 電瓶 +BAT 進線 (1V ND 0085B) -->
+                <rect x="32" y="65" width="70" height="34" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5" />
+                <text x="67" y="80" text-anchor="middle" fill="#fecaca" font-size="10.5" font-weight="bold" class="font-mono-tech">+BAT 電瓶</text>
+                <text x="67" y="93" text-anchor="middle" fill="#fca5a5" font-size="9.5" class="font-mono-tech">1V ND #1</text>
+
+                <!-- 主匯流排 0085B -->
+                <path id="wire-bat-main" d="M 102 82 L 138 82 L 138 65 L 162 65 M 138 82 L 138 132 L 162 132 M 138 132 L 138 220 L 162 220" fill="none" stroke="#ef4444" stroke-width="2.5" class="wire-flow-power" />
+                <text x="104" y="74" fill="#fca5a5" font-size="9.5" class="font-mono-tech">0085B</text>
+
+                <!-- F5 (50A) 控制電源路 -> BSI1 & R1 線圈正極 -->
+                <rect x="162" y="56" width="54" height="19" rx="3" fill="#1e293b" stroke="#f87171" stroke-width="1.2" />
+                <text x="189" y="69" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-weight="bold" class="font-mono-tech">F5 (50A)</text>
+                <path id="wire-f5-out" d="M 216 65 L 258 65 L 258 90" fill="none" stroke="#ef4444" stroke-width="1.8" class="wire-flow-power" />
+                <text x="268" y="69" fill="#94a3b8" font-size="9.5" class="font-mono-tech">→ BSI1 (0086A)</text>
+
+                <!-- F32 (80A) 大電流路 -> R1 開關常開端 -->
+                <rect x="162" y="122" width="58" height="19" rx="3" fill="#1e293b" stroke="#f87171" stroke-width="1.2" />
+                <text x="191" y="135" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-weight="bold" class="font-mono-tech">F32 (80A)</text>
+                <path id="wire-f32-out" d="M 220 132 L 248 132" fill="none" stroke="#ef4444" stroke-width="2.5" class="wire-flow-power" />
+
+                <!-- R1 繼電器方框 -->
+                <rect x="242" y="84" width="78" height="76" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2" />
+                <text x="281" y="97" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="bold" class="font-mono-tech">R1 繼電器(625)</text>
+                <!-- R1 線圈 -->
+                <rect x="251" y="104" width="14" height="24" fill="none" stroke="#38bdf8" stroke-width="1.3" />
+                <line x1="251" y1="124" x2="265" y2="108" stroke="#38bdf8" stroke-width="1" />
+                <!-- R1 開關接點 -->
+                <circle cx="282" cy="132" r="2.5" fill="#ef4444" />
+                <circle cx="306" cy="132" r="2.5" fill="#ef4444" />
+                <line id="r1-switch-blade" x1="282" y1="132" x2="306" y2="132" stroke="#ef4444" stroke-width="2.5" />
+
+                <!-- 單向保護二極體 D1 (反向並聯於 R1 線圈兩端) -->
+                <g id="diode-d1-group">
+                  <line x1="258" y1="100" x2="232" y2="100" stroke="#38bdf8" stroke-width="1.2" />
+                  <line x1="258" y1="146" x2="232" y2="146" stroke="#38bdf8" stroke-width="1.2" />
+                  <line x1="232" y1="100" x2="232" y2="146" stroke="#38bdf8" stroke-width="1.2" />
+                  <!-- 單向箭頭符號 ▶| -->
+                  <polygon points="227,127 237,127 232,117" fill="#f59e0b" />
+                  <line x1="226" y1="117" x2="238" y2="117" stroke="#f59e0b" stroke-width="2" />
+                  <text x="195" y="113" fill="#fbbf24" font-size="10" font-weight="bold" class="font-mono-tech">D1 ▶|</text>
+                </g>
+
+                <!-- R1 線圈負極控制線 12C6 -> 54V NR #20 -> 1320 #58 -->
+                <path id="wire-12c6" d="M 258 128 L 258 180 L 400 180" fill="none" stroke="#10b981" stroke-width="1.6" class="wire-flow-power" />
+                <text x="266" y="174" fill="#6ee7b7" font-size="9.5" class="font-mono-tech">54V NR #20 (12C6 控制搭鐵)</text>
+
+                <!-- F28 (30A 綠色保險絲) -->
+                <path id="wire-r1-to-f28" d="M 308 132 L 326 132" fill="none" stroke="#ef4444" stroke-width="2.5" class="wire-flow-power" />
+                <rect id="fuse-f28-box" x="326" y="121" width="60" height="22" rx="3" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+                <text x="356" y="135" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="bold" class="font-mono-tech">F28 (30A)</text>
+
+                <!-- 分支：PR 繼電器 & F17 -> 12B4 尿素噴射器 -->
+                <rect x="162" y="209" width="56" height="22" rx="3" fill="#1e293b" stroke="#a855f7" stroke-width="1.2" />
+                <text x="190" y="223" text-anchor="middle" fill="#d8b4fe" font-size="9.5" font-weight="bold" class="font-mono-tech">PR / F17</text>
+                <path id="wire-to-12b4" d="M 218 220 L 272 220 L 272 288" fill="none" stroke="#c084fc" stroke-width="1.8" class="wire-flow-power" />
+                <text x="280" y="253" fill="#d8b4fe" font-size="9.5" class="font-mono-tech">RD17A / BCM2G</text>
+              </g>
+
+              <!-- ==================== 2. 12B4 尿素噴射器 (中左) ==================== -->
+              <g id="module-12b4">
+                <rect x="208" y="288" width="132" height="66" rx="6" fill="#161d2b" stroke="#a855f7" stroke-width="1.5" />
+                <text x="274" y="308" text-anchor="middle" fill="#e9d5ff" font-size="11.5" font-weight="bold" class="font-mono-tech">12B4 尿素噴射器</text>
+                <text x="274" y="324" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono-tech">2V NR (噴嘴線圈)</text>
+                <text id="status-12b4" x="274" y="342" text-anchor="middle" fill="#4ade80" font-size="9.5" font-weight="bold" class="font-mono-tech">線圈阻抗正常</text>
+              </g>
+
+              <!-- ==================== 3. 1320 引擎控制電腦 ECU (右上) ==================== -->
+              <g id="module-1320">
+                <rect x="535" y="22" width="385" height="198" rx="8" fill="#161d2b" stroke="#3b82f6" stroke-width="1.8" />
+                <rect x="535" y="22" width="385" height="28" rx="8" fill="#0F2547" />
+                <text x="547" y="41" fill="#ffffff" font-size="12.5" font-weight="bold" class="font-mono-tech">1320 引擎控制單元 (CMM_MD1CS003)</text>
+                <text x="845" y="41" fill="#93c5fd" font-size="10.5" class="font-mono-tech">120 Ω 終端</text>
+
+                <!-- 12C6 進線至 70V NR #58 (與 E979 文字錯開) -->
+                <path id="wire-12c6-ecu" d="M 400 180 L 535 180" fill="none" stroke="#10b981" stroke-width="1.6" class="wire-flow-power" />
+                <text x="543" y="184" fill="#6ee7b7" font-size="9.5" class="font-mono-tech">70V NR #58 (12C6)</text>
+
+                <!-- 雙通道隔離架構標示 -->
+                <rect x="550" y="60" width="170" height="94" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2" />
+                <text x="635" y="77" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="bold" class="font-mono-tech">CAN 通道一 (70V NR)</text>
+                <text x="635" y="96" text-anchor="middle" fill="#e2e8f0" font-size="10" class="font-mono-tech">Pin 51: 9079A (CAN H)</text>
+                <text x="635" y="113" text-anchor="middle" fill="#e2e8f0" font-size="10" class="font-mono-tech">Pin 35: 9080A (CAN L)</text>
+                <text x="635" y="140" text-anchor="middle" fill="#94a3b8" font-size="9" class="font-mono-tech">專屬供 12B1 與 13D1</text>
+
+                <rect x="734" y="60" width="172" height="94" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="1.2" />
+                <text x="820" y="77" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="bold" class="font-mono-tech">CAN 通道二 (120V NR)</text>
+                <text x="820" y="96" text-anchor="middle" fill="#94a3b8" font-size="10" class="font-mono-tech">Pin 59: 9079B (CAN H)</text>
+                <text x="820" y="113" text-anchor="middle" fill="#94a3b8" font-size="10" class="font-mono-tech">Pin 38: 9080B (CAN L)</text>
+                <text x="820" y="140" text-anchor="middle" fill="#64748b" font-size="9" class="font-mono-tech">獨立隔離通道</text>
+              </g>
+
+              <!-- ==================== 4. 通道二節點：13C1 & 13D2 (中右) ==================== -->
+              <g id="module-ch2">
+                <path d="M 808 154 L 808 282 M 832 154 L 832 282" fill="none" stroke="#64748b" stroke-width="1.5" class="wire-flow-can" />
+                <circle cx="808" cy="242" r="3.5" fill="#94a3b8" />
+                <circle cx="832" cy="252" r="3.5" fill="#94a3b8" />
+                <text x="840" y="249" fill="#94a3b8" font-size="9" class="font-mono-tech">E907B / E908B</text>
+
+                <rect x="745" y="282" width="175" height="84" rx="6" fill="#161d2b" stroke="#475569" stroke-width="1.4" />
+                <text x="832" y="304" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="bold" class="font-mono-tech">13C1 下游 NOx 感知器</text>
+                <text x="832" y="321" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="bold" class="font-mono-tech">13D2 碳微粒(煙灰)感知器</text>
+                <text x="832" y="347" text-anchor="middle" fill="#4ade80" font-size="9.5" class="font-mono-tech">● 通道二通訊獨立正常</text>
+              </g>
+
+              <!-- ==================== 5. 通道一主幹線與壓接點 E979 / E980 ==================== -->
+              <!-- 從 1320 70V NR #51/#35 往下至壓接點 E979/E980 (拉開垂直高度避免與 12C6 綠線打架) -->
+              <path id="wire-can1-trunk-h" d="M 622 154 L 622 268" fill="none" stroke="#f59e0b" stroke-width="2.2" class="wire-flow-can" />
+              <path id="wire-can1-trunk-l" d="M 648 154 L 648 292" fill="none" stroke="#eab308" stroke-width="2.2" class="wire-flow-can" />
+              <text x="658" y="208" fill="#fbbf24" font-size="9.5" class="font-mono-tech">9079A / 9080A</text>
+
+              <!-- 壓接點 E979 & E980 節點 (清楚放在左側無字空白處) -->
+              <circle cx="622" cy="268" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+              <text x="582" y="264" fill="#fbbf24" font-size="10" font-weight="bold" class="font-mono-tech">E979</text>
+
+              <circle cx="648" cy="292" r="5" fill="#eab308" stroke="#0f172a" stroke-width="1.5" />
+              <text x="582" y="298" fill="#fde047" font-size="10" font-weight="bold" class="font-mono-tech">E980</text>
+
+              <!-- 分支往右：13D1 上游 NOx 感知器 -->
+              <path id="wire-to-13d1" d="M 622 268 L 682 268 L 682 405 M 648 292 L 704 292 L 704 405" fill="none" stroke="#f59e0b" stroke-width="1.8" class="wire-flow-can" />
+              <g id="module-13d1">
+                <rect x="615" y="405" width="305" height="78" rx="6" fill="#161d2b" stroke="#10b981" stroke-width="1.6" />
+                <text x="767" y="427" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold" class="font-mono-tech">13D1 上游 NOx 感知器 (5V GR)</text>
+                <text x="767" y="445" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono-tech">共用 70V NR 通道 (#51 / #35)</text>
+                <text id="status-13d1" x="767" y="466" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="bold" class="font-mono-tech">● 無 U029D 故障 → 證明 E979/E980 前主幹線暢通</text>
+              </g>
+
+              <!-- ==================== 6. 供電主線 F28 -> EB28 -> 12B1 Pin 4 ==================== -->
+              <path id="wire-f28-to-eb28" d="M 386 132 L 442 132 L 442 372" fill="none" stroke="#ef4444" stroke-width="2.5" class="wire-flow-power" />
+              <text x="450" y="222" fill="#fca5a5" font-size="9.5" class="font-mono-tech">54V NR #30</text>
+              <text x="450" y="235" fill="#fca5a5" font-size="9.5" class="font-mono-tech">RD28D</text>
+
+              <!-- 壓接點 EB28 -->
+              <rect x="418" y="372" width="48" height="20" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="1.4" />
+              <text x="442" y="385" text-anchor="middle" fill="#fecaca" font-size="9.5" font-weight="bold" class="font-mono-tech">EB28</text>
+
+              <!-- EB28 往左接至 12B1 Pin 4 (留出上方空間給 TP1 ~ TP4 圓圈) -->
+              <path id="wire-eb28-to-12b1" d="M 442 392 L 442 426 L 225 426 L 225 502" fill="none" stroke="#ef4444" stroke-width="2.5" class="wire-flow-power" />
+              <text x="315" y="419" fill="#fca5a5" font-size="9.5" class="font-mono-tech">RD28A (主供電支線)</text>
+
+              <!-- ==================== 7. CAN 通道一末端支線 E979/E980 -> 12B1 Pin 3/2 ==================== -->
+              <!-- 拉開兩條黃線的上下間距 (y=446 與 y=464)，文字分別標在上下兩側不互相重疊 -->
+              <path id="wire-can1-branch-h" d="M 622 268 L 535 268 L 535 446 L 300 446 L 300 502" fill="none" stroke="#f59e0b" stroke-width="2.2" class="wire-flow-can" />
+              <path id="wire-can1-branch-l" d="M 648 292 L 555 292 L 555 466 L 375 466 L 375 502" fill="none" stroke="#eab308" stroke-width="2.2" class="wire-flow-can" />
+              <text x="462" y="440" fill="#fbbf24" font-size="9.5" class="font-mono-tech">9079G (CAN H)</text>
+              <text x="462" y="478" fill="#fde047" font-size="9.5" class="font-mono-tech">9080G (CAN L)</text>
+
+              <!-- 情境 2 斷路叉號標記 (預設隱藏) -->
+              <g id="fault-break-marker" display="none">
+                <circle cx="425" cy="446" r="12" fill="#7f1d1d" stroke="#ef4444" stroke-width="2" />
+                <path d="M 419 440 L 431 452 M 431 440 L 419 452" stroke="#ffffff" stroke-width="2.5" />
+                <text x="425" y="428" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-weight="bold" class="font-mono-tech">斷路/退針點</text>
+              </g>
+
+              <!-- ==================== 8. 12B1 尿素泵-儀表模組與 4V NR 接頭 (左下核心，下移並加寬徹底防重疊) ==================== -->
+              <g id="module-12b1">
+                <!-- 4V NR 四腳接頭外框 (y=502，完全避開上方 y=482 的 TP1~TP4 圓圈) -->
+                <rect x="110" y="502" width="310" height="25" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="150" y="518" text-anchor="middle" fill="#10b981" font-size="10" font-weight="bold" class="font-mono-tech">Pin 1: M12B1</text>
+                <text x="225" y="518" text-anchor="middle" fill="#f87171" font-size="10" font-weight="bold" class="font-mono-tech">Pin 4: RD28A</text>
+                <text x="300" y="518" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold" class="font-mono-tech">Pin 3: 9079G</text>
+                <text x="375" y="518" text-anchor="middle" fill="#fde047" font-size="10" font-weight="bold" class="font-mono-tech">Pin 2: 9080G</text>
+
+                <!-- 12B1 模組主體 (加寬至 395px，讓文字完全在框內，TP5 移至右側空白處) -->
+                <rect id="box-12b1" x="95" y="527" width="395" height="106" rx="8" fill="#161d2b" stroke="#3b82f6" stroke-width="2" />
+                <rect x="95" y="527" width="395" height="28" rx="8" fill="#0F2547" />
+                <text x="108" y="546" fill="#ffffff" font-size="12" font-weight="bold" class="font-mono-tech">12B1 尿素泵-儀表模組 (4V NR 四腳接頭)</text>
+
+                <text x="110" y="574" fill="#cbd5e1" font-size="10.5" class="font-mono-tech">• 內建：SCR 泵浦馬達 / 壓力感知器 / 加熱器 / 液位計 / ECU</text>
+                <text id="status-12b1-line1" x="110" y="595" fill="#4ade80" font-size="10.5" font-weight="bold" class="font-mono-tech">● 模組料號：9832421480 (Berlingo K9 OPR 16817 原廠規格)</text>
+                <text id="status-12b1-line2" x="110" y="616" fill="#93c5fd" font-size="10.5" class="font-mono-tech">● CAN 握手狀態：正常通訊中 (泵浦建壓待機/作動正常)</text>
+              </g>
+
+              <!-- 搭鐵路徑 Pin 1 M12B1 -> EM47A -> MC47 -->
+              <path id="wire-ground-12b1" d="M 150 502 L 150 426 L 52 426 L 52 555" fill="none" stroke="#10b981" stroke-width="2.2" class="wire-flow-power" />
+              <rect x="28" y="476" width="48" height="20" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1.2" />
+              <text x="52" y="489" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="bold" class="font-mono-tech">EM47A</text>
+              <!-- 車身搭鐵符號 MC47 -->
+              <line x1="37" y1="555" x2="67" y2="555" stroke="#10b981" stroke-width="2.5" />
+              <line x1="42" y1="561" x2="62" y2="561" stroke="#10b981" stroke-width="2" />
+              <line x1="47" y1="567" x2="57" y2="567" stroke="#10b981" stroke-width="1.5" />
+              <text x="52" y="584" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="bold" class="font-mono-tech">MC47</text>
+
+              <!-- ==================== 9. 靜止量測熱區探棒 (TP1 ~ TP7，全部避開文字) ==================== -->
+              <!-- TP1: 4V NR Pin 4 帶載供電 (放在 Pin 4 導線上 y=482) -->
+              <g id="hotspot-TP1" class="probe-hotspot" onclick="selectProbe('TP1')">
+                <circle class="probe-ring" cx="225" cy="482" r="13" fill="#ef4444" fill-opacity="0.32" stroke="#ef4444" stroke-width="2" />
+                <text x="225" y="486" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">TP1</text>
+              </g>
+
+              <!-- TP2: 4V NR Pin 1 搭鐵壓降 (放在 Pin 1 導線上 y=482) -->
+              <g id="hotspot-TP2" class="probe-hotspot" onclick="selectProbe('TP2')">
+                <circle class="probe-ring" cx="150" cy="482" r="13" fill="#10b981" fill-opacity="0.32" stroke="#10b981" stroke-width="2" />
+                <text x="150" y="486" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">TP2</text>
+              </g>
+
+              <!-- TP3: 4V NR Pin 3 CAN H (放在 Pin 3 導線上 y=482) -->
+              <g id="hotspot-TP3" class="probe-hotspot" onclick="selectProbe('TP3')">
+                <circle class="probe-ring" cx="300" cy="482" r="13" fill="#f59e0b" fill-opacity="0.32" stroke="#f59e0b" stroke-width="2" />
+                <text x="300" y="486" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">TP3</text>
+              </g>
+
+              <!-- TP4: 4V NR Pin 2 CAN L (放在 Pin 2 導線上 y=482) -->
+              <g id="hotspot-TP4" class="probe-hotspot" onclick="selectProbe('TP4')">
+                <circle class="probe-ring" cx="375" cy="482" r="13" fill="#eab308" fill-opacity="0.32" stroke="#eab308" stroke-width="2" />
+                <text x="375" y="486" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">TP4</text>
+              </g>
+
+              <!-- TP5: 4V NR Pin 2-3 斷電終端電阻 (放在 12B1 標題右側空白處，完全不擋字) -->
+              <g id="hotspot-TP5" class="probe-hotspot" onclick="selectProbe('TP5')">
+                <rect class="probe-ring" x="434" y="531" width="48" height="20" rx="10" fill="#3b82f6" fill-opacity="0.38" stroke="#60a5fa" stroke-width="2" />
+                <text x="458" y="544" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">TP5 Ω</text>
+              </g>
+
+              <!-- TP6: BFRM F28 保險絲 -->
+              <g id="hotspot-TP6" class="probe-hotspot" onclick="selectProbe('TP6')">
+                <circle class="probe-ring" cx="356" cy="102" r="13" fill="#10b981" fill-opacity="0.32" stroke="#34d399" stroke-width="2" />
+                <text x="356" y="106" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">TP6</text>
+              </g>
+
+              <!-- TP7: BFRM 單向保護二極體 D1 -->
+              <g id="hotspot-TP7" class="probe-hotspot" onclick="selectProbe('TP7')">
+                <circle class="probe-ring" cx="182" cy="108" r="13" fill="#f59e0b" fill-opacity="0.32" stroke="#fbbf24" stroke-width="2" />
+                <text x="182" y="112" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">TP7</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 右側（4/12 寬度）：數位三用電表 + 21W 試燈 + DiagBox 故障碼視窗 -->
+        <div class="lg:col-span-4 space-y-4">
+          
+          <!-- 數位三用電表 (DMM) 與 21W 試燈模擬儀 -->
+          <div class="bg-[#161a22] border border-slate-700 rounded-xl p-4 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <h2 class="text-sm font-bold text-white tracking-wide">實車數位三用電表 (DMM) & 21W 試燈</h2>
+              </div>
+              <span id="dmm-probe-badge" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/50 text-amber-300 text-xs font-mono-tech font-bold">
+                TP1: 4V NR Pin 4
+              </span>
+            </div>
+
+            <!-- LCD 螢幕本體 -->
+            <div class="dmm-lcd rounded-lg p-4 border-2 border-slate-900 mb-3">
+              <div class="flex justify-between items-center text-xs font-mono-tech font-bold opacity-80 mb-1">
+                <span id="dmm-mode-label">MODE: DCV 直流電壓檔</span>
+                <span id="dmm-ign-indicator">IGN: +APC (12.6V)</span>
+              </div>
+              <div class="flex items-baseline justify-end gap-2 my-1">
+                <span id="dmm-reading" class="text-4xl sm:text-5xl font-mono-tech font-extrabold tracking-tight">12.58</span>
+                <span id="dmm-unit" class="text-xl font-mono-tech font-bold">V</span>
+              </div>
+              <div id="dmm-sub-note" class="text-[11px] font-mono-tech font-bold border-t border-black/20 pt-1.5 mt-1 flex justify-between">
+                <span>探棒位置：Pin 4 (RD28A) 對 Pin 1 (M12B1)</span>
+                <span id="dmm-status-tag">[數值正常]</span>
+              </div>
+            </div>
+
+            <!-- 21W 試燈與二極體極性切換輔助列 -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <!-- 21W 試燈狀態 -->
+              <div class="bg-[#12161f] border border-slate-700/80 rounded-lg p-2.5 flex items-center gap-3">
+                <div id="test-lamp-bulb" class="w-9 h-9 rounded-full test-lamp-on shrink-0 border border-amber-300/40 flex items-center justify-center text-[10px] font-mono-tech font-bold text-slate-950">
+                  21W
+                </div>
+                <div>
+                  <div class="text-[11px] text-slate-400 font-bold">21W 負載試燈</div>
+                  <div id="test-lamp-text" class="text-xs font-mono-tech font-bold text-amber-400">明亮點亮 (實電)</div>
+                </div>
+              </div>
+
+              <!-- D1 二極體順/反向切換鈕 -->
+              <div class="bg-[#12161f] border border-slate-700/80 rounded-lg p-2.5 flex flex-col justify-center">
+                <div class="text-[11px] text-slate-400 font-bold mb-1">D1 二極體表棒極性</div>
+                <button onclick="toggleDiodePolarity()" id="diode-polarity-btn" class="w-full py-1 px-2 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono-tech font-bold text-amber-300 transition-colors">
+                  順向測試 (紅接尾/黑接頭)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 實務量哪邊 & 排除法邏輯判讀卡片 -->
+          <div class="bg-[#161a22] border border-amber-500/30 rounded-xl p-4 shadow-lg space-y-3">
+            <div>
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">📍 實務量哪邊（現場操作指引）</div>
+              <p id="guide-where" class="text-xs sm:text-[13px] text-slate-200 leading-relaxed bg-[#12161f] p-2.5 rounded-lg border border-slate-800">
+                頂起車輛拔開尿素桶 12B1 端 4V NR 黑色接頭，開紅火 (+APC)，將 21W 試燈跨接車身端 Pin 4 (RD28A) 與 Pin 1 (M12B1)，同步並聯三用電表。
+              </p>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-1">🧠 福爾摩斯排除法邏輯判讀</div>
+              <p id="guide-logic" class="text-xs sm:text-[13px] text-slate-300 leading-relaxed bg-[#12161f] p-2.5 rounded-lg border border-slate-800">
+                21W 試燈明亮點亮且電壓與電瓶一致，證明 BFRM 內的 F32 (80A)、R1 繼電器、F28 (30A) 以及底盤壓接點 EB28、EM47A 搭鐵全部正常，排除供電端異常。
+              </p>
+            </div>
+          </div>
+
+          <!-- DiagBox 引擎電腦故障碼狀態視窗 -->
+          <div class="bg-[#161a22] border border-slate-700 rounded-xl p-4 shadow-lg">
+            <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800">
+              <span class="text-xs font-mono-tech font-bold text-slate-300">DiagBox 讀取：CMM_MD1CS003_EURO6_3</span>
+              <span id="diagbox-badge" class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">
+                永久性故障
+              </span>
+            </div>
+            <div id="diagbox-dtc-list" class="space-y-2 font-mono-tech text-xs">
+              <!-- 動態填入故障碼 -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁籤二：三大實戰故障案例剖析 ==================== -->
+    <section id="view-cases" class="hidden space-y-5">
+      <div class="bg-[#0F2547] border border-amber-500/40 rounded-xl p-4 sm:p-5 shadow-lg">
+        <h2 class="text-lg sm:text-xl font-bold text-white">三大實戰故障案例剖析：從數據時間軸與電路拓撲還原真相</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          整理自內湖保養廠實戰查修紀錄，示範如何運用「時間軸邊界對比」、「雙通道拓撲隔離」與「共電母線追溯」精準抓出真兇。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- 案例一：本案實錄 CDH-2722 -->
+        <article class="bg-[#161a22] border border-amber-500/50 rounded-xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-xs font-mono-tech font-extrabold">案例一｜本案實錄 (CDH-2722)</span>
+              <span class="text-xs font-mono-tech text-slate-400">OPR 16817</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug">
+              從 P20E8 21 壓力低到更換後變 U010E 87 通訊失聯：揪出「同外觀異料號誤裝」
+            </h3>
+            
+            <!-- 時間軸 -->
+            <div class="bg-[#12161f] rounded-lg p-3 border border-slate-800 space-y-2 text-xs">
+              <div class="flex gap-2">
+                <span class="font-mono-tech text-amber-400 font-bold shrink-0">10/28</span>
+                <span class="text-slate-300">里程 80,699 km 報 <code class="text-amber-300">P20E8 21</code> 壓力低，此時 ECU 抓得到 12B1，證明原車供電與 CAN 線全正常。</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="font-mono-tech text-blue-400 font-bold shrink-0">12/14</span>
+                <span class="text-slate-300">里程 83,649 km 換新桶後突報永久性 <code class="text-rose-400">U010E 87</code> + <code class="text-rose-400">U02A5 87</code>，刪碼立刻復發。</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              <p><strong class="text-amber-400">【拓撲隔離推理】</strong> 檢視全圖 D3CZS8IR，13D1（上游 NOx 感知器）與 12B1 共用 70V NR (#51/#35) 通道。車上無 U029D 故障碼，100% 證明 E979/E980 之前的 CAN 主幹線完全暢通。</p>
+              <p><strong class="text-amber-400">【排除法破案】</strong> 實測 4V NR 接頭供電、搭鐵、CAN 電壓與 60 Ω 終端電阻全數合格後，嫌疑鎖定新桶本體。核對發現新桶外殼與插頭雖一模一樣，卻誤裝了他車料號，韌體加密握手協議不相容導致通訊鎖死。</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 text-xs font-mono-tech text-emerald-400">
+            ✔ 核心教訓：不因「剛換新件」就放棄懷疑；排除所有不可能後，剩下的即是真相。
+          </div>
+        </article>
+
+        <!-- 案例二：施工介面與壓接點隱性故障 -->
+        <article class="bg-[#161a22] border border-slate-700 rounded-xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs font-mono-tech font-extrabold">案例二｜裝配與壓接點隱性斷路</span>
+              <span class="text-xs font-mono-tech text-slate-400">iSOLVE 35985</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug">
+              防水膠圈反彈導致 4V NR 母端子半退針，或拉扯線束造成壓接點 EB28 / E979 斷芯
+            </h3>
+
+            <div class="bg-[#12161f] rounded-lg p-3 border border-slate-800 space-y-2 text-xs">
+              <div class="flex gap-2">
+                <span class="font-mono-tech text-rose-400 font-bold shrink-0">現象</span>
+                <span class="text-slate-300">拆裝尿素桶後出現隨機性或永久性 <code class="text-rose-400">U010E</code>，空載用高阻抗電表量插頭竟然還有 12V 虛電！</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="font-mono-tech text-amber-400 font-bold shrink-0">成因</span>
+                <span class="text-slate-300">① 插接角度偏斜將母端子頂出退針；② 舊線束底盤壓接點（EB28 / E979）原本氧化，拉動後剩一兩根銅絲虛接。</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              <p><strong class="text-blue-400">【為何一定要用 21W 試燈？】</strong> 高阻抗數位電表幾乎不吃電流，即使電線只剩一根細銅絲或氧化嚴重，空載電壓仍會顯示 12V。接上 21W 燈泡（約 1.75A 負載）一測，虛電瞬間壓降熄滅，立刻現形。</p>
+              <p><strong class="text-blue-400">【為何要斷電搖晃測 60 Ω？】</strong> 依原廠指南 GB_PJ33985_V1，拔電瓶負極量測 Pin 2-3 電阻並大力搖晃線束，若 60 Ω 跳動或變 OL，即可精準鎖定 E979/E980 支線斷芯。</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 text-xs font-mono-tech text-blue-300">
+            ✔ 核心教訓：拔插頭前先輕拉電線測退針；量電源必帶負載，量電阻必斷電搖線束。
+          </div>
+        </article>
+
+        <!-- 案例三：跨系統連鎖反應經驗 -->
+        <article class="bg-[#161a22] border border-slate-700 rounded-xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded bg-purple-500/20 border border-purple-500/50 text-purple-300 text-xs font-mono-tech font-extrabold">案例三｜跨系統短路連鎖牽連</span>
+              <span class="text-xs font-mono-tech text-slate-400">D3HZP4IE</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug">
+              尿素噴射器（12B4）線圈內部短路，連帶燒斷 BFRM 上游保險絲引發系統癱瘓
+            </h3>
+
+            <div class="bg-[#12161f] rounded-lg p-3 border border-slate-800 space-y-2 text-xs">
+              <div class="flex gap-2">
+                <span class="font-mono-tech text-purple-400 font-bold shrink-0">經驗</span>
+                <span class="text-slate-300">謝廠長過往實戰案例：車輛進廠後處理系統失電癱瘓，直接換新保險絲一開紅火又立刻熔斷。</span>
+              </div>
+              <div class="flex gap-2">
+                <span class="font-mono-tech text-amber-400 font-bold shrink-0">溯源</span>
+                <span class="text-slate-300">順著電路圖往共電母線排查，發現排氣管上的「尿素噴射器 12B4」內部線圈燒毀對地短路，拉垮上游供電迴路。</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              <p><strong class="text-purple-400">【電路共電結構解析】</strong> 對照本車 D3CZS8IR 全圖，12B4 噴射器（由 PR 繼電器及 F13/F11 供電）與 12B1 尿素桶（由 R1 繼電器及 F28 供電）雖屬不同分支，但全部匯集於 BFRM 同一組主電源匯流排（1V ND 0085B 經 F32 / F5 分流）。</p>
+              <p><strong class="text-purple-400">【查修視野】</strong> 查修電控故障時，絕對不能只盯著報故障碼的那一顆零件，必須順著線路圖把「同一組共電母線」的周邊執行器納入檢查邊界。</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 text-xs font-mono-tech text-purple-300">
+            ✔ 核心教訓：見保險絲熔斷先查負載短路；看電路圖必追上游共電母線與周邊元件。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 頁籤三：查修哲學與 BFRM 元件解密 ==================== -->
+    <section id="view-philosophy" class="hidden space-y-5">
+      
+      <!-- 第一部分：四層查修邏輯與原廠主次因果律 -->
+      <div class="bg-[#161a22] border border-slate-700 rounded-xl p-5 shadow-lg space-y-4">
+        <div class="border-b border-slate-800 pb-3">
+          <span class="text-xs font-mono-tech text-amber-400 font-bold uppercase tracking-wider">PART 01｜DIAGNOSTIC METHODOLOGY</span>
+          <h2 class="text-lg font-bold text-white mt-0.5">四層查修邏輯推演與原廠「主次因果律（iSOLVE N°35985）」</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-[#12161f] border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs font-mono-tech font-bold text-amber-400 mb-1">第一層｜時間軸邊界對比</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              比對「進廠前」與「施工後」的數據變化。進廠前僅報 P20E8 證明原車線路正常；換件寫完編碼後才轉變為硬性失聯，異常邊界直接鎖定在「施工變因」與「新件本體」。
+            </p>
+          </div>
+          <div class="bg-[#12161f] border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs font-mono-tech font-bold text-blue-400 mb-1">第二層｜雙通道拓撲隔離</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              引擎電腦 1320 將 CAN Depol 分為 70V NR 與 120V NR 兩條獨立通道。與 12B1 共用通道的 13D1 沒有報失聯，直接證明 E979/E980 之前的主幹線 100% 暢通。
+            </p>
+          </div>
+          <div class="bg-[#12161f] border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs font-mono-tech font-bold text-purple-400 mb-1">第三層｜跨系統連鎖警覺</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              結合過往尿素噴射器（12B4）線圈短路燒毀上游保險絲的實戰經驗，在排查電源時同步確認 BFRM 共電母線與周邊執行器無短路牽連。
+            </p>
+          </div>
+          <div class="bg-[#12161f] border border-rose-500/40 rounded-lg p-3.5">
+            <div class="text-xs font-mono-tech font-bold text-rose-400 mb-1">第四層｜原廠主次因果律</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>iSOLVE N°35985 鐵律：</strong>當 U010E 與 P20E8 並存時，必先解 U010E！通訊中斷時尿素泵強制進入待機不建壓，未恢復通訊前<strong>嚴禁動用油壓特工</strong>，且結案路試須熱車至 SCR 觸媒 &gt; 115°C。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二部分：BFRM 內部供電鏈路與單向保護二極體 D1 圖解教學 -->
+      <div class="bg-[#161a22] border border-slate-700 rounded-xl p-5 shadow-lg space-y-4">
+        <div class="border-b border-slate-800 pb-3">
+          <span class="text-xs font-mono-tech text-amber-400 font-bold uppercase tracking-wider">PART 02｜BFRM CIRCUIT & DIODE D1 DECRYPTION</span>
+          <h2 class="text-lg font-bold text-white mt-0.5">徹底搞懂 BFRM 保險絲盒內「電源、繼電器、搭鐵與單向保護二極體（D1）」</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- 左側：BFRM 與 D1 物理原理示意 SVG -->
+          <div class="lg:col-span-6 bg-[#0f131a] border border-slate-800 rounded-xl p-3">
+            <svg viewBox="0 0 540 310" class="w-full h-auto">
+              <text x="15" y="24" fill="#fbbf24" font-size="11.5" font-weight="bold" class="font-mono-tech">BFRM 內部 R1 繼電器與單向保護二極體 D1 洩放原理圖</text>
+              
+              <!-- +BAT 進場 -->
+              <rect x="15" y="45" width="75" height="30" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5" />
+              <text x="52" y="64" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="bold" class="font-mono-tech">+BAT (0085B)</text>
+
+              <!-- 分流至 F5 與 F32 -->
+              <path d="M 90 60 L 125 60 L 125 48 L 155 48 M 125 60 L 125 185 L 155 185" fill="none" stroke="#ef4444" stroke-width="2" />
+              
+              <!-- F5 (50A) -->
+              <rect x="155" y="38" width="62" height="20" rx="3" fill="#1e293b" stroke="#f87171" />
+              <text x="186" y="51" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-weight="bold" class="font-mono-tech">F5 (50A)</text>
+              <path d="M 217 48 L 315 48 L 315 75" fill="none" stroke="#ef4444" stroke-width="1.8" />
+              <text x="230" y="42" fill="#94a3b8" font-size="9" class="font-mono-tech">小電流控制正電 (+12V)</text>
+
+              <!-- F32 (80A) -->
+              <rect x="155" y="175" width="62" height="20" rx="3" fill="#1e293b" stroke="#f87171" />
+              <text x="186" y="188" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-weight="bold" class="font-mono-tech">F32 (80A)</text>
+              <path d="M 217 185 L 365 185" fill="none" stroke="#ef4444" stroke-width="2.5" />
+              <text x="225" y="178" fill="#fca5a5" font-size="9" class="font-mono-tech">大電流主電源待機</text>
+
+              <!-- R1 繼電器線圈 -->
+              <rect x="298" y="75" width="34" height="55" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+              <line x1="298" y1="120" x2="332" y2="85" stroke="#38bdf8" stroke-width="1.2" />
+              <text x="342" y="100" fill="#7dd3fc" font-size="9.5" font-weight="bold" class="font-mono-tech">R1 線圈</text>
+              <text x="342" y="114" fill="#94a3b8" font-size="8.5" class="font-mono-tech">產生磁力吸合</text>
+
+              <!-- 單向保護二極體 D1 放大圖 -->
+              <rect x="175" y="72" width="95" height="72" rx="6" fill="#172033" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" />
+              <text x="222" y="86" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="bold" class="font-mono-tech">保護二極體 D1</text>
+              <line x1="315" y1="62" x2="222" y2="62" stroke="#38bdf8" stroke-width="1.2" />
+              <line x1="222" y1="62" x2="222" y2="95" stroke="#38bdf8" stroke-width="1.2" />
+              <line x1="210" y1="95" x2="234" y2="95" stroke="#f59e0b" stroke-width="2.5" />
+              <polygon points="210,115 234,115 222,96" fill="#f59e0b" />
+              <line x1="222" y1="115" x2="222" y2="152" stroke="#38bdf8" stroke-width="1.2" />
+              <line x1="222" y1="152" x2="315" y2="152" stroke="#38bdf8" stroke-width="1.2" />
+              <text x="222" y="135" text-anchor="middle" fill="#fde047" font-size="8.5" class="font-mono-tech">單向箭頭 ▶| 洩放突波</text>
+
+              <!-- 12C6 往引擎電腦 1320 -->
+              <path d="M 315 130 L 315 255 L 185 255" fill="none" stroke="#10b981" stroke-width="1.8" />
+              <rect x="25" y="236" width="160" height="38" rx="5" fill="#0F2547" stroke="#3b82f6" stroke-width="1.5" />
+              <text x="105" y="253" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold" class="font-mono-tech">引擎電腦 1320 (#58)</text>
+              <text x="105" y="266" text-anchor="middle" fill="#6ee7b7" font-size="8.5" class="font-mono-tech">輸出低電位控制搭鐵 (12C6)</text>
+
+              <!-- 突波回流閉環指示 -->
+              <path d="M 308 145 C 280 145, 245 145, 232 122" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-gold)" />
+              <text x="330" y="148" fill="#fbbf24" font-size="8.5" class="font-mono-tech">斷電 200~400V 突波閉環消耗</text>
+
+              <!-- R1 開關輸出 -> F28 (30A) -> 12B1 -->
+              <circle cx="365" cy="185" r="3" fill="#ef4444" />
+              <line x1="365" y1="185" x2="405" y2="185" stroke="#ef4444" stroke-width="2.5" />
+              <circle cx="405" cy="185" r="3" fill="#ef4444" />
+              <rect x="420" y="175" width="60" height="20" rx="3" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+              <text x="450" y="188" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="bold" class="font-mono-tech">F28 (30A)</text>
+              <path d="M 480 185 L 515 185 L 515 245" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red)" />
+              <text x="455" y="262" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-weight="bold" class="font-mono-tech">→ 12B1 Pin 4 (RD28A)</text>
+            </svg>
+          </div>
+
+          <!-- 右側：白話文字詳解 -->
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+            <div class="bg-[#12161f] p-3.5 rounded-lg border border-slate-800">
+              <h3 class="text-sm font-bold text-amber-400 mb-1">1. 供電與繼電器怎麼運作？</h3>
+              <p>
+                電瓶正極（<code class="text-red-300">0085B</code>）進 BFRM 後分兩路：一路經 <code class="text-red-300">F5 (50A)</code> 供應給 <strong>R1 繼電器線圈正極</strong>；另一路經 <code class="text-red-300">F32 (80A)</code> 在 R1 開關常開端待機。當引擎電腦 1320（#58 腳 <code class="text-emerald-300">12C6</code>）給出「控制搭鐵」時，R1 磁化吸合，大電流才通過綠色 <code class="text-emerald-300">F28 (30A)</code> 送往尿素桶 12B1 Pin 4。
+              </p>
+            </div>
+
+            <div class="bg-[#12161f] p-3.5 rounded-lg border border-slate-800">
+              <h3 class="text-sm font-bold text-amber-400 mb-1">2. 為何是「單一方向箭頭 ▶|」？它能保護什麼？</h3>
+              <p>
+                這顆 <strong>D1 單向功率保護二極體</strong>「反向並聯」在 R1 線圈兩端（插腳具防呆設計，插反會短路燒保險絲）。平時吸合時逆向偏壓完全不通；但當引擎電腦切斷 <code class="text-emerald-300">12C6</code> 搭鐵的千分之一秒內，線圈磁場崩潰會產生 <strong>200V～400V 反向突波高壓</strong>。此時電壓極性反轉，D1 立刻順向導通，在 BFRM 內部把突波導回線圈形成閉環消耗掉，<strong>防止高壓倒灌擊穿引擎電腦驅動晶片</strong>。
+              </p>
+            </div>
+
+            <div class="bg-[#12161f] p-3.5 rounded-lg border border-amber-500/40">
+              <h3 class="text-sm font-bold text-amber-400 mb-1">3. 實務為何「蜂鳴檔量不到」？正確量測步驟</h3>
+              <p>
+                一般三用電表「蜂鳴檔」輸出電壓太低，跨不過矽二極體 <strong>0.5V～0.7V 的門檻電壓</strong>，所以正反量都沒有反應也不會嗶嗶叫！<br/>
+                <strong>正確量法：</strong>拔下 D1 切換至 <strong class="text-amber-300">「二極體檔 (▶|)」</strong>：<br/>
+                • <strong>順向</strong>（紅表棒接箭頭尾端、黑表棒接直線端）：顯示 <strong class="text-emerald-400">0.45V ~ 0.75V</strong>。<br/>
+                • <strong>反向</strong>（紅黑表棒對調）：顯示 <strong class="text-emerald-400">OL (無限大)</strong>。<br/>
+                （若兩邊全 OL 為燒斷失去保護；兩邊全 0.00V 則為擊穿短路，一插車就會燒斷 F5 保險絲。）
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第三部分：廠長結語哲學 -->
+      <div class="bg-gradient-to-r from-[#0F2547] via-[#161d2b] to-[#0F2547] border-y-2 border-amber-500/60 rounded-xl p-6 shadow-xl">
+        <div class="max-w-4xl mx-auto space-y-3">
+          <div class="text-xs font-mono-tech text-amber-400 font-bold tracking-widest uppercase">
+            CLOSING PHILOSOPHY｜維修哲學結語
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-white">
+            老話一句：沒有邏輯，就沒有真相
+          </h3>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            在維修這條路上，儀器只是我們的眼睛，線路圖只是我們的地圖，真正決定我們能不能走出迷宮的，是腦袋裡的<strong>邏輯推演與假設能力</strong>。面對未知的故障，我們永遠不可能在第一秒就擁抱全知全能的「絕對真相」，但我們可以透過嚴謹的物理因果，一步步逼近「相對的真相」——先根據已知線索大膽提出合理假設，再用數據逐一驗證、剔除不可能的選項。
+          </p>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            就像偵探小說裡最經典的推理法則所揭示的：<strong class="text-amber-300">當你透過邏輯與實證，把所有不可能的選項逐一排除之後，剩下的那個答案，無論一開始看起來多麼令人難以置信——哪怕是「剛換上去的新零件竟然裝錯了料號」——它也必定就是唯一的真相。</strong> 唯有先建立邏輯，我們手中的工具才有意義。
+          </p>
+          <div class="text-right pt-2 font-bold text-amber-400 text-sm tracking-wider">
+            —— 尚鵬內湖廠長 謝或翰
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // 模擬器狀態變數
+    let currentScenario = 1; // 預設開啟「情境 1：本案實錄（誤裝異料號）」
+    let currentIgnition = 'APC'; // 'APC' (開紅火) 或 'OFF' (斷電拔電瓶)
+    let currentProbe = 'TP1';
+    let diodeForward = true; // true = 順向測試, false = 反向測試
+
+    // 情境資料庫
+    const SCENARIOS = {
+      0: {
+        name: '情境 0｜標準健康狀態',
+        f28Blown: false,
+        f5Blown: false,
+        canBranchOpen: false,
+        moduleMismatch: false,
+        injectorShort: false,
+        dtcs: [
+          { code: '無故障碼 (0 DTC)', desc: '系統健康：12B1 尿素模組通訊正常，SCR 觸媒 >115°C 建壓正常', status: 'OK' }
+        ],
+        status12b4: '線圈阻抗正常 (12 Ω)',
+        status12b1Line1: '● 模組料號：9832421480 (Berlingo K9 OPR 16817 原廠規格)',
+        status12b1Line2: '● CAN 握手狀態：正常通訊中 (泵浦建壓作動正常)'
+      },
+      1: {
+        name: '情境 1｜本案實錄（誤裝異料號）',
+        f28Blown: false,
+        f5Blown: false,
+        canBranchOpen: false,
+        moduleMismatch: true,
+        injectorShort: false,
+        dtcs: [
+          { code: 'U010E 87', desc: '與尿素 ECU 的通訊 (排放控制 CAN 網路) - 訊息遺失 [刪碼即復發]', status: 'FAULT' },
+          { code: 'U02A5 87', desc: '與尿素控制模組失去通訊 - 匯流排訊號異常 [永久性故障]', status: 'FAULT' }
+        ],
+        status12b4: '線圈阻抗正常 (12 Ω)',
+        status12b1Line1: '⚠ 異常：外觀與 4V NR 相同，但誤裝他車型料號！',
+        status12b1Line2: '✖ CAN 握手失敗：通訊協議 ID 不符遭引擎電腦鎖死'
+      },
+      2: {
+        name: '情境 2｜4V NR 退針 / E979 斷芯',
+        f28Blown: false,
+        f5Blown: false,
+        canBranchOpen: true,
+        moduleMismatch: false,
+        injectorShort: false,
+        dtcs: [
+          { code: 'U010E 87', desc: '與尿素 ECU 的通訊 (排放控制 CAN 網路) - 支線開路 [刪碼即復發]', status: 'FAULT' },
+          { code: 'U02A5 87', desc: '與尿素控制模組失去通訊 (13D1 上游 NOx 仍正常通訊)', status: 'FAULT' }
+        ],
+        status12b4: '線圈阻抗正常 (12 Ω)',
+        status12b1Line1: '● 模組料號：9832421480 (模組本體正常)',
+        status12b1Line2: '✖ 支線斷路：Pin 3 (9079G) 母端子半退針或 E979 斷芯'
+      },
+      3: {
+        name: '情境 3｜12B4 噴嘴短路連鎖燒毀',
+        f28Blown: false,
+        f5Blown: true,
+        canBranchOpen: false,
+        moduleMismatch: false,
+        injectorShort: true,
+        dtcs: [
+          { code: 'P2047 / P20E8', desc: '尿素噴射器 (12B4) 線圈對地短路，連帶燒毀上游共電保險絲', status: 'FAULT' },
+          { code: 'U010E 87', desc: 'BFRM 控制電源中斷導致 R1 繼電器無法吸合，12B1 失電失聯', status: 'FAULT' }
+        ],
+        status12b4: '✖ 異常：噴嘴內部線圈對地短路 (0.2 Ω)！',
+        status12b1Line1: '● 模組料號：9832421480 (模組本體未損壞)',
+        status12b1Line2: '✖ 失電待機：因上游保險絲熔斷，R1 繼電器無法供電'
+      }
+    };
+
+    // 量測點 TP1 ~ TP7 定義
+    const PROBES = {
+      TP1: {
+        badge: 'TP1: 4V NR Pin 4 帶載供電',
+        pinDesc: 'Pin 4 (RD28A) 對 Pin 1 (M12B1)',
+        where: '拔開尿素桶 12B1 端 4V NR 黑色接頭，開紅火 (+APC)，使用 21W 試燈跨接車身端 Pin 4 (RD28A) 與 Pin 1 (M12B1)，同步並聯三用電表。'
+      },
+      TP2: {
+        badge: 'TP2: 4V NR Pin 1 搭鐵壓降',
+        pinDesc: 'Pin 1 (M12B1) 對電瓶負極',
+        where: '保持接頭負載狀態量測 Pin 1 (M12B1) 對車身/電瓶負極壓降，或斷電量測經 EM47A 至車身搭鐵點 MC47 之導通電阻。'
+      },
+      TP3: {
+        badge: 'TP3: 4V NR Pin 3 CAN H',
+        pinDesc: 'Pin 3 (9079G) 對車身搭鐵',
+        where: '開紅火 (+APC)，用三用電表直流電壓檔量測 4V NR 接頭 Pin 3 (9079G) 對車身搭鐵的平均電位（正常約 2.5V ~ 2.7V）。'
+      },
+      TP4: {
+        badge: 'TP4: 4V NR Pin 2 CAN L',
+        pinDesc: 'Pin 2 (9080G) 對車身搭鐵',
+        where: '開紅火 (+APC)，用三用電表直流電壓檔量測 4V NR 接頭 Pin 2 (9080G) 對車身搭鐵的平均電位（正常約 2.3V ~ 2.5V，與 CAN H 相加約 5.0V）。'
+      },
+      TP5: {
+        badge: 'TP5: 斷電終端電阻 (Pin 2-3)',
+        pinDesc: 'Pin 3 (9079G) 與 Pin 2 (9080G) 間電阻',
+        where: '【務必先將點火切換至「斷電拔電瓶 (OFF)」並靜置 1 分鐘！】用歐姆檔量測 Pin 3 與 Pin 2 之間阻值，並同步大力搖晃底盤線束觀察是否跳動。'
+      },
+      TP6: {
+        badge: 'TP6: BFRM F28 (30A) 保險絲',
+        pinDesc: 'BFRM 綠色 F28 (30A) 雙側測試點',
+        where: '打開引擎室 BFRM 保險絲盒上蓋，找到灰色 625 繼電器 (R1) 旁的綠色 30A 保險絲 (F28)，開紅火量測兩端測試孔對搭鐵電壓。'
+      },
+      TP7: {
+        badge: 'TP7: BFRM 單向保護二極體 D1',
+        pinDesc: '拔下 D1 元件切換「二極體檔 (▶|)」量測',
+        where: '拔下 F28 旁印有單向箭頭 (▶|) 的黑色元件 D1，將電表切至「二極體檔」（勿用蜂鳴檔），點擊右側「D1 二極體表棒極性」按鈕切換順/反向測試。'
+      }
+    };
+
+    // 頁籤切換邏輯
+    function switchTab(tabName) {
+      ['simulator', 'cases', 'philosophy'].forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn = document.getElementById('tab-btn-' + t);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800';
+        }
+      });
+    }
+
+    // 設定情境
+    function setScenario(idx) {
+      currentScenario = idx;
+      for (let i = 0; i <= 3; i++) {
+        const btn = document.getElementById('scen-' + i);
+        if (i === idx) {
+          btn.className = 'scen-btn text-left p-2.5 rounded-lg border-2 border-amber-400 bg-[#0F2547] shadow-md transition-all';
+        } else {
+          btn.className = 'scen-btn text-left p-2.5 rounded-lg border border-slate-700 bg-[#12161f] hover:border-slate-500 transition-all';
+        }
+      }
+      updateSimulation();
+    }
+
+    // 設定點火開關狀態
+    function setIgnition(state) {
+      currentIgnition = state;
+      const btnOff = document.getElementById('ign-off');
+      const btnApc = document.getElementById('ign-apc');
+      if (state === 'OFF') {
+        btnOff.className = 'px-3 py-1.5 text-xs font-mono-tech font-bold bg-amber-500 text-slate-950';
+        btnApc.className = 'px-3 py-1.5 text-xs font-mono-tech font-bold bg-slate-800 text-slate-300 hover:text-white';
+      } else {
+        btnApc.className = 'px-3 py-1.5 text-xs font-mono-tech font-bold bg-emerald-500 text-slate-950';
+        btnOff.className = 'px-3 py-1.5 text-xs font-mono-tech font-bold bg-slate-800 text-slate-300 hover:text-white';
+      }
+      updateSimulation();
+    }
+
+    // 選擇探棒熱區
+    function selectProbe(probeId) {
+      currentProbe = probeId;
+      Object.keys(PROBES).forEach(id => {
+        const el = document.getElementById('hotspot-' + id);
+        if (el) {
+          if (id === probeId) el.classList.add('probe-active');
+          else el.classList.remove('probe-active');
+        }
+      });
+      updateSimulation();
+    }
+
+    // 切換 D1 二極體順反向測試
+    function toggleDiodePolarity() {
+      diodeForward = !diodeForward;
+      const btn = document.getElementById('diode-polarity-btn');
+      btn.textContent = diodeForward ? '順向測試 (紅接尾/黑接頭)' : '反向測試 (紅接頭/黑接尾)';
+      if (currentProbe !== 'TP7') {
+        selectProbe('TP7');
+      } else {
+        updateSimulation();
+      }
+    }
+
+    // 核心模擬計算與畫面刷新
+    function updateSimulation() {
+      const scen = SCENARIOS[currentScenario];
+      const probe = PROBES[currentProbe];
+      const isApc = currentIgnition === 'APC';
+
+      // 1. 更新 SVG 電路動態狀態
+      const powerWires = ['wire-f5-out', 'wire-12c6', 'wire-12c6-ecu', 'wire-r1-to-f28', 'wire-f28-to-eb28', 'wire-eb28-to-12b1'];
+      const hasMainPower = isApc && !scen.f5Blown && !scen.f28Blown;
+
+      powerWires.forEach(wId => {
+        const el = document.getElementById(wId);
+        if (!el) return;
+        if (hasMainPower) {
+          el.classList.remove('wire-dead');
+          el.classList.add('wire-flow-power');
+        } else {
+          el.classList.remove('wire-flow-power');
+          el.classList.add('wire-dead');
+        }
+      });
+
+      // R1 繼電器開關刀片位置
+      const blade = document.getElementById('r1-switch-blade');
+      if (blade) {
+        blade.setAttribute('y2', hasMainPower ? '132' : '118');
+      }
+
+      // CAN 通道一主幹線與分支
+      const canTrunkH = document.getElementById('wire-can1-trunk-h');
+      const canTrunkL = document.getElementById('wire-can1-trunk-l');
+      const canBranchH = document.getElementById('wire-can1-branch-h');
+      const canBranchL = document.getElementById('wire-can1-branch-l');
+      const breakMarker = document.getElementById('fault-break-marker');
+
+      if (isApc) {
+        canTrunkH.classList.replace('wire-dead', 'wire-flow-can');
+        canTrunkL.classList.replace('wire-dead', 'wire-flow-can');
+        canBranchL.classList.replace('wire-dead', 'wire-flow-can');
+        if (scen.canBranchOpen) {
+          canBranchH.classList.replace('wire-flow-can', 'wire-dead');
+          breakMarker.setAttribute('display', 'inline');
+        } else {
+          canBranchH.classList.replace('wire-dead', 'wire-flow-can');
+          breakMarker.setAttribute('display', 'none');
+        }
+      } else {
+        [canTrunkH, canTrunkL, canBranchH, canBranchL].forEach(el => {
+          el.classList.remove('wire-flow-can');
+          el.classList.add('wire-dead');
+        });
+        breakMarker.setAttribute('display', scen.canBranchOpen ? 'inline' : 'none');
+      }
+
+      // 更新模組文字狀態
+      document.getElementById('status-12b4').textContent = scen.status12b4;
+      document.getElementById('status-12b4').setAttribute('fill', scen.injectorShort ? '#f87171' : '#4ade80');
+      document.getElementById('status-12b1-line1').textContent = scen.status12b1Line1;
+      document.getElementById('status-12b1-line1').setAttribute('fill', scen.moduleMismatch ? '#fbbf24' : '#4ade80');
+      document.getElementById('status-12b1-line2').textContent = scen.status12b1Line2;
+      document.getElementById('status-12b1-line2').setAttribute('fill', (scen.moduleMismatch || scen.canBranchOpen || scen.f5Blown) ? '#f87171' : '#93c5fd');
+
+      // 2. 計算三用電表讀值、單位、試燈狀態與邏輯判讀
+      let modeLabel = 'MODE: DCV 直流電壓檔';
+      let reading = '0.00';
+      let unit = 'V';
+      let statusTag = '[正常]';
+      let lampState = 'off';
+      let lampText = '熄滅 (無負載/無電)';
+      let logicText = '';
+
+      if (currentProbe === 'TP1') {
+        modeLabel = 'MODE: DCV + 21W 負載測試';
+        unit = 'V';
+        if (!isApc) {
+          reading = '0.00';
+          statusTag = '[電門未開]';
+          lampState = 'off';
+          lampText = '熄滅 (請開紅火 +APC)';
+          logicText = '目前處於斷電狀態。請切換上方開關至「開紅火 (+APC)」以觸發 R1 繼電器吸合，測試 Pin 4 帶載供電。';
+        } else if (scen.f5Blown) {
+          reading = '0.00';
+          statusTag = '[異常：無供電]';
+          lampState = 'off';
+          lampText = '不亮 (上游保險絲熔斷)';
+          logicText = '21W 試燈完全不亮！因為 12B4 噴射器短路連帶燒毀 BFRM 上游共電保險絲，導致 R1 繼電器失去控制正電無法吸合。';
+        } else {
+          reading = '12.58';
+          statusTag = '[供電正常]';
+          lampState = 'on';
+          lampText = '明亮點亮 (12.58V 實電)';
+          logicText = '21W 試燈明亮點亮！直接證明 BFRM 內的 F32 (80A)、R1 繼電器、F28 (30A) 與底盤壓接點 EB28 供電完全正常，排除供電斷路。';
+        }
+      } else if (currentProbe === 'TP2') {
+        modeLabel = isApc ? 'MODE: DCV 搭鐵壓降檔' : 'MODE: Ω 搭鐵電阻檔';
+        unit = isApc ? 'V' : 'Ω';
+        reading = isApc ? '0.03' : '0.2';
+        statusTag = '[搭鐵良好]';
+        lampState = 'off';
+        lampText = '不適用 (量測搭鐵迴路)';
+        logicText = '壓降僅 0.03V（電阻 0.2 Ω），證明 Pin 1 (M12B1) 經壓接點 EM47A 至車身搭鐵點 MC47 接觸緊密無鏽蝕。';
+      } else if (currentProbe === 'TP3') {
+        modeLabel = 'MODE: DCV 直流平均電壓';
+        unit = 'V';
+        if (!isApc) {
+          reading = '0.00';
+          statusTag = '[電門未開]';
+          logicText = '電門關閉時 CAN 網路進入休眠，電壓為 0V。請開啟紅火 (+APC) 觀察匯流排電位。';
+        } else if (scen.canBranchOpen) {
+          reading = '0.00';
+          statusTag = '[異常：CAN H 斷路]';
+          logicText = '抓到兇手！由於 13D1（共用 70V NR 通道）通訊正常，此處 Pin 3 (9079G) 卻量不到 2.6V，100% 鎖定為 4V NR Pin 3 母端子半退針或 E979 支線斷芯！';
+        } else {
+          reading = '2.62';
+          statusTag = '[CAN H 正常]';
+          logicText = 'CAN H 電位穩定在 2.62V，證明引擎電腦 1320 (#51 9079A) 經 E979 至 12B1 Pin 3 的訊號線路完全暢通且無對地短路。';
+        }
+      } else if (currentProbe === 'TP4') {
+        modeLabel = 'MODE: DCV 直流平均電壓';
+        unit = 'V';
+        if (!isApc) {
+          reading = '0.00';
+          statusTag = '[電門未開]';
+          logicText = '電門關閉時 CAN 網路進入休眠。請開啟紅火 (+APC) 觀察 CAN L 電位。';
+        } else {
+          reading = '2.38';
+          statusTag = '[CAN L 正常]';
+          logicText = 'CAN L 電位穩定在 2.38V（與 CAN H 2.62V 相加剛好 5.00V），證明 1320 (#35 9080A) 經 E980 至 12B1 Pin 2 的線路正常。';
+        }
+      } else if (currentProbe === 'TP5') {
+        modeLabel = 'MODE: Ω 歐姆檔 (終端電阻)';
+        unit = 'Ω';
+        if (isApc) {
+          reading = 'ERR / 干擾';
+          unit = '';
+          statusTag = '[警告：請先斷電！]';
+          logicText = '⚠️ 安全警告：量測 CAN 網路電阻前，務必先點擊上方「斷電拔電瓶 (OFF)」！帶電量測歐姆檔會受匯流排電壓干擾甚至損壞電表。';
+        } else if (scen.canBranchOpen) {
+          reading = 'OL';
+          unit = 'Ω';
+          statusTag = '[異常：迴路開路]';
+          logicText = '斷電量測 Pin 2 與 Pin 3 間電阻顯示 OL (無限大)！結合 13D1 正常的事實，直接證明 E979 壓接點至 12B1 Pin 3 之間存在實體斷線或退針。';
+        } else {
+          reading = '60.2';
+          unit = 'Ω';
+          statusTag = '[終端電阻正常]';
+          logicText = '斷電搖晃線束阻值穩定維持 60.2 Ω（兩顆 120 Ω 終端電阻並聯值），徹底排除雙絞線斷路或接觸不良！若此時仍報 U010E 87，問題必在 12B1 模組本身（如誤裝異料號）。';
+        }
+      } else if (currentProbe === 'TP6') {
+        modeLabel = 'MODE: DCV 保險絲測試';
+        unit = 'V';
+        if (!isApc) {
+          reading = '0.00';
+          statusTag = '[電門未開]';
+          logicText = '請開紅火 (+APC) 讓 R1 繼電器吸合，再量測綠色 F28 (30A) 保險絲兩端是否有 12V 輸出。';
+        } else if (scen.f5Blown) {
+          reading = '0.00';
+          statusTag = '[上游 F5 已斷]';
+          logicText = 'F28 兩端均無電，因為上游共電保險絲 F5 已因 12B4 短路而熔斷，導致 R1 繼電器無法吸合。';
+        } else {
+          reading = '12.60';
+          statusTag = '[F28 正常導通]';
+          logicText = 'F28 (30A) 兩側測試孔均為 12.60V，證明保險絲未熔斷且 R1 繼電器開關接點已順利吸合輸出。';
+        }
+      } else if (currentProbe === 'TP7') {
+        modeLabel = 'MODE: ▶| 二極體檔 (Diode)';
+        if (diodeForward) {
+          reading = '0.58';
+          unit = 'V';
+          statusTag = '[順向壓降正常]';
+          logicText = '順向測試（紅表棒接箭頭尾端、黑表棒接直線端）顯示 0.58V 正常壓降（注意：電表不會嗶嗶叫！蜂鳴檔電壓太低無法跨過 0.5V 門檻）。代表 D1 突波保護功能健康。';
+        } else {
+          reading = 'OL';
+          unit = 'V';
+          statusTag = '[反向截止正常]';
+          logicText = '反向測試（紅黑表棒對調）顯示 OL (無限大)，證明 D1 單向絕緣良好、沒有被高壓擊穿短路。一順一反正常（0.58V / OL），即可放心排除 BFRM 源頭問題。';
+        }
+      }
+
+      // 渲染至 UI
+      document.getElementById('dmm-probe-badge').textContent = probe.badge;
+      document.getElementById('dmm-mode-label').textContent = modeLabel;
+      document.getElementById('dmm-ign-indicator').textContent = isApc ? 'IGN: +APC (12.6V)' : 'IGN: OFF (已斷電)';
+      document.getElementById('dmm-reading').textContent = reading;
+      document.getElementById('dmm-unit').textContent = unit;
+      document.getElementById('dmm-sub-note').firstElementChild.textContent = '探棒位置：' + probe.pinDesc;
+      document.getElementById('dmm-status-tag').textContent = statusTag;
+
+      const bulb = document.getElementById('test-lamp-bulb');
+      bulb.className = 'w-9 h-9 rounded-full shrink-0 border border-amber-300/40 flex items-center justify-center text-[10px] font-mono-tech font-bold ' +
+        (lampState === 'on' ? 'test-lamp-on text-slate-950' : lampState === 'dim' ? 'test-lamp-dim text-amber-200' : 'test-lamp-off text-slate-400');
+      document.getElementById('test-lamp-text').textContent = lampText;
+      document.getElementById('test-lamp-text').className = 'text-xs font-mono-tech font-bold ' + (lampState === 'on' ? 'text-amber-400' : 'text-slate-400');
+
+      document.getElementById('guide-where').textContent = probe.where;
+      document.getElementById('guide-logic').textContent = logicText;
+
+      // 更新 DiagBox 故障碼清單
+      const dtcContainer = document.getElementById('diagbox-dtc-list');
+      const diagBadge = document.getElementById('diagbox-badge');
+      const hasFault = scen.dtcs[0].status === 'FAULT';
+
+      diagBadge.textContent = hasFault ? '永久性故障 (刪碼復發)' : '系統正常 (無故障)';
+      diagBadge.className = hasFault
+        ? 'text-[11px] font-mono-tech px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold'
+        : 'text-[11px] font-mono-tech px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold';
+
+      dtcContainer.innerHTML = scen.dtcs.map(d => `
+        <div class="p-2.5 rounded-lg border ${d.status === 'FAULT' ? 'bg-rose-950/30 border-rose-500/40 text-rose-200' : 'bg-emerald-950/30 border-emerald-500/40 text-emerald-200'}">
+          <div class="font-bold text-sm ${d.status === 'FAULT' ? 'text-rose-400' : 'text-emerald-400'}">${d.code}</div>
+          <div class="text-[11px] mt-0.5 opacity-90">${d.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // 初始化啟動
+    window.addEventListener('DOMContentLoaded', () => {
+      setIgnition('APC');
+      selectProbe('TP1');
+      setScenario(1); // 預設展示「本案實錄（誤裝異料號）」
+    });
+  </script>
+</body>
+</html>
