@@ -1,0 +1,3028 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="kiln">
+<title>七年級自然（生物）5-1 刺激與反應 ＆ 5-2 神經系統｜互動複習手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Muji-Kiln Palette: #FAF8F2 Warm Rice-White + Low-Saturation Ink-Moss Green */
+  --background: #FAF8F2;
+  --surface-container-low: #F2EFE6;
+  --surface-container: #EAE5D9;
+  --surface-container-high: #E0DACB;
+  --surface-white: #FDFCF8;
+
+  /* Ink */
+  --on-surface: #262522;
+  --on-surface-variant: #5C5951;
+
+  /* Rules */
+  --outline: #262522;
+  --outline-variant: #D5CEBE;
+
+  /* Accents: Low-Saturation Ink-Moss Green */
+  --primary: #3E5942;
+  --on-primary: #FAF8F2;
+  --primary-container: #E4EBE2;
+  --on-primary-container: #2B3F2E;
+  --secondary: #4E6851;
+  --tertiary: #9E3B2B;
+  --tertiary-container: #F5E6E3;
+  --error: #9E2A22;
+  --on-error: #FAF8F2;
+
+  /* Semantic tokens */
+  --positive: #3E5942;
+  --positive-container: #E4EBE2;
+  --warning: #8A6F48;
+  --warning-container: #F3ECE0;
+  --focus: #3E5942;
+
+  /* Data & Diagram series */
+  --data-1: #3E5942;
+  --data-2: #9E3B2B;
+  --data-3: #262522;
+  --data-4: #8A6F48;
+  --data-context: #C9C1B0;
+
+  /* Fonts */
+  --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+  --font-body: 'Noto Sans TC', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  /* Type scale (Focused Tool) */
+  --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.25rem);
+  --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --subhead-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.15rem);
+  --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Shape (Kiln 2px crisp paper edges) */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.125rem;
+
+  /* Style effects */
+  --rule-sumi-left: 3px solid var(--primary);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.08em;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 380ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Masthead */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: start;
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-sumi);
+}
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: var(--label-tracking);
+  margin: 0 0 var(--space-xs) 0;
+}
+.site-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.22;
+  color: var(--on-surface);
+  margin: 0;
+}
+.site-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 65ch;
+}
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: var(--space-sm) var(--space-xs);
+  writing-mode: vertical-rl;
+  line-height: 1.3;
+  user-select: none;
+  background: var(--surface-white);
+}
+
+/* Status Telemetry Strip */
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: var(--rule-linen);
+}
+.metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: center;
+}
+.metric-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.metric-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+}
+.metric-val {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.metric-val.is-alert {
+  color: var(--tertiary);
+}
+.strip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.save-indicator {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-white);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+  border-color: var(--on-primary-container);
+}
+.btn-danger {
+  background: var(--surface-white);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--tertiary-container);
+}
+.btn-danger[data-armed="true"] {
+  background: var(--error);
+  color: var(--on-error);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  font-size: 0.8125rem;
+}
+
+/* Top Horizontal Tab Navigation */
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-md) 0 0 0;
+  border-bottom: var(--rule-sumi);
+  margin-bottom: var(--space-xl);
+}
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--rounded) var(--rounded) 0 0;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  margin-bottom: -1px;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover {
+  color: var(--on-surface);
+  background: var(--surface-container-low);
+}
+.tab-btn[aria-selected="true"] {
+  color: var(--primary);
+  font-weight: 700;
+  background: var(--surface-container-low);
+  border-color: var(--outline-variant);
+  border-bottom: 3px solid var(--primary);
+}
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 var(--space-xs);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+}
+.tab-btn[aria-selected="true"] .tab-badge {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.tab-badge.has-wrong {
+  background: var(--tertiary);
+  color: var(--on-error);
+}
+
+.tab-panel {
+  display: none;
+}
+.tab-panel.is-active {
+  display: block;
+  animation: fadeSlide var(--dur-short) var(--ease-out);
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Headers */
+.section-block {
+  margin-bottom: var(--space-2xl);
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+  margin-bottom: var(--space-lg);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-note {
+  font-size: 0.875rem;
+  color: var(--secondary);
+  margin: 0;
+}
+
+/* Washi Card (Kiln Defining Treatment) */
+.washi-card {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.washi-card.is-cinnabar {
+  border-left-color: var(--tertiary);
+}
+.paper-panel {
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+/* Tab 1: Pathway Explorer */
+.pathway-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.pathway-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 54px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-left: 3px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.pathway-tab-btn:hover {
+  background: var(--surface-container-low);
+  border-color: var(--outline);
+}
+.pathway-tab-btn[aria-pressed="true"] {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  border-left: 4px solid var(--primary);
+}
+.pathway-tab-code {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.pathway-tab-btn[aria-pressed="true"] .pathway-tab-code {
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+.pathway-tab-name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+
+.pathway-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.svg-frame {
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 360px;
+}
+.svg-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* SVG Semantic Classes (No inline hex!) */
+.svg-bg-paper { fill: var(--background); }
+.svg-surface-low { fill: var(--surface-container-low); }
+.svg-surface-mid { fill: var(--surface-container); }
+.svg-body-silhouette {
+  fill: var(--surface-container-low);
+  stroke: var(--outline-variant);
+  stroke-width: 1.5;
+}
+.svg-organ-box {
+  fill: var(--surface-white);
+  stroke: var(--outline);
+  stroke-width: 1.5;
+}
+.svg-organ-active {
+  fill: var(--primary-container);
+  stroke: var(--primary);
+  stroke-width: 2.2;
+}
+.svg-organ-spinal {
+  fill: var(--warning-container);
+  stroke: var(--warning);
+  stroke-width: 2.2;
+}
+.svg-neck-line {
+  stroke: var(--tertiary);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.svg-route-base {
+  fill: none;
+  stroke: var(--data-context);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+.svg-route-sensory {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.svg-route-motor {
+  fill: none;
+  stroke: var(--tertiary);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 4;
+}
+.svg-text-main {
+  fill: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+}
+.svg-text-sub {
+  fill: var(--on-surface-variant);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.svg-text-code {
+  fill: var(--primary);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+}
+.svg-text-alert {
+  fill: var(--tertiary);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+}
+.svg-node-dot {
+  fill: var(--primary);
+  stroke: var(--surface-white);
+  stroke-width: 1.5;
+}
+.svg-node-motor {
+  fill: var(--tertiary);
+  stroke: var(--surface-white);
+  stroke-width: 1.5;
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-linen);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.legend-line {
+  width: 22px;
+  height: 3px;
+  display: inline-block;
+}
+.legend-line.is-sensory { background: var(--primary); }
+.legend-line.is-motor {
+  background: repeating-linear-gradient(90deg, var(--tertiary) 0 6px, transparent 6px 9px);
+}
+
+.pathway-detail-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.code-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+.chain-node {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--rounded);
+  background: var(--surface-white);
+  border: 1px solid var(--outline-variant);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.chain-node.is-a {
+  border-color: var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+.chain-node.is-b {
+  border-color: var(--warning);
+  background: var(--warning-container);
+  color: var(--on-surface);
+  font-weight: 700;
+}
+.chain-node.is-d {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+.chain-node.is-c {
+  border-color: var(--tertiary);
+  color: var(--tertiary);
+  font-weight: 700;
+}
+.chain-arrow {
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+}
+
+.meta-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.meta-kv {
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+}
+.meta-kv-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  display: block;
+}
+.meta-kv-val {
+  font-weight: 700;
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+}
+
+/* Four Centers Grid & Comparison Table */
+.centers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.center-card {
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.center-card.is-spinal {
+  border-top-color: var(--warning);
+}
+.center-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+  background: var(--primary-container);
+  padding: 2px 8px;
+  border-radius: var(--rounded);
+  align-self: flex-start;
+  font-weight: 500;
+}
+.center-card.is-spinal .center-tag {
+  background: var(--warning-container);
+  color: var(--on-surface);
+}
+.center-name {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+.center-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  color: var(--on-surface);
+}
+.center-list li + li {
+  margin-top: var(--space-xs);
+}
+
+/* Clean Kiln Table */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+table.kiln-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+table.kiln-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  white-space: nowrap;
+}
+table.kiln-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule-linen);
+  vertical-align: top;
+}
+table.kiln-table tbody tr:hover {
+  background: var(--surface-container-low);
+}
+
+/* Neuron + Nervous Split Grid */
+.neuron-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Tab 2: Study Guide Search & Accordions */
+.study-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  margin-bottom: var(--space-lg);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.search-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: var(--surface-white);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+}
+.text-input:focus {
+  border-color: var(--primary);
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.filter-btn {
+  min-height: 38px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-white);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.filter-btn:hover {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.filter-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.acc-card {
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-left: 3px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.acc-card.is-reviewed {
+  border-left-color: var(--primary);
+}
+.acc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+}
+.acc-trigger {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: var(--space-xs) 0;
+}
+.acc-chapter-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  padding: 2px 8px;
+  background: var(--surface-white);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  color: var(--primary);
+  white-space: nowrap;
+}
+.acc-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--on-surface);
+}
+.acc-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--on-surface-variant);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.acc-trigger[aria-expanded="true"] .acc-chevron {
+  transform: rotate(180deg);
+}
+.review-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-white);
+}
+.review-toggle-label input {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+}
+.acc-body {
+  display: none;
+  padding: var(--space-lg);
+  border-top: var(--rule-linen);
+}
+.acc-body.is-open {
+  display: block;
+}
+.note-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.note-list li {
+  max-width: 72ch;
+}
+.key-term {
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-container);
+  padding: 0 4px;
+  border-radius: var(--rounded);
+}
+.search-mark {
+  background: var(--warning-container);
+  color: var(--on-surface);
+  border-bottom: 2px solid var(--warning);
+  padding: 0 2px;
+}
+
+/* Interactive Three-Basin Water Experiment Widget */
+.basin-lab {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--rounded);
+}
+.basin-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 var(--space-md) 0;
+}
+.basin-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+.basin-box {
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+}
+
+/* Tab 3 & 4: Quiz & Wrong Bank */
+.quiz-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.stat-tile {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: 3px solid var(--primary);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+}
+.stat-tile.is-warn {
+  border-left-color: var(--tertiary);
+}
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: block;
+}
+.stat-value {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.q-nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: var(--space-md);
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  margin-bottom: var(--space-lg);
+}
+.q-dot-btn {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 0 6px;
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-white);
+  color: var(--on-surface);
+}
+.q-dot-btn:hover {
+  border-color: var(--outline);
+  background: var(--surface-container-low);
+}
+.q-dot-btn.is-correct {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+.q-dot-btn.is-wrong {
+  background: var(--tertiary-container);
+  border-color: var(--error);
+  color: var(--error);
+  font-weight: 700;
+}
+
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.q-card {
+  background: var(--surface-white);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.q-card.is-correct {
+  border-left: 4px solid var(--positive);
+}
+.q-card.is-wrong {
+  border-left: 4px solid var(--error);
+}
+.q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.q-num-badge {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 2px 8px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  color: var(--primary);
+}
+.q-status-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--rounded);
+}
+.q-status-tag.ok {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+.q-status-tag.bad {
+  background: var(--tertiary-container);
+  color: var(--error);
+}
+.q-stem {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md) 0;
+  max-width: 72ch;
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 46px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-white);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  text-align: left;
+  font-size: 0.9375rem;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.opt-btn:hover:not(:disabled) {
+  background: var(--surface-container-low);
+  border-color: var(--outline);
+}
+.opt-btn.is-selected-correct {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+.opt-btn.is-selected-wrong {
+  background: var(--tertiary-container);
+  border-color: var(--error);
+  color: var(--error);
+  font-weight: 700;
+}
+.opt-btn.is-reveal-answer {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--on-primary-container);
+}
+.opt-letter {
+  font-family: var(--font-label);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.explanation-box {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+}
+.explanation-box.is-wrong {
+  border-left-color: var(--error);
+}
+.exp-head {
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+  color: var(--on-surface);
+}
+
+/* Empty State */
+.empty-state {
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: center;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+.empty-title {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-sm) 0;
+}
+.empty-desc {
+  color: var(--on-surface-variant);
+  max-width: 48ch;
+  margin: 0 auto var(--space-lg) auto;
+}
+
+.footer-note {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-md);
+  border-top: var(--rule-linen);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .pathway-stage,
+  .neuron-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md) var(--space-sm) var(--space-xl);
+  }
+  .masthead {
+    grid-template-columns: 1fr;
+  }
+  .seal-stamp {
+    writing-mode: horizontal-tb;
+    justify-self: start;
+    padding: var(--space-xs) var(--space-sm);
+  }
+  .study-controls {
+    grid-template-columns: 1fr;
+  }
+  .meta-kv-grid {
+    grid-template-columns: 1fr;
+  }
+  .tab-btn {
+    flex: 1 1 calc(50% - var(--space-xs));
+    justify-content: center;
+    padding: var(--space-sm);
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <header class="masthead">
+    <div>
+      <p class="kicker">國中七年級自然（生物）｜單元重點總整理</p>
+      <h1 class="site-title">5-1 刺激與反應 ＆ 5-2 神經系統</h1>
+      <p class="site-subtitle">結合五大神經傳導路徑互動示意、四大中樞功能對照、完整講義逐條搜尋複習、22 題單選測驗與錯題重練系統。</p>
+    </div>
+    <div class="seal-stamp" aria-hidden="true">生物筆記</div>
+  </header>
+
+  <section class="status-strip" aria-label="學習進度摘要">
+    <div class="metrics-row">
+      <div class="metric-item">
+        <span class="metric-label">講義已複習</span>
+        <span class="metric-val" id="stat-reviewed">0 / 6</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">測驗作答</span>
+        <span class="metric-val" id="stat-answered">0 / 22</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">答對率</span>
+        <span class="metric-val" id="stat-accuracy">--</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">待加強錯題</span>
+        <span class="metric-val" id="stat-wrong-count">0 題</span>
+      </div>
+    </div>
+    <div class="strip-actions">
+      <span class="save-indicator" id="save-status">學習進度將自動同步保存</span>
+      <button type="button" class="btn btn-sm" onclick="exportStudyReport()">匯出複習紀錄</button>
+    </div>
+  </section>
+
+  <nav class="tab-nav" role="tablist" aria-label="主要複習分頁">
+    <button type="button" class="tab-btn" role="tab" id="tab-btn-pathways" aria-selected="true" aria-controls="panel-pathways" onclick="switchTab('pathways')">
+      <span>五大傳導路徑與中樞對照</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="tab-btn-notes" aria-selected="false" aria-controls="panel-notes" onclick="switchTab('notes')">
+      <span>5-1 ＆ 5-2 講義逐條複習</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="tab-btn-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+      <span>22 題精選單選測驗</span>
+      <span class="tab-badge" id="badge-quiz">0/22</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="tab-btn-wrong" aria-selected="false" aria-controls="panel-wrong" onclick="switchTab('wrong')">
+      <span>錯題重練區</span>
+      <span class="tab-badge" id="badge-wrong">0</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ==================== TAB 1: 五大神經傳導路徑與中樞對照 ==================== -->
+    <section id="panel-pathways" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-pathways">
+      <div class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">五大經典神經傳導路徑互動示意</h2>
+          <p class="section-note">代號對照：A 大腦 ｜ B 脊髓 ｜ C 運動神經元 ｜ D 感覺神經元</p>
+        </div>
+
+        <div class="washi-card" style="margin-bottom: var(--space-lg);">
+          <strong>判斷是否經過脊髓（B）的鐵則：</strong>
+          神經訊息傳遞需經過「脖子（頸部以下）」的就會經過脊髓（B）；若受器與動器都在「頭部（頸部以上）」則不經脊髓（例如：瞳孔反射不經脊髓、聽課回答問題不經脊髓；聽課寫筆記因為動手在頸部以下，所以需要經過脊髓）。
+        </div>
+
+        <div class="pathway-selector-grid" id="pathway-buttons">
+          <button type="button" class="pathway-tab-btn" aria-pressed="true" data-pathway="smile" onclick="selectPathway('smile')">
+            <span class="pathway-tab-code">路徑一｜不經脊髓</span>
+            <span class="pathway-tab-name">看見小狗微笑</span>
+          </button>
+          <button type="button" class="pathway-tab-btn" aria-pressed="false" data-pathway="shake" onclick="selectPathway('shake')">
+            <span class="pathway-tab-code">路徑二｜經脊髓下行</span>
+            <span class="pathway-tab-name">看見小狗握手</span>
+          </button>
+          <button type="button" class="pathway-tab-btn" aria-pressed="false" data-pathway="reflex" onclick="selectPathway('reflex')">
+            <span class="pathway-tab-code">路徑三｜不經大腦反射</span>
+            <span class="pathway-tab-name">手遇熱縮回</span>
+          </button>
+          <button type="button" class="pathway-tab-btn" aria-pressed="false" data-pathway="pain_look" onclick="selectPathway('pain_look')">
+            <span class="pathway-tab-code">路徑四｜經脊髓上行</span>
+            <span class="pathway-tab-name">手手疼痛，眼睛確認</span>
+          </button>
+          <button type="button" class="pathway-tab-btn" aria-pressed="false" data-pathway="pain_touch" onclick="selectPathway('pain_touch')">
+            <span class="pathway-tab-code">路徑五｜上下行皆經脊髓</span>
+            <span class="pathway-tab-name">手手疼痛，用手摸摸</span>
+          </button>
+        </div>
+
+        <div class="pathway-stage">
+          <div class="svg-frame">
+            <svg id="pathway-svg" viewBox="0 0 520 430" role="img" aria-label="人體神經傳導路徑示意圖：顯示頭部大腦、腦幹、頸部分界線、脊髓與手部受器動器之傳導路線">
+              <defs>
+                <marker id="arrow-sensory" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+                </marker>
+                <marker id="arrow-motor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)"/>
+                </marker>
+              </defs>
+
+              <!-- Background Paper & Anatomical Silhouette -->
+              <rect x="0" y="0" width="520" height="430" class="svg-bg-paper"/>
+              <!-- Head silhouette -->
+              <rect x="145" y="18" width="230" height="148" rx="34" class="svg-body-silhouette"/>
+              <!-- Neck & Torso silhouette -->
+              <rect x="220" y="166" width="80" height="28" class="svg-body-silhouette"/>
+              <path d="M 140 194 L 380 194 L 445 360 L 405 375 L 350 250 L 350 410 L 170 410 L 170 250 L 115 375 L 75 360 Z" class="svg-body-silhouette"/>
+
+              <!-- Neck Boundary Rule Line -->
+              <line x1="25" y1="180" x2="495" y2="180" class="svg-neck-line"/>
+              <rect x="24" y="162" width="108" height="16" class="svg-bg-paper"/>
+              <text x="26" y="174" class="svg-text-alert">頸部以上（不經 B）</text>
+              <rect x="382" y="184" width="118" height="16" class="svg-bg-paper"/>
+              <text x="384" y="196" class="svg-text-alert">頸部以下（必經 B）</text>
+
+              <!-- Anatomical Nodes -->
+              <!-- A: Brain -->
+              <rect id="svg-node-brain" x="200" y="34" width="120" height="52" rx="6" class="svg-organ-box"/>
+              <text x="260" y="57" text-anchor="middle" class="svg-text-main">A 大腦</text>
+              <text x="260" y="74" text-anchor="middle" class="svg-text-sub">意識・感覺形成中樞</text>
+
+              <!-- Eye Receptor -->
+              <rect id="svg-node-eye" x="72" y="96" width="96" height="42" rx="4" class="svg-organ-box"/>
+              <text x="120" y="114" text-anchor="middle" class="svg-text-main">眼睛</text>
+              <text x="120" y="129" text-anchor="middle" class="svg-text-sub">視覺受器／眼球肌肉</text>
+
+              <!-- Face Muscle Effector -->
+              <rect id="svg-node-face" x="352" y="96" width="96" height="42" rx="4" class="svg-organ-box"/>
+              <text x="400" y="114" text-anchor="middle" class="svg-text-main">臉部肌肉</text>
+              <text x="400" y="129" text-anchor="middle" class="svg-text-sub">動器（微笑）</text>
+
+              <!-- B: Spinal Cord -->
+              <rect id="svg-node-spinal" x="210" y="218" width="100" height="145" rx="6" class="svg-organ-box"/>
+              <text x="260" y="276" text-anchor="middle" class="svg-text-main">B 脊髓</text>
+              <text x="260" y="295" text-anchor="middle" class="svg-text-sub">軀幹四肢反射</text>
+              <text x="260" y="311" text-anchor="middle" class="svg-text-sub">＆ 訊息傳遞通道</text>
+
+              <!-- Hand Skin Receptor (Left side) -->
+              <rect id="svg-node-hand-skin" x="22" y="330" width="104" height="44" rx="4" class="svg-organ-box"/>
+              <text x="74" y="349" text-anchor="middle" class="svg-text-main">手部皮膚</text>
+              <text x="74" y="365" text-anchor="middle" class="svg-text-sub">受器（痛／熱刺激）</text>
+
+              <!-- Hand Muscle Effector (Right side) -->
+              <rect id="svg-node-hand-muscle" x="394" y="330" width="104" height="44" rx="4" class="svg-organ-box"/>
+              <text x="446" y="349" text-anchor="middle" class="svg-text-main">手部肌肉</text>
+              <text x="446" y="365" text-anchor="middle" class="svg-text-sub">動器（縮回／握手）</text>
+
+              <!-- Inactive Faint Context Guides -->
+              <path d="M 168 110 L 200 72" class="svg-route-base"/>
+              <path d="M 320 72 L 352 110" class="svg-route-base"/>
+              <path d="M 260 86 L 260 218" class="svg-route-base"/>
+              <path d="M 126 352 L 210 310" class="svg-route-base"/>
+              <path d="M 310 310 L 394 352" class="svg-route-base"/>
+
+              <!-- Dynamic Active Pathway Group (populated by JS) -->
+              <g id="svg-active-routes"></g>
+            </svg>
+
+            <div class="legend-row">
+              <span class="legend-chip"><span class="legend-line is-sensory"></span>D 感覺神經元（受器 → 中樞）</span>
+              <span class="legend-chip"><span class="legend-line is-motor"></span>C 運動神經元（中樞 → 動器）</span>
+            </div>
+          </div>
+
+          <div class="pathway-detail-box paper-panel" id="pathway-detail-panel">
+            <!-- Populated dynamically by selectPathway() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Centers Comparison -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">中樞神經系統四大中樞功能對照</h2>
+          <p class="section-note">中樞神經系統 ＝ 腦（顱骨保護）＋ 脊髓（脊椎保護），負責整合訊息並發出命令</p>
+        </div>
+
+        <div class="centers-grid">
+          <article class="center-card">
+            <span class="center-tag">意識中樞</span>
+            <h3 class="center-name">大腦</h3>
+            <ul class="center-list">
+              <li><strong>位置構造：</strong>位於頭頂，分左右兩半球（左半球控制右半身、右半球控制左半身）。</li>
+              <li><strong>主要功能：</strong>表層分區主管運動、感覺、語言、記憶、思考；越發達學習能力越強；<strong>所有感覺都在大腦形成</strong>。</li>
+              <li><strong>呼吸控制：</strong>可由大腦意識控制「深」呼吸。</li>
+              <li><strong>相關疾病：</strong>意識受損（植物人、阿茲海默症）、感覺損傷（視覺區損傷致失明）、中風（左腦受損導致右半身癱瘓）。</li>
+            </ul>
+          </article>
+
+          <article class="center-card">
+            <span class="center-tag">平衡中樞</span>
+            <h3 class="center-name">小腦</h3>
+            <ul class="center-list">
+              <li><strong>位置構造：</strong>位於大腦後下方，分為左右兩半球。</li>
+              <li><strong>主要功能：</strong>協調「全身肌肉」活動、維持身體平衡。</li>
+              <li><strong>動物與訓練：</strong>擅長飛行的鳥類、動作敏捷的貓小腦都很發達；人類經「訓練」也可較發達（如體操選手）。</li>
+              <li><strong>相關疾病：</strong>小腦萎縮症 → 造成「平衡」失調。</li>
+            </ul>
+          </article>
+
+          <article class="center-card">
+            <span class="center-tag">生命中樞 ＆ 頭部反射中樞</span>
+            <h3 class="center-name">腦幹</h3>
+            <ul class="center-list">
+              <li><strong>位置構造：</strong>位於脊髓上端。</li>
+              <li><strong>生命機能：</strong>控制心跳、呼吸（含睡眠時的規律呼吸）、體溫、血壓等生命機能。</li>
+              <li><strong>頭部反射：</strong>眨眼、打噴嚏、咳嗽、瞳孔放大縮小、吞嚥、流唾液等。</li>
+              <li><strong>受損與腦死：</strong>影響呼吸心跳 → 「腦死」（缺乏腦幹控制的瞳孔反射消失，嚴重受損可能導致死亡）。</li>
+            </ul>
+          </article>
+
+          <article class="center-card is-spinal">
+            <span class="center-tag">軀幹四肢反射 ＆ 傳遞通道</span>
+            <h3 class="center-name">脊髓</h3>
+            <ul class="center-list">
+              <li><strong>位置保護：</strong>位於身體背側中央，由脊椎骨保護。</li>
+              <li><strong>傳遞功能：</strong>負責身體（軀幹、四肢）和腦之間的訊息傳遞。</li>
+              <li><strong>四肢反射：</strong>控制軀幹四肢反射（如手遇熱縮回、膝跳反射）。</li>
+              <li><strong>受損影響：</strong>訊息無法上傳大腦、也無法令動器動作，導致受損點以下「癱瘓」（如小兒麻痺、膝跳反射消失）。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>大腦意識行為</th>
+                <th>反射作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>控制中樞</strong></td>
+                <td>大腦（意識控制）</td>
+                <td>腦幹（頭部反射）或脊髓（軀幹四肢反射），不經大腦</td>
+              </tr>
+              <tr>
+                <td><strong>反應時間</strong></td>
+                <td>反應時間較長</td>
+                <td>反應時間較短（傳導途徑越短越好）</td>
+              </tr>
+              <tr>
+                <td><strong>練習影響</strong></td>
+                <td>可經練習縮短反應時間</td>
+                <td>不可經練習縮短反應時間</td>
+              </tr>
+              <tr>
+                <td><strong>主要特色</strong></td>
+                <td>產生感覺、做出判斷、產生情緒、產生記憶</td>
+                <td>無法以意識控制，能迅速反應避開危險、減少傷害</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Neuron & Peripheral System SVG -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">神經元結構與周圍神經系統</h2>
+          <p class="section-note">「神經元」即「神經細胞」，是神經系統中傳遞訊息的基本單位</p>
+        </div>
+
+        <div class="neuron-split">
+          <div class="svg-frame" style="min-height: 280px;">
+            <svg viewBox="0 0 520 250" role="img" aria-label="神經元結構示意圖：細胞本體、細胞核與神經纖維">
+              <rect x="0" y="0" width="520" height="250" class="svg-bg-paper"/>
+
+              <!-- Dendrites / Cell body branches -->
+              <path d="M 118 115 L 72 78 M 112 126 L 60 120 M 118 140 L 76 176 M 138 96 L 122 52 M 156 154 L 146 196" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Cell Body (Soma) -->
+              <circle cx="145" cy="126" r="34" class="svg-organ-active"/>
+              <!-- Nucleus -->
+              <circle cx="145" cy="126" r="13" fill="var(--tertiary)" stroke="var(--surface-white)" stroke-width="2"/>
+
+              <!-- Nerve Fiber (Axon) -->
+              <line x1="179" y1="126" x2="430" y2="126" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Terminal branches -->
+              <path d="M 430 126 L 468 96 M 430 126 L 474 126 M 430 126 L 468 156" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Callout Labels -->
+              <line x1="145" y1="92" x2="145" y2="42" stroke="var(--outline)" stroke-width="1"/>
+              <text x="145" y="28" text-anchor="middle" class="svg-text-main">細胞本體</text>
+              <text x="145" y="40" text-anchor="middle" class="svg-text-sub">神經細胞核心部位</text>
+
+              <line x1="145" y1="139" x2="145" y2="208" stroke="var(--tertiary)" stroke-width="1"/>
+              <text x="145" y="222" text-anchor="middle" class="svg-text-alert">細胞核</text>
+              <text x="145" y="236" text-anchor="middle" class="svg-text-sub">控制代謝與生長</text>
+
+              <line x1="305" y1="126" x2="305" y2="74" stroke="var(--outline)" stroke-width="1"/>
+              <text x="305" y="46" text-anchor="middle" class="svg-text-main">神經纖維（突起）</text>
+              <text x="305" y="61" text-anchor="middle" class="svg-text-sub">連結不同組織，接收與傳遞訊息</text>
+
+              <!-- Length Callout -->
+              <rect x="202" y="164" width="234" height="44" rx="3" class="svg-surface-low" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="319" y="182" text-anchor="middle" class="svg-text-code">長度實例：約 90 cm</text>
+              <text x="319" y="198" text-anchor="middle" class="svg-text-sub">人體脊髓末端到腳趾尖的神經細胞平均長度</text>
+            </svg>
+          </div>
+
+          <div class="washi-card">
+            <h3 style="margin-top: 0; font-family: var(--font-headline);">周圍神經系統 ＆ 神經元分類</h3>
+            <ul class="note-list">
+              <li><span class="key-term">腦神經（12 對）</span>：由腦發出，分布在「頭部、內臟」，傳遞腦與受器、動器間的訊息。</li>
+              <li><span class="key-term">脊神經（31 對）</span>：由脊髓發出，分布在「軀幹、四肢、內臟」，傳遞脊髓與受器、動器間的訊息。</li>
+              <li><span class="key-term">感覺神經元（D）</span>：將訊息由「受器」傳到「中樞」。損傷時無法「產生感覺」或反射。</li>
+              <li><span class="key-term">運動神經元（C）</span>：將訊息由「中樞」傳到「動器」。損傷時無法產生「動作」（如漸凍症）。</li>
+              <li><span class="key-term">反應時間</span>：從「接受刺激」到「產生反應」所需時間。路徑傳導會影響時間；即使同樣路徑，每次反應時間也可能有差異。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 5-1 & 5-2 完整講義逐條複習 ==================== -->
+    <section id="panel-notes" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-notes">
+      <div class="study-controls">
+        <div class="field-group">
+          <label class="field-label" for="note-search">關鍵字即時搜尋（支援名詞、實驗或疾病，例如：三盆水、互補色、腦幹、90）</label>
+          <div class="search-row">
+            <input type="search" id="note-search" class="text-input" placeholder="輸入關鍵字篩選講義卡片…" oninput="handleNoteSearch(this.value)">
+            <button type="button" class="btn" onclick="clearNoteSearch()">清除</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <span class="field-label">展開控制</span>
+          <div style="display: flex; gap: var(--space-xs);">
+            <button type="button" class="btn" onclick="toggleAllAccordions(true)">全部展開</button>
+            <button type="button" class="btn" onclick="toggleAllAccordions(false)">全部收合</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group" role="group" aria-label="章節篩選">
+          <button type="button" class="filter-btn" aria-pressed="true" data-chapter="all" onclick="setNoteChapter('all')">全部單元（6 節）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-chapter="5-1" onclick="setNoteChapter('5-1')">5-1 刺激與反應</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-chapter="5-2" onclick="setNoteChapter('5-2')">5-2 神經系統</button>
+        </div>
+        <span class="save-indicator" id="note-match-count">顯示 6 / 6 個重點單元</span>
+      </div>
+
+      <div class="accordion-list" id="accordion-container">
+        <!-- Card 1: 5-1 一、受器與動器 -->
+        <article class="acc-card" data-acc-id="5-1-1" data-chapter="5-1">
+          <div class="acc-header">
+            <button type="button" class="acc-trigger" aria-expanded="true" onclick="toggleAccordion('5-1-1')">
+              <span class="acc-chapter-tag">5-1 一</span>
+              <span class="acc-title">受器與動器、感覺器官與特殊感官</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <label class="review-toggle-label">
+              <input type="checkbox" onchange="toggleReviewed('5-1-1', this.checked)"> 已複習
+            </label>
+          </div>
+          <div class="acc-body is-open">
+            <ol class="note-list">
+              <li><span class="key-term">刺激</span>：外在環境或生物體內所發生的改變。</li>
+              <li>生物接受環境與體內刺激作出適當反應：(1) 來自周遭環境刺激：光線強 → 瞳孔「縮小」、光線弱 → 瞳孔「放大」；(2) 來自生物體內刺激：動物感到飢餓時，便會「進食」以補充養分。</li>
+              <li><span class="key-term">協調系統</span>：動物的各種生理反應，由「神經」系統和「內分泌」系統共同控制與協調。「植物」也能對外界刺激表現出各種感應（如向光性、觸發運動）。</li>
+              <li><span class="key-term">受器</span>：生物體接受刺激的部位，以人為例，大多分布在「眼、耳、鼻、舌、皮膚」等器官中。</li>
+              <li><span class="key-term">動器</span>：個體接受刺激後產生反應的部位，通常為「肌肉」（可收縮）或「腺體」（可分泌）。舉例①：被蚊子叮時會動手拍打 → 「手部肌肉」為動器；舉例②：聞到食物香味時，「唾腺」會分泌唾液 → 唾腺為動器。</li>
+              <li><strong>感覺器官與受器對照表（所有感覺都在「大腦」形成）：</strong>
+                <div class="table-wrap" style="margin: var(--space-sm) 0;">
+                  <table class="kiln-table">
+                    <thead>
+                      <tr>
+                        <th>感覺器官</th>
+                        <th>受器類型</th>
+                        <th>接受刺激</th>
+                        <th>大腦形成感覺</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>眼睛</td><td>視覺受器</td><td>光線</td><td>視覺</td></tr>
+                      <tr><td>耳朵</td><td>聽覺受器</td><td>聲音</td><td>聽覺</td></tr>
+                      <tr><td>鼻腔</td><td>嗅覺受器</td><td>氣味</td><td>嗅覺</td></tr>
+                      <tr><td>舌頭</td><td>味覺受器</td><td>味道</td><td>味覺</td></tr>
+                      <tr><td>皮膚</td><td>冷、熱、觸、壓、痛等受器</td><td>冷熱觸壓痛</td><td>冷覺、熱覺、觸覺、壓覺、痛覺</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li>手被燙到後縮回：此時受器是手的「皮膚」，動器是手的「肌肉」。</li>
+              <li><span class="key-term">雙眼視覺</span>：人類和猿類等靈長類動物，因兩眼位於面部前方，可同時注視同一物體，對距離判斷較精確，並且能產生較佳的「立體感」。</li>
+              <li><span class="key-term">平衡感</span>：人類內耳的前庭和半規管管理身體的「平衡感」。</li>
+              <li><span class="key-term">回聲定位</span>：蝙蝠、鯨、海豚能夠發出「超音波」，利用「回聲定位」來探測獵物距離、方向。</li>
+              <li><span class="key-term">昆蟲感覺器官</span>：昆蟲頭部有一對具有嗅覺、觸覺和聽覺功能的「觸角」，腳上的「味毛」負責味覺。</li>
+              <li><span class="key-term">味覺類型與辣覺</span>：人類味覺受器至少分成「酸、甜、苦、鹹」四種類型，還具有辨識某些胺基酸的味覺（鮮味）。一般所指的「辣覺」為「痛覺」和味覺共同作用。</li>
+              <li><span class="key-term">食物滋味</span>：由味蕾中的「味覺」受器、鼻黏膜中的「嗅覺」受器、及舌頭的「皮膚感覺」受器共同感覺而得。</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- Card 2: 5-1 二、感覺疲勞 -->
+        <article class="acc-card" data-acc-id="5-1-2" data-chapter="5-1">
+          <div class="acc-header">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion('5-1-2')">
+              <span class="acc-chapter-tag">5-1 二</span>
+              <span class="acc-title">感覺疲勞與三盆水溫度實驗</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <label class="review-toggle-label">
+              <input type="checkbox" onchange="toggleReviewed('5-1-2', this.checked)"> 已複習
+            </label>
+          </div>
+          <div class="acc-body">
+            <ol class="note-list">
+              <li><span class="key-term">感覺疲勞定義</span>：當受器連續接受刺激，對刺激的「敏感度降低」的現象。</li>
+              <li><span class="key-term">味覺疲勞</span>：吃完糖果再吃水果，水果不甜了 → 「味覺」疲勞。</li>
+              <li><span class="key-term">聽覺疲勞</span>：待在吵鬧的教室待久了，不覺得吵了 → 「聽覺」疲勞。</li>
+              <li><span class="key-term">嗅覺疲勞</span>：「嗅覺」極易疲勞，聞到強烈氣味幾分鐘後就會適應 → 入芝蘭之室，久而「不聞其香」。</li>
+              <li><span class="key-term">三盆水溫度實驗（感覺疲勞與相對比較）</span>：條件為甲盆水（40℃）、乙盆水（25℃）、丙盆水（10℃）。結論：受器通常能接受刺激，可「比較差異」，但無法測得「準確數據」（如不同溫度兩杯水，可知道哪杯比較熱，但不知道到底幾度）。</li>
+            </ol>
+
+            <div class="basin-lab">
+              <strong style="color: var(--primary);">三盆水實驗步驟互動檢視（甲 40℃ ｜ 乙 25℃ ｜ 丙 10℃）</strong>
+              <div class="basin-steps" role="group" aria-label="三盆水實驗步驟">
+                <button type="button" class="filter-btn" aria-pressed="true" data-basin="step1" onclick="selectBasinStep('step1')">步驟一：分置甲丙兩盆</button>
+                <button type="button" class="filter-btn" aria-pressed="false" data-basin="step2" onclick="selectBasinStep('step2')">步驟二：一分鐘後</button>
+                <button type="button" class="filter-btn" aria-pressed="false" data-basin="step3" onclick="selectBasinStep('step3')">步驟三：同置乙盆（25℃）</button>
+              </div>
+              <div id="basin-output" class="basin-result-grid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: 5-1 三、後像 -->
+        <article class="acc-card" data-acc-id="5-1-3" data-chapter="5-1">
+          <div class="acc-header">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion('5-1-3')">
+              <span class="acc-chapter-tag">5-1 三</span>
+              <span class="acc-title">後像（正片後像 vs 負片後像）與手術衣原理</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <label class="review-toggle-label">
+              <input type="checkbox" onchange="toggleReviewed('5-1-3', this.checked)"> 已複習
+            </label>
+          </div>
+          <div class="acc-body">
+            <ol class="note-list">
+              <li><span class="key-term">後像定義</span>：當凝視某一物體一段時間，移開視線後常常仍有「該物的」感覺，此時所看的影像為後像。</li>
+              <li><span class="key-term">正片後像</span>：物體影像會「暫時留存」，與原物「同色」→ 是因為視覺「暫留的作用」。</li>
+              <li><span class="key-term">負片後像</span>：後像顏色與原物「不同」（變成互補色），是因為凝視物體過久 → 產生視覺「疲勞」。</li>
+              <li><strong>正片後像與負片後像比較表：</strong>
+                <div class="table-wrap" style="margin: var(--space-sm) 0;">
+                  <table class="kiln-table">
+                    <thead>
+                      <tr>
+                        <th>比較項目</th>
+                        <th>正片後像</th>
+                        <th>負片後像</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>成因</strong></td><td>視覺暫留</td><td>視覺暫留 ＋ 視覺疲勞</td></tr>
+                      <tr><td><strong>影像形狀</strong></td><td>不變</td><td>不變</td></tr>
+                      <tr><td><strong>影像大小</strong></td><td>不變</td><td>可等比例放大縮小（隨投影距離改變）</td></tr>
+                      <tr><td><strong>影像顏色</strong></td><td>不變（同色）</td><td>變成互補色</td></tr>
+                      <tr><td><strong>連續性</strong></td><td>有</td><td>無</td></tr>
+                      <tr><td><strong>實例</strong></td><td>電影、卡通、煙火、下雨雨絲</td><td>藍綠色手術衣</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li><span class="key-term">手術衣顏色原理</span>：手術衣通常是「青色（藍綠色）」，因為長時間看紅色（血液）後會產生「視覺疲勞」，看互補色有助於恢復視覺對紅色的敏感度。</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- Card 4: 5-2 一、人體的神經系統與神經元 -->
+        <article class="acc-card" data-acc-id="5-2-1" data-chapter="5-2">
+          <div class="acc-header">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion('5-2-1')">
+              <span class="acc-chapter-tag">5-2 一</span>
+              <span class="acc-title">人體的神經系統、神經元與兩大分類</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <label class="review-toggle-label">
+              <input type="checkbox" onchange="toggleReviewed('5-2-1', this.checked)"> 已複習
+            </label>
+          </div>
+          <div class="acc-body">
+            <ol class="note-list">
+              <li><span class="key-term">功能</span>：生物體從接受刺激到產生反應的過程，主要由「神經系統」負責訊息的傳遞、統整、協調（接收訊息 → 控制中心 → 分析處理訊息 → 傳達指令 → 發生反應）。</li>
+              <li><span class="key-term">運作組成</span>：人的神經系統由「受器」接受刺激、訊息由「中樞神經系統」整合訊息並分析處理發布指令，由「動器」產生反應、輸出訊息。</li>
+              <li><span class="key-term">神經元（神經細胞）</span>：「神經元」就是「神經細胞」，是神經系統中「傳遞訊息」的基本單位，由「細胞本體」和突起的「神經纖維」所構成。
+                <ul>
+                  <li>「細胞本體」內有「細胞核」，控制「神經元代謝與生長」的主要部位。</li>
+                  <li>「神經纖維」連結「不同組織」，以接收與傳遞訊息（可能很長，例如人體脊髓末端到腳趾尖的神經細胞平均長度約為 90 cm）。</li>
+                </ul>
+              </li>
+              <li><span class="key-term">神經系統兩大分類</span>：
+                <ul>
+                  <li><strong>中樞神經系統</strong>：包括「腦」（由「顱骨」保護）和「脊髓」（由「脊椎」保護），是神經系統的「指揮中心」，負責「整合」訊息並「發出命令」。</li>
+                  <li><strong>周圍神經系統</strong>：包括「腦神經」（12 對）和「脊神經」（31 對），分布在「全身」，負責「傳遞」訊息。</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- Card 5: 5-2 二、中樞神經系統各部位功能與疾病 -->
+        <article class="acc-card" data-acc-id="5-2-2" data-chapter="5-2">
+          <div class="acc-header">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion('5-2-2')">
+              <span class="acc-chapter-tag">5-2 二</span>
+              <span class="acc-title">中樞神經系統各部位功能與相關疾病</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <label class="review-toggle-label">
+              <input type="checkbox" onchange="toggleReviewed('5-2-2', this.checked)"> 已複習
+            </label>
+          </div>
+          <div class="acc-body">
+            <ol class="note-list">
+              <li><span class="key-term">大腦（意識中樞）</span>：位於頭頂，分為左右兩半球，「左半球控制右半身、右半球控制左半身」。表層可分為不同區域，分別主管運動、感覺、語言、記憶、思考等。一般而言，大腦越發達，學習能力越強。所有感覺都在「大腦」形成。
+                <ul>
+                  <li>大腦相關疾病：①「意識」受損：植物人、阿茲海默症；② 感覺損傷：「視覺」區損傷造成的失明；③「中風」：左腦受損，導致「右半身」癱瘓。</li>
+                </ul>
+              </li>
+              <li><span class="key-term">小腦（平衡中樞）</span>：位於大腦後下方，分為左右兩半球，負責協調「全身肌肉」活動、維持身體平衡。擅長飛行的鳥類、動作敏捷的貓，小腦都很發達；人類經「訓練」也可較為發達（如體操選手）。
+                <ul>
+                  <li>小腦相關疾病：小腦萎縮症 → 「平衡」失調。</li>
+                </ul>
+              </li>
+              <li><span class="key-term">腦幹（生命中樞 ＆ 頭部反射中樞）</span>：位於「脊髓」上端，負責控制「心跳、呼吸」、體溫、血壓等生命機能。
+                <ul>
+                  <li>腦幹控制的頭部反射：如「眨眼」、打噴嚏、「咳嗽」、「瞳孔」放大縮小、吞嚥、流唾液等。</li>
+                  <li>腦幹受損：會影響「呼吸、心跳」等生命跡象 → 「腦死」（缺乏腦幹控制的反射 → 「瞳孔」反射消失，嚴重受損可能導致死亡）。</li>
+                </ul>
+              </li>
+              <li><span class="key-term">脊髓（軀幹與四肢的反射中樞 ＆ 訊息傳遞通道）</span>：位於身體「背側中央」（脊椎骨保護），功能為「反射」中樞，負責「身體（軀幹、四肢）」和「腦」之間的訊息傳遞，控制軀幹「四肢」的反射（如手遇熱縮回、膝跳反射）。
+                <ul>
+                  <li>脊髓受損：若脊髓生病或斷裂，會影響訊息傳遞，無法上傳到「大腦」，也無法令「動器」動作，導致脊髓受損點以下「癱瘓」（如小兒麻痺、缺乏脊髓控制的反射 → 「膝跳」反射消失）。</li>
+                </ul>
+              </li>
+              <li><span class="key-term">呼吸的雙重控制</span>：可由大腦意識控制的是「深」呼吸；屬於反射作用（腦幹控制）的是「睡眠」時的呼吸。</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- Card 6: 5-2 三、周圍神經系統與神經傳導路徑 -->
+        <article class="acc-card" data-acc-id="5-2-3" data-chapter="5-2">
+          <div class="acc-header">
+            <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion('5-2-3')">
+              <span class="acc-chapter-tag">5-2 三</span>
+              <span class="acc-title">周圍神經分類、反射作用與五大經典傳導路徑</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <label class="review-toggle-label">
+              <input type="checkbox" onchange="toggleReviewed('5-2-3', this.checked)"> 已複習
+            </label>
+          </div>
+          <div class="acc-body">
+            <ol class="note-list">
+              <li><span class="key-term">周圍神經分類</span>：腦神經共「12」對，分布在「頭部、內臟」，傳遞腦與受器、動器間訊息；脊神經共「31」對，分布在「軀幹、四肢、內臟」，傳遞脊髓與受器、動器間訊息。</li>
+              <li><span class="key-term">感覺神經元與運動神經元</span>：「感覺」神經元將訊息由受器傳到中樞，損傷時無法「產生感覺」或反射；「運動」神經元將訊息由中樞傳到動器，損傷時無法產生「動作」（如漸凍症）。</li>
+              <li><span class="key-term">反射作用特點</span>：不經「大腦」，無法以意識控制；有兩個反射中樞（腦幹與脊髓），反射作用要「快」才能減輕受傷，傳導途徑越「短」越好。判斷是否經過脊髓的鐵則：需經過「脖子（頸部以下）」就會經過脊髓；若受器與動器都在「頭部（頸部以上）」則不經脊髓（例：瞳孔反射、聽課回答問題不經脊髓；聽課寫筆記動手在頸部以下，需要經過脊髓）。</li>
+              <li><span class="key-term">反應時間</span>：從「接受刺激」到「產生反應」所需時間。路徑傳導會影響動作所需反應時間；即使同樣神經傳導路徑，每次反應時間也可能有所「差異」。大腦意識行為反應時間較長、可經練習縮短、產生感覺判斷情緒記憶；反射作用反應時間較短、不可經練習縮短、迅速避開危險減少傷害。</li>
+              <li><strong>五大經典神經傳導路徑（代號：A大腦、B脊髓、C運動神經元、D感覺神經元）：</strong>
+                <ul>
+                  <li>【看見小狗微笑】眼睛（受器）→ D → A → C → 臉部肌肉（動器）</li>
+                  <li>【看見小狗握手】眼睛（受器）→ D → A → B → C → 手部肌肉（動器）</li>
+                  <li>【手遇熱縮回】手部皮膚（受器）→ D → B → C → 手部肌肉（動器）</li>
+                  <li>【手手覺得疼痛，眼睛確認】手部皮膚（受器）→ D → B → A → C → 控制眼球轉動的肌肉（動器）</li>
+                  <li>【手手覺得疼痛，用手摸摸】手部皮膚（受器）→ D → B → A → B → C → 手部肌肉（動器）</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </article>
+      </div>
+
+      <div id="note-empty-search" class="empty-state" style="display: none;">
+        <h3 class="empty-title">找不到符合關鍵字的講義內容</h3>
+        <p class="empty-desc">請嘗試更換其他關鍵字（例如「受器」、「腦幹」、「互補色」或「脊髓」），或切換為全部單元檢視。</p>
+        <button type="button" class="btn btn-primary" onclick="clearNoteSearch()">顯示全部講義</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 22 題精選單選測驗 ==================== -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+      <div class="quiz-dashboard">
+        <div class="stat-tile">
+          <span class="stat-label">已作答題數</span>
+          <span class="stat-value" id="quiz-progress-val">0 / 22</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">目前答對題數</span>
+          <span class="stat-value" id="quiz-correct-val">0 題</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">測驗得分率</span>
+          <span class="stat-value" id="quiz-rate-val">0%</span>
+        </div>
+        <div class="stat-tile is-warn">
+          <span class="stat-label">已自動收錄錯題</span>
+          <span class="stat-value" id="quiz-wrong-val">0 題</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group" role="group" aria-label="測驗題型分類">
+          <button type="button" class="filter-btn" aria-pressed="true" data-qcat="all" onclick="setQuizCategory('all')">全部 22 題</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-qcat="5-1" onclick="setQuizCategory('5-1')">5-1 受器、三盆水與後像（6 題）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-qcat="5-2-core" onclick="setQuizCategory('5-2-core')">5-2 中樞、周圍神經與反射（12 題）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-qcat="pathway" onclick="setQuizCategory('pathway')">五大傳導路徑代號專練（4 題）</button>
+        </div>
+        <button type="button" class="btn btn-danger" id="btn-reset-quiz" data-armed="false" onclick="resetQuizAnswers(this)">重設全部測驗作答</button>
+      </div>
+
+      <div class="q-nav-grid" id="quiz-nav-grid" aria-label="題號快速導覽">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="quiz-list" id="quiz-list-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 錯題重練區 ==================== -->
+    <section id="panel-wrong" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-wrong">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">錯題自動收錄與重練區</h2>
+          <p class="section-note">凡是在「22 題精選單選測驗」答錯的題目皆會自動收入此區，可反覆作答直到精熟移除</p>
+        </div>
+        <button type="button" class="btn btn-danger" id="btn-clear-wrong" data-armed="false" onclick="clearWrongBank(this)">清空錯題紀錄</button>
+      </div>
+
+      <div id="wrong-empty-state" class="empty-state">
+        <h3 class="empty-title">目前尚無錯題需要重練</h3>
+        <p class="empty-desc">當你在「22 題精選單選測驗」中遇到答錯的題目時，系統會自動收錄到這裡供你針對性反覆練習與複習詳解。</p>
+        <button type="button" class="btn btn-primary" onclick="switchTab('quiz')">前往 22 題單選測驗</button>
+      </div>
+
+      <div class="quiz-list" id="wrong-list-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>內容完全依據《七年級自然（生物）5-1 刺激與反應 ＆ 5-2 神經系統 完整重點講義與模擬測驗題庫》編製</span>
+    <span>單機互動複習頁面｜無印極簡紙感樣式</span>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== 1. SOURCE DATA (100% Grounded, Backtick Escaped) ====================
+
+const PATHWAYS_DATA = {
+  smile: {
+    id: `smile`,
+    title: `看見小狗微笑`,
+    type: `大腦意識行為（頭部範圍）`,
+    spinalCount: `0 次（完全不經脊髓）`,
+    receptor: `眼睛（視覺受器）`,
+    effector: `臉部肌肉（動器）`,
+    chain: [
+      { text: `眼睛（受器）`, role: `organ` },
+      { text: `D 感覺神經元`, role: `d` },
+      { text: `A 大腦`, role: `a` },
+      { text: `C 運動神經元`, role: `c` },
+      { text: `臉部肌肉（動器）`, role: `organ` }
+    ],
+    formula: `眼睛（受器）→ D（感覺神經元）→ A（大腦）→ C（運動神經元）→ 臉部肌肉（動器）`,
+    explanation: `受器（眼睛）與動器（臉部肌肉）都在「頭部（頸部以上）」，訊息由腦神經直接往返大腦（A），完全不經過頸部以下的脊髓（B）。`,
+    activeOrgans: [`brain`, `eye`, `face`],
+    routes: [
+      { d: `M 168 112 L 200 66`, kind: `sensory`, label: `D`, lx: 175, ly: 82 },
+      { d: `M 320 66 L 352 112`, kind: `motor`, label: `C`, lx: 344, ly: 82 }
+    ]
+  },
+  shake: {
+    id: `shake`,
+    title: `看見小狗握手`,
+    type: `大腦意識行為（頭部受器 → 手部動器）`,
+    spinalCount: `1 次（僅下行經過脊髓）`,
+    receptor: `眼睛（視覺受器）`,
+    effector: `手部肌肉（動器）`,
+    chain: [
+      { text: `眼睛（受器）`, role: `organ` },
+      { text: `D 感覺神經元`, role: `d` },
+      { text: `A 大腦`, role: `a` },
+      { text: `B 脊髓`, role: `b` },
+      { text: `C 運動神經元`, role: `c` },
+      { text: `手部肌肉（動器）`, role: `organ` }
+    ],
+    formula: `眼睛（受器）→ D（感覺神經元）→ A（大腦）→ B（脊髓）→ C（運動神經元）→ 手部肌肉（動器）`,
+    explanation: `受器（眼睛）位於頭部，故感覺訊息直接經腦神經傳至大腦（A）；但動器（手部肌肉）在頸部以下，大腦發出指令後必須先經過脊髓（B）下行，再由脊神經的運動神經元（C）傳至手部肌肉。`,
+    activeOrgans: [`brain`, `eye`, `spinal`, `hand-muscle`],
+    routes: [
+      { d: `M 168 112 L 200 66`, kind: `sensory`, label: `D`, lx: 175, ly: 82 },
+      { d: `M 268 86 L 268 218`, kind: `motor`, label: `下行`, lx: 288, ly: 150 },
+      { d: `M 310 314 L 394 348`, kind: `motor`, label: `C`, lx: 356, ly: 318 }
+    ]
+  },
+  reflex: {
+    id: `reflex`,
+    title: `手遇熱縮回`,
+    type: `脊髓反射作用（軀幹四肢反射）`,
+    spinalCount: `1 次（不經過大腦 A）`,
+    receptor: `手部皮膚（熱／痛覺受器）`,
+    effector: `手部肌肉（動器）`,
+    chain: [
+      { text: `手部皮膚（受器）`, role: `organ` },
+      { text: `D 感覺神經元`, role: `d` },
+      { text: `B 脊髓`, role: `b` },
+      { text: `C 運動神經元`, role: `c` },
+      { text: `手部肌肉（動器）`, role: `organ` }
+    ],
+    formula: `手部皮膚（受器）→ D（感覺神經元）→ B（脊髓）→ C（運動神經元）→ 手部肌肉（動器）`,
+    explanation: `手遇熱縮回屬於軀幹四肢的反射作用，不經大腦（A）、無法以意識控制。訊息經感覺神經元（D）傳到脊髓（B）後便直接發布命令給運動神經元（C）使手部肌肉收縮，路徑最短、反應最快，能減輕受傷。`,
+    activeOrgans: [`hand-skin`, `spinal`, `hand-muscle`],
+    routes: [
+      { d: `M 126 348 L 210 314`, kind: `sensory`, label: `D`, lx: 162, ly: 318 },
+      { d: `M 310 314 L 394 348`, kind: `motor`, label: `C`, lx: 356, ly: 318 }
+    ]
+  },
+  pain_look: {
+    id: `pain_look`,
+    title: `手手覺得疼痛，眼睛確認`,
+    type: `大腦意識行為（手部受器 → 頭部動器）`,
+    spinalCount: `1 次（僅上行經過脊髓）`,
+    receptor: `手部皮膚（痛覺受器）`,
+    effector: `控制眼球轉動的肌肉（動器）`,
+    chain: [
+      { text: `手部皮膚（受器）`, role: `organ` },
+      { text: `D 感覺神經元`, role: `d` },
+      { text: `B 脊髓`, role: `b` },
+      { text: `A 大腦`, role: `a` },
+      { text: `C 運動神經元`, role: `c` },
+      { text: `控制眼球轉動的肌肉（動器）`, role: `organ` }
+    ],
+    formula: `手部皮膚（受器）→ D（感覺神經元）→ B（脊髓）→ A（大腦）→ C（運動神經元）→ 控制眼球轉動的肌肉（動器）`,
+    explanation: `手部疼痛的感覺訊息必須經過脊髓（B）上行到大腦（A）才會形成「痛覺」；接著大腦發出指令控制「眼球轉動的肌肉」（位於頸部以上頭部，不經脊髓），直接由腦神經的運動神經元（C）傳出。`,
+    activeOrgans: [`hand-skin`, `spinal`, `brain`, `eye`],
+    routes: [
+      { d: `M 126 348 L 210 314`, kind: `sensory`, label: `D`, lx: 162, ly: 318 },
+      { d: `M 250 218 L 250 86`, kind: `sensory`, label: `上行`, lx: 228, ly: 150 },
+      { d: `M 200 72 L 168 118`, kind: `motor`, label: `C`, lx: 192, ly: 108 }
+    ]
+  },
+  pain_touch: {
+    id: `pain_touch`,
+    title: `手手覺得疼痛，用手摸摸`,
+    type: `大腦意識行為（手部受器 → 手部動器）`,
+    spinalCount: `2 次（上行、下行皆經脊髓）`,
+    receptor: `手部皮膚（痛覺受器）`,
+    effector: `手部肌肉（動器）`,
+    chain: [
+      { text: `手部皮膚（受器）`, role: `organ` },
+      { text: `D 感覺神經元`, role: `d` },
+      { text: `B 脊髓`, role: `b` },
+      { text: `A 大腦`, role: `a` },
+      { text: `B 脊髓`, role: `b` },
+      { text: `C 運動神經元`, role: `c` },
+      { text: `手部肌肉（動器）`, role: `organ` }
+    ],
+    formula: `手部皮膚（受器）→ D（感覺神經元）→ B（脊髓）→ A（大腦）→ B（脊髓）→ C（運動神經元）→ 手部肌肉（動器）`,
+    explanation: `感覺到痛需經脊髓（B）上傳至大腦（A）形成痛覺；而「用手摸摸」是受大腦控制的意識動作，指令必須再經脊髓（B）下傳到運動神經元（C）與手部肌肉，因此上下行共經過兩次脊髓（B）。`,
+    activeOrgans: [`hand-skin`, `spinal`, `brain`, `hand-muscle`],
+    routes: [
+      { d: `M 126 348 L 210 314`, kind: `sensory`, label: `D`, lx: 162, ly: 318 },
+      { d: `M 248 218 L 248 86`, kind: `sensory`, label: `上行`, lx: 226, ly: 150 },
+      { d: `M 272 86 L 272 218`, kind: `motor`, label: `下行`, lx: 294, ly: 150 },
+      { d: `M 310 314 L 394 348`, kind: `motor`, label: `C`, lx: 356, ly: 318 }
+    ]
+  }
+};
+
+const BASIN_STEPS = {
+  step1: [
+    {
+      hand: `右手 → 放入甲盆水（40℃）`,
+      feeling: `覺得「熱」`,
+      reason: `因為甲盆水溫度（40℃）高於體溫。`
+    },
+    {
+      hand: `左手 → 放入丙盆水（10℃）`,
+      feeling: `覺得「冷」`,
+      reason: `因為丙盆水溫度（10℃）低於體溫。`
+    }
+  ],
+  step2: [
+    {
+      hand: `右手（持續在甲盆 40℃ 一分鐘）`,
+      feeling: `覺得沒有剛開始熱`,
+      reason: `受器連續接受相同溫度刺激，產生「感覺疲勞」，敏感度降低。`
+    },
+    {
+      hand: `左手（持續在丙盆 10℃ 一分鐘）`,
+      feeling: `覺得沒有剛開始冷`,
+      reason: `受器連續接受相同溫度刺激，產生「感覺疲勞」，敏感度降低。`
+    }
+  ],
+  step3: [
+    {
+      hand: `右手（40℃ 移入 25℃ 乙盆）`,
+      feeling: `感覺「冷」`,
+      reason: `因為剛從較高溫的 40℃ 過來，溫度下降，相對比較覺得冷。`
+    },
+    {
+      hand: `左手（10℃ 移入 25℃ 乙盆）`,
+      feeling: `感覺「熱」`,
+      reason: `因為剛從較低溫的 10℃ 過來，溫度上升，相對比較覺得熱。`
+    }
+  ]
+};
+
+const QUIZ_DATA = [
+  {
+    id: 1,
+    category: `5-1`,
+    categoryLabel: `5-1 受器與動器`,
+    stem: `Q1. 下列關於「受器」與「動器」的配對，何者正確？`,
+    options: [
+      { key: `A`, text: `手被蚊子叮後動手拍打：受器為手部肌肉，動器為手部皮膚` },
+      { key: `B`, text: `聞到食物香味流唾液：受器為鼻腔嗅覺受器，動器為唾腺` },
+      { key: `C`, text: `眼睛看到強光瞳孔縮小：受器為瞳孔，動器為視網膜` },
+      { key: `D`, text: `聽到下課鐘聲跑出教室：受器為大腦，動器為腳部肌肉` }
+    ],
+    answer: `B`,
+    explanation: `受器負責接受刺激（鼻腔嗅覺受器），動器通常為肌肉或腺體（唾腺分泌唾液）。`
+  },
+  {
+    id: 2,
+    category: `5-1`,
+    categoryLabel: `5-1 味覺與痛覺`,
+    stem: `Q2. 一般人吃麻辣鍋時感覺到的「辣味」，其實是下列哪兩種感覺共同作用的結果？`,
+    options: [
+      { key: `A`, text: `味覺與嗅覺` },
+      { key: `B`, text: `觸覺與壓覺` },
+      { key: `C`, text: `痛覺與味覺` },
+      { key: `D`, text: `冷覺與熱覺` }
+    ],
+    answer: `C`,
+    explanation: `人類味覺受器主要辨識酸、甜、苦、鹹與鮮味，「辣覺」則是舌頭上的痛覺受器與味覺受器共同作用的結果。`
+  },
+  {
+    id: 3,
+    category: `5-1`,
+    categoryLabel: `5-1 感覺疲勞`,
+    stem: `Q3. 下列哪一項生理現象屬於「感覺疲勞」？`,
+    options: [
+      { key: `A`, text: `長時間凝視紅花後，看白紙出現綠花` },
+      { key: `B`, text: `走進剛油漆好的房間覺得很臭，過十分鐘後卻聞不到了` },
+      { key: `C`, text: `快速揮動點燃的仙女棒，看到連續的光圈` },
+      { key: `D`, text: `進入暗室一段時間後，逐漸能看清周遭物體` }
+    ],
+    answer: `B`,
+    explanation: `(B)為嗅覺受器連續接受相同刺激後敏感度降低，屬於「嗅覺疲勞」；(A)為負片後像；(C)為正片後像（視覺暫留）。`
+  },
+  {
+    id: 4,
+    category: `5-1`,
+    categoryLabel: `5-1 三盆水實驗`,
+    stem: `Q4. 小華將右手放入 40℃ 的甲盆水，左手放入 10℃ 的丙盆水，一分鐘後同時將雙手放入 25℃ 的乙盆水中，請問此時雙手的感覺為何？`,
+    options: [
+      { key: `A`, text: `右手覺得冷，左手覺得熱` },
+      { key: `B`, text: `右手覺得熱，左手覺得冷` },
+      { key: `C`, text: `兩手都覺得冷` },
+      { key: `D`, text: `兩手都覺得熱` }
+    ],
+    answer: `A`,
+    explanation: `右手剛從 40℃ 移入 25℃（溫度下降）會覺得冷；左手剛從 10℃ 移入 25℃（溫度上升）會覺得熱，證明皮膚受器只能比較溫度差異，無法測得準確溫度。`
+  },
+  {
+    id: 5,
+    category: `5-1`,
+    categoryLabel: `5-1 負片後像應用`,
+    stem: `Q5. 外科醫生在開刀房進行手術時，通常穿著藍綠色（青色）的手術衣，其主要科學原理為何？`,
+    options: [
+      { key: `A`, text: `藍綠色最耐髒，不易看出血跡` },
+      { key: `B`, text: `避免醫生長時間看紅色血液產生視覺疲勞，看互補色有助恢復對紅色的敏感度` },
+      { key: `C`, text: `藍綠色能產生正片後像，讓醫生視力更清晰` },
+      { key: `D`, text: `藍綠色能減緩醫生的聽覺疲勞` }
+    ],
+    answer: `B`,
+    explanation: `長時間凝視紅色血液會產生視覺疲勞，若看白色牆壁會出現藍綠色的「負片後像」干擾視線；穿著互補色（藍綠色）手術衣可讓視覺細胞休息並恢復對紅色的敏感度。`
+  },
+  {
+    id: 6,
+    category: `5-1`,
+    categoryLabel: `5-1 正片與負片後像`,
+    stem: `Q6. 下列日常現象中，哪一項的原理與其他三者「不同」？`,
+    options: [
+      { key: `A`, text: `電影院播放連續畫面` },
+      { key: `B`, text: `下雨時看到雨滴變成一條線` },
+      { key: `C`, text: `盯著綠色葉子看 30 秒後移開視線，看到粉紅色葉子` },
+      { key: `D`, text: `揮舞仙女棒看到連續光帶` }
+    ],
+    answer: `C`,
+    explanation: `(A)(B)(D)皆為「正片後像」（僅視覺暫留，顏色不變、具連續性）；(C)為「負片後像」（視覺暫留＋視覺疲勞，顏色變成互補色）。`
+  },
+  {
+    id: 7,
+    category: `5-2-core`,
+    categoryLabel: `5-2 神經元構造`,
+    stem: `Q7. 關於神經系統的基本單位「神經元」，下列敘述何者正確？`,
+    options: [
+      { key: `A`, text: `神經元就是神經纖維，不含細胞核` },
+      { key: `B`, text: `細胞核位於神經纖維末端，負責傳遞訊息` },
+      { key: `C`, text: `細胞本體內有細胞核，負責控制神經元的代謝與生長` },
+      { key: `D`, text: `人體最長的神經元僅有數公釐長` }
+    ],
+    answer: `C`,
+    explanation: `神經元由細胞本體（內含細胞核，控制代謝與生長）與神經纖維（負責傳遞訊息，最長可達約 90 公分）組成。`
+  },
+  {
+    id: 8,
+    category: `5-2-core`,
+    categoryLabel: `5-2 神經系統分類`,
+    stem: `Q8. 下列哪一組構造共同組成了人體的「中樞神經系統」？`,
+    options: [
+      { key: `A`, text: `腦和脊髓` },
+      { key: `B`, text: `腦神經和脊神經` },
+      { key: `C`, text: `大腦和小腦` },
+      { key: `D`, text: `感覺神經元和運動神經元` }
+    ],
+    answer: `A`,
+    explanation: `中樞神經系統包括「腦」和「脊髓」；周圍神經系統則包括 12 對腦神經和 31 對脊神經。`
+  },
+  {
+    id: 9,
+    category: `5-2-core`,
+    categoryLabel: `5-2 大腦控制`,
+    stem: `Q9. 某位患者因腦溢血（中風）導致「右半身」肢體癱瘓無力，請問該患者最可能是腦部的哪一個區域受損？`,
+    options: [
+      { key: `A`, text: `右大腦半球` },
+      { key: `B`, text: `左大腦半球` },
+      { key: `C`, text: `小腦` },
+      { key: `D`, text: `腦幹` }
+    ],
+    answer: `B`,
+    explanation: `大腦左右兩半球交叉控制對側身體，左大腦半球控制右半身，故左腦受損會造成右半身癱瘓。`
+  },
+  {
+    id: 10,
+    category: `5-2-core`,
+    categoryLabel: `5-2 腦幹機能`,
+    stem: `Q10. 醫學上判定一個人是否「腦死」，主要是依據中樞神經系統中哪一個部位的功能完全喪失（如無法自主呼吸、瞳孔對光無反射）？`,
+    options: [
+      { key: `A`, text: `大腦` },
+      { key: `B`, text: `小腦` },
+      { key: `C`, text: `腦幹` },
+      { key: `D`, text: `脊髓` }
+    ],
+    answer: `C`,
+    explanation: `「腦幹」是生命中樞，控制心跳、呼吸及瞳孔反射等基本生命機能，腦幹受損無法維持生命跡象即判定為腦死。`
+  },
+  {
+    id: 11,
+    category: `5-2-core`,
+    categoryLabel: `5-2 小腦機能`,
+    stem: `Q11. 體操選手能在平衡木上做出高難度的翻滾動作而不跌倒，主要是經過長期訓練使哪一個部位特別發達？`,
+    options: [
+      { key: `A`, text: `大腦` },
+      { key: `B`, text: `小腦` },
+      { key: `C`, text: `腦幹` },
+      { key: `D`, text: `脊髓` }
+    ],
+    answer: `B`,
+    explanation: `「小腦」負責協調全身肌肉活動與維持身體平衡，可透過後天反覆訓練而更加發達。`
+  },
+  {
+    id: 12,
+    category: `5-2-core`,
+    categoryLabel: `5-2 脊髓功能`,
+    stem: `Q12. 關於「脊髓」的功能與受損影響，下列敘述何者正確？`,
+    options: [
+      { key: `A`, text: `脊髓由頭骨（顱骨）保護` },
+      { key: `B`, text: `脊髓負責控制眨眼與唾液分泌等反射` },
+      { key: `C`, text: `若腰部脊髓完全斷裂，雙腳將失去感覺也無法受意識控制動作` },
+      { key: `D`, text: `所有感覺都在脊髓形成` }
+    ],
+    answer: `C`,
+    explanation: `(A)脊髓由脊椎骨保護；(B)眨眼與流唾液由「腦幹」控制；(C)脊髓斷裂導致受損點以下訊息無法上傳大腦（無感覺）、大腦指令也無法下傳動器（癱瘓），正確；(D)所有感覺都在「大腦」形成。`
+  },
+  {
+    id: 13,
+    category: `5-2-core`,
+    categoryLabel: `5-2 周圍神經受損`,
+    stem: `Q13. 下列哪一種神經受損時，患者仍能感覺到外界刺激（有知覺），但大腦卻無法指揮肌肉產生動作（如漸凍症）？`,
+    options: [
+      { key: `A`, text: `感覺神經元` },
+      { key: `B`, text: `運動神經元` },
+      { key: `C`, text: `視覺受器` },
+      { key: `D`, text: `大腦感覺區` }
+    ],
+    answer: `B`,
+    explanation: `運動神經元負責將中樞的指令傳遞至動器（肌肉），受損時會導致無法產生動作。`
+  },
+  {
+    id: 14,
+    category: `5-2-core`,
+    categoryLabel: `5-2 反射作用判斷`,
+    stem: `Q14. 下列四種人體行為中，哪一種屬於「反射作用」，不需經過大腦意識控制？`,
+    options: [
+      { key: `A`, text: `聽見老師叫名字時舉手答有` },
+      { key: `B`, text: `看到紅燈停下腳步` },
+      { key: `C`, text: `異物飛近眼睛時立刻眨眼` },
+      { key: `D`, text: `睡覺前進行深呼吸放鬆` }
+    ],
+    answer: `C`,
+    explanation: `眨眼、咳嗽、打噴嚏、瞳孔縮放、手遇熱縮回與膝跳反射皆為反射作用；深呼吸可由大腦意識控制，睡眠時的規律呼吸才是腦幹反射。`
+  },
+  {
+    id: 15,
+    category: `5-2-core`,
+    categoryLabel: `5-2 頸部判斷鐵則`,
+    stem: `Q15. 下列哪一項行為的神經訊息傳導路徑「不需要」經過脊髓？`,
+    options: [
+      { key: `A`, text: `手被針刺到立刻縮回` },
+      { key: `B`, text: `聽課時低頭寫筆記` },
+      { key: `C`, text: `強光照射眼睛時瞳孔縮小` },
+      { key: `D`, text: `看到小狗伸手去摸牠` }
+    ],
+    answer: `C`,
+    explanation: `受器（眼睛）與動器（瞳孔肌肉）皆位於頸部以上的頭部，由腦神經與腦幹直接完成反射，完全不需經過脊髓。`
+  },
+  {
+    id: 16,
+    category: `5-2-core`,
+    categoryLabel: `5-2 反射與反應時間`,
+    stem: `Q16. 關於「反射作用」的敘述，下列何者錯誤？`,
+    options: [
+      { key: `A`, text: `反應時間通常比大腦意識行為短` },
+      { key: `B`, text: `可以透過反覆練習來大幅縮短反應時間` },
+      { key: `C`, text: `具有迅速避開危險、保護身體的功能` },
+      { key: `D`, text: `反射中樞位於腦幹或脊髓` }
+    ],
+    answer: `B`,
+    explanation: `反射作用是天生的固定神經迴路，「不可」經由練習縮短反應時間；只有「大腦意識行為」（如接尺實驗）才能透過練習縮短反應時間。`
+  },
+  {
+    id: 17,
+    category: `pathway`,
+    categoryLabel: `五大傳導路徑專練`,
+    stem: `Q17. 「看見可愛的小狗對自己微笑，自己也跟著露出微笑」，請問這項反應的神經傳導路徑為何？（代號：A大腦、B脊髓、C運動神經元、D感覺神經元）`,
+    options: [
+      { key: `A`, text: `眼睛 → D → A → C → 臉部肌肉` },
+      { key: `B`, text: `眼睛 → D → A → B → C → 臉部肌肉` },
+      { key: `C`, text: `眼睛 → D → B → A → C → 臉部肌肉` },
+      { key: `D`, text: `眼睛 → C → A → D → 臉部肌肉` }
+    ],
+    answer: `A`,
+    explanation: `受器（眼睛）與動器（臉部肌肉）都在頭部（頸部以上），訊息由腦神經直接往返大腦，完全不經過脊髓（B），故路徑為：眼睛 → D → A → C → 臉部肌肉。`
+  },
+  {
+    id: 18,
+    category: `pathway`,
+    categoryLabel: `五大傳導路徑專練`,
+    stem: `Q18. 「手不小心碰到熱水壺覺得好痛，於是低下頭用眼睛看了一下燙傷的手指」，請問這項反應的神經傳導路徑為何？（代號：A大腦、B脊髓、C運動神經元、D感覺神經元）`,
+    options: [
+      { key: `A`, text: `手部皮膚 → D → A → C → 眼球肌肉` },
+      { key: `B`, text: `手部皮膚 → D → B → A → C → 眼球肌肉` },
+      { key: `C`, text: `手部皮膚 → D → B → A → B → C → 眼球肌肉` },
+      { key: `D`, text: `手部皮膚 → D → B → C → 眼球肌肉` }
+    ],
+    answer: `B`,
+    explanation: `手部疼痛的感覺訊息必須經過脊髓（B）上傳到大腦（A）才會覺得痛；接著大腦發出指令控制「眼球轉動的肌肉」（位於頭部，不經脊髓），直接由腦神經（C）傳出，故只有上行經過一次 B：手部皮膚 → D → B → A → C → 眼球肌肉。`
+  },
+  {
+    id: 19,
+    category: `pathway`,
+    categoryLabel: `五大傳導路徑專練`,
+    stem: `Q19. 「手不小心碰到熱水壺覺得好痛，於是用另一隻手去摸摸燙傷的地方」，請問這項反應的神經傳導路徑為何？（代號：A大腦、B脊髓、C運動神經元、D感覺神經元）`,
+    options: [
+      { key: `A`, text: `手部皮膚 → D → B → C → 手部肌肉` },
+      { key: `B`, text: `手部皮膚 → D → B → A → C → 手部肌肉` },
+      { key: `C`, text: `手部皮膚 → D → B → A → B → C → 手部肌肉` },
+      { key: `D`, text: `手部皮膚 → D → A → B → C → 手部肌肉` }
+    ],
+    answer: `C`,
+    explanation: `感覺到痛需經脊髓（B）上傳大腦（A）；「用手摸摸」是有意識的動作，大腦發出命令後必須再經過脊髓（B）下傳到運動神經元（C）與手部肌肉，因此上下行共經過兩次 B：手部皮膚 → D → B → A → B → C → 手部肌肉。`
+  },
+  {
+    id: 20,
+    category: `pathway`,
+    categoryLabel: `五大傳導路徑專練`,
+    stem: `Q20. 「手不小心碰到熱水壺立刻縮回」，請問這項反射動作的神經傳導路徑為何？（代號：A大腦、B脊髓、C運動神經元、D感覺神經元）`,
+    options: [
+      { key: `A`, text: `手部皮膚 → D → A → C → 手部肌肉` },
+      { key: `B`, text: `手部皮膚 → D → B → C → 手部肌肉` },
+      { key: `C`, text: `手部皮膚 → D → B → A → B → C → 手部肌肉` },
+      { key: `D`, text: `手部皮膚 → C → B → D → 手部肌肉` }
+    ],
+    answer: `B`,
+    explanation: `手遇熱縮回屬於軀幹四肢的反射作用，訊息傳到脊髓（B）後便直接發出指令給運動神經元（C）使手部肌肉收縮，不經過大腦（A），故路徑最短：手部皮膚 → D → B → C → 手部肌肉。`
+  },
+  {
+    id: 21,
+    category: `5-2-core`,
+    categoryLabel: `5-2 周圍神經分類`,
+    stem: `Q21. 關於人體周圍神經系統的敘述，下列何者正確？`,
+    options: [
+      { key: `A`, text: `腦神經共有 31 對，脊神經共有 12 對` },
+      { key: `B`, text: `腦神經僅分布於頭部，不會分布到內臟` },
+      { key: `C`, text: `脊神經共有 31 對，分布於軀幹、四肢與內臟` },
+      { key: `D`, text: `周圍神經系統是人體的指揮中心，負責整合訊息` }
+    ],
+    answer: `C`,
+    explanation: `腦神經有 12 對（分布於頭部、內臟），脊神經有 31 對（分布於軀幹、四肢、內臟）；整合訊息與發出命令的是「中樞神經系統」。`
+  },
+  {
+    id: 22,
+    category: `5-2-core`,
+    categoryLabel: `5-2 感覺形成位置`,
+    stem: `Q22. 所有感覺（如視覺、聽覺、痛覺、冷熱覺）最終都是在神經系統的哪一個部位形成？`,
+    options: [
+      { key: `A`, text: `各感覺器官的受器` },
+      { key: `B`, text: `脊髓` },
+      { key: `C`, text: `腦幹` },
+      { key: `D`, text: `大腦` }
+    ],
+    answer: `D`,
+    explanation: `受器僅負責接收刺激並產生神經衝動，訊息必須傳送到「大腦」的感覺區，才會真正產生各種感覺。`
+  }
+];
+
+// ==================== 2. APPLICATION STATE & PERSISTENCE ====================
+
+let appState = {
+  activeTab: `pathways`,
+  selectedPathway: `smile`,
+  selectedBasinStep: `step1`,
+  noteChapter: `all`,
+  noteSearch: ``,
+  reviewedCards: [],
+  quizCategory: `all`,
+  quizAnswers: {},
+  wrongBank: [],
+  retryAnswers: {}
+};
+
+// Store original HTML of accordion bodies for clean search highlight restoration
+const originalCardBodies = {};
+
+async function persistState() {
+  const statusEl = document.getElementById('save-status');
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+      if (statusEl) statusEl.textContent = `學習進度已同步儲存`;
+    } catch (e) {
+      if (statusEl) statusEl.textContent = `本機工作階段保存中`;
+    }
+  } else {
+    if (statusEl) statusEl.textContent = `本機工作階段保存中`;
+  }
+}
+
+async function loadState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = {
+          ...appState,
+          ...saved,
+          reviewedCards: Array.isArray(saved.reviewedCards) ? saved.reviewedCards : [],
+          quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {},
+          wrongBank: Array.isArray(saved.wrongBank) ? saved.wrongBank : [],
+          retryAnswers: saved.retryAnswers && typeof saved.retryAnswers === 'object' ? saved.retryAnswers : {}
+        };
+      }
+    } catch (e) {
+      // Fallback gracefully to default state
+    }
+  }
+}
+
+// ==================== 3. TAB & HEADER METRICS ====================
+
+function switchTab(tabName) {
+  appState.activeTab = tabName;
+  const tabs = [`pathways`, `notes`, `quiz`, `wrong`];
+  tabs.forEach(function (t) {
+    const btn = document.getElementById(`tab-btn-${t}`);
+    const panel = document.getElementById(`panel-${t}`);
+    const isMatch = t === tabName;
+    if (btn) btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+    if (panel) {
+      if (isMatch) panel.classList.add(`is-active`);
+      else panel.classList.remove(`is-active`);
+    }
+  });
+  if (tabName === `wrong`) {
+    renderWrongBank();
+  }
+  persistState();
+}
+
+function updateSummaryStats() {
+  const reviewedCount = appState.reviewedCards.length;
+  const totalAnswered = Object.keys(appState.quizAnswers).length;
+  let correctCount = 0;
+  QUIZ_DATA.forEach(function (q) {
+    if (appState.quizAnswers[q.id] === q.answer) correctCount += 1;
+  });
+  const wrongCount = appState.wrongBank.length;
+  const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) + `%` : `--`;
+
+  const elRev = document.getElementById('stat-reviewed');
+  const elAns = document.getElementById('stat-answered');
+  const elAcc = document.getElementById('stat-accuracy');
+  const elWrong = document.getElementById('stat-wrong-count');
+  const bQuiz = document.getElementById('badge-quiz');
+  const bWrong = document.getElementById('badge-wrong');
+
+  if (elRev) elRev.textContent = `${reviewedCount} / 6`;
+  if (elAns) elAns.textContent = `${totalAnswered} / 22`;
+  if (elAcc) elAcc.textContent = accuracy;
+  if (elWrong) {
+    elWrong.textContent = `${wrongCount} 題`;
+    if (wrongCount > 0) elWrong.classList.add(`is-alert`);
+    else elWrong.classList.remove(`is-alert`);
+  }
+  if (bQuiz) bQuiz.textContent = `${totalAnswered}/22`;
+  if (bWrong) {
+    bWrong.textContent = `${wrongCount}`;
+    if (wrongCount > 0) bWrong.classList.add(`has-wrong`);
+    else bWrong.classList.remove(`has-wrong`);
+  }
+
+  const qProg = document.getElementById('quiz-progress-val');
+  const qCorr = document.getElementById('quiz-correct-val');
+  const qRate = document.getElementById('quiz-rate-val');
+  const qWrong = document.getElementById('quiz-wrong-val');
+  if (qProg) qProg.textContent = `${totalAnswered} / 22`;
+  if (qCorr) qCorr.textContent = `${correctCount} 題`;
+  if (qRate) qRate.textContent = totalAnswered > 0 ? accuracy : `0%`;
+  if (qWrong) qWrong.textContent = `${wrongCount} 題`;
+}
+
+// ==================== 4. TAB 1: PATHWAY SVG & BASIN WIDGET ====================
+
+function selectPathway(pathwayKey) {
+  const data = PATHWAYS_DATA[pathwayKey] || PATHWAYS_DATA.smile;
+  appState.selectedPathway = data.id;
+
+  // Update selector buttons
+  const btns = document.querySelectorAll('#pathway-buttons .pathway-tab-btn');
+  btns.forEach(function (b) {
+    b.setAttribute(`aria-pressed`, b.dataset.pathway === data.id ? `true` : `false`);
+  });
+
+  // Reset organ box highlights
+  const allOrgans = [`brain`, `eye`, `face`, `spinal`, `hand-skin`, `hand-muscle`];
+  allOrgans.forEach(function (id) {
+    const el = document.getElementById(`svg-node-${id}`);
+    if (!el) return;
+    el.setAttribute(`class`, `svg-organ-box`);
+  });
+  data.activeOrgans.forEach(function (id) {
+    const el = document.getElementById(`svg-node-${id}`);
+    if (!el) return;
+    if (id === `spinal`) el.setAttribute(`class`, `svg-organ-spinal`);
+    else el.setAttribute(`class`, `svg-organ-active`);
+  });
+
+  // Render SVG route paths
+  const routeGroup = document.getElementById('svg-active-routes');
+  if (routeGroup) {
+    let svgHtml = ``;
+    data.routes.forEach(function (r) {
+      const isSensory = r.kind === `sensory`;
+      const cls = isSensory ? `svg-route-sensory` : `svg-route-motor`;
+      const marker = isSensory ? `url(#arrow-sensory)` : `url(#arrow-motor)`;
+      const textCls = isSensory ? `svg-text-code` : `svg-text-alert`;
+      svgHtml += `<path d="${r.d}" class="${cls}" marker-end="${marker}"/>`;
+      svgHtml += `<rect x="${r.lx - 18}" y="${r.ly - 11}" width="36" height="16" rx="2" class="svg-bg-paper" stroke="var(--outline-variant)" stroke-width="1"/>`;
+      svgHtml += `<text x="${r.lx}" y="${r.ly + 1}" text-anchor="middle" class="${textCls}">${r.label}</text>`;
+    });
+    routeGroup.innerHTML = svgHtml;
+  }
+
+  // Render Detail Card
+  const detailPanel = document.getElementById('pathway-detail-panel');
+  if (detailPanel) {
+    const chainHtml = data.chain.map(function (node, idx) {
+      let roleClass = ``;
+      if (node.role === `a`) roleClass = `is-a`;
+      else if (node.role === `b`) roleClass = `is-b`;
+      else if (node.role === `d`) roleClass = `is-d`;
+      else if (node.role === `c`) roleClass = `is-c`;
+      const sep = idx < data.chain.length - 1 ? `<span class="chain-arrow">-&gt;</span>` : ``;
+      return `<span class="chain-node ${roleClass}">${node.text}</span>${sep}`;
+    }).join(``);
+
+    detailPanel.innerHTML = `
+      <div>
+        <span class="kicker" style="margin-bottom: 2px;">選定路徑圖解</span>
+        <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.35rem;">${data.title}</h3>
+      </div>
+      <div class="meta-kv-grid">
+        <div class="meta-kv">
+          <span class="meta-kv-label">反應類型</span>
+          <span class="meta-kv-val">${data.type}</span>
+        </div>
+        <div class="meta-kv">
+          <span class="meta-kv-label">經過脊髓（B）</span>
+          <span class="meta-kv-val">${data.spinalCount}</span>
+        </div>
+        <div class="meta-kv">
+          <span class="meta-kv-label">受器部位</span>
+          <span class="meta-kv-val">${data.receptor}</span>
+        </div>
+        <div class="meta-kv">
+          <span class="meta-kv-label">動器部位</span>
+          <span class="meta-kv-val">${data.effector}</span>
+        </div>
+      </div>
+      <div>
+        <span class="field-label" style="display: block; margin-bottom: 6px;">神經傳導路徑順序</span>
+        <div class="code-chain">${chainHtml}</div>
+      </div>
+      <div class="washi-card">
+        <div style="font-weight: 700; margin-bottom: 4px; color: var(--primary);">解題關鍵判讀</div>
+        <p style="margin: 0; font-size: 0.9375rem;">${data.explanation}</p>
+      </div>
+    `;
+  }
+  persistState();
+}
+
+function selectBasinStep(stepKey) {
+  appState.selectedBasinStep = BASIN_STEPS[stepKey] ? stepKey : `step1`;
+  const btns = document.querySelectorAll('.basin-steps .filter-btn');
+  btns.forEach(function (b) {
+    b.setAttribute(`aria-pressed`, b.dataset.basin === appState.selectedBasinStep ? `true` : `false`);
+  });
+
+  const out = document.getElementById('basin-output');
+  if (!out) return;
+  const rows = BASIN_STEPS[appState.selectedBasinStep];
+  out.innerHTML = rows.map(function (r) {
+    return `
+      <div class="basin-box">
+        <div style="font-weight: 700; color: var(--primary); margin-bottom: 4px;">${r.hand}</div>
+        <div style="font-weight: 700; margin-bottom: 4px;">感覺：${r.feeling}</div>
+        <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${r.reason}</div>
+      </div>
+    `;
+  }).join(``);
+  persistState();
+}
+
+// ==================== 5. TAB 2: STUDY GUIDE ACCORDION & SEARCH ====================
+
+function captureOriginalCardBodies() {
+  document.querySelectorAll('.acc-card').forEach(function (card) {
+    const id = card.dataset.accId;
+    const body = card.querySelector('.acc-body');
+    if (id && body && !originalCardBodies[id]) {
+      originalCardBodies[id] = body.innerHTML;
+    }
+  });
+}
+
+function toggleAccordion(accId) {
+  const card = document.querySelector(`.acc-card[data-acc-id="${accId}"]`);
+  if (!card) return;
+  const trigger = card.querySelector('.acc-trigger');
+  const body = card.querySelector('.acc-body');
+  if (!trigger || !body) return;
+  const isOpen = trigger.getAttribute(`aria-expanded`) === `true`;
+  trigger.setAttribute(`aria-expanded`, isOpen ? `false` : `true`);
+  if (isOpen) body.classList.remove(`is-open`);
+  else body.classList.add(`is-open`);
+}
+
+function toggleAllAccordions(expand) {
+  document.querySelectorAll('.acc-card').forEach(function (card) {
+    if (card.style.display === `none`) return;
+    const trigger = card.querySelector('.acc-trigger');
+    const body = card.querySelector('.acc-body');
+    if (!trigger || !body) return;
+    trigger.setAttribute(`aria-expanded`, expand ? `true` : `false`);
+    if (expand) body.classList.add(`is-open`);
+    else body.classList.remove(`is-open`);
+  });
+}
+
+function toggleReviewed(accId, checked) {
+  const idx = appState.reviewedCards.indexOf(accId);
+  if (checked && idx === -1) appState.reviewedCards.push(accId);
+  if (!checked && idx !== -1) appState.reviewedCards.splice(idx, 1);
+
+  const card = document.querySelector(`.acc-card[data-acc-id="${accId}"]`);
+  if (card) {
+    if (checked) card.classList.add(`is-reviewed`);
+    else card.classList.remove(`is-reviewed`);
+  }
+  updateSummaryStats();
+  persistState();
+}
+
+function setNoteChapter(chapter) {
+  appState.noteChapter = chapter;
+  document.querySelectorAll('[data-chapter]').forEach(function (btn) {
+    if (btn.classList.contains(`filter-btn`)) {
+      btn.setAttribute(`aria-pressed`, btn.dataset.chapter === chapter ? `true` : `false`);
+    }
+  });
+  applyNoteFilters();
+  persistState();
+}
+
+function handleNoteSearch(val) {
+  appState.noteSearch = val;
+  applyNoteFilters();
+}
+
+function clearNoteSearch() {
+  appState.noteSearch = ``;
+  const input = document.getElementById('note-search');
+  if (input) input.value = ``;
+  setNoteChapter(`all`);
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlightTextNodes(rootEl, keyword) {
+  if (!keyword) return;
+  const regex = new RegExp(`(${escapeRegExp(keyword)})`, `gi`);
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && node.parentElement.tagName !== `SCRIPT` && node.parentElement.tagName !== `STYLE`) {
+      if (regex.test(node.nodeValue)) {
+        textNodes.push(node);
+      }
+    }
+  }
+  textNodes.forEach(function (tNode) {
+    const frag = document.createDocumentFragment();
+    const parts = tNode.nodeValue.split(regex);
+    parts.forEach(function (part) {
+      if (!part) return;
+      if (part.toLowerCase() === keyword.toLowerCase()) {
+        const mark = document.createElement(`mark`);
+        mark.className = `search-mark`;
+        mark.textContent = part;
+        frag.appendChild(mark);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    if (tNode.parentNode) {
+      tNode.parentNode.replaceChild(frag, tNode);
+    }
+  });
+}
+
+function applyNoteFilters() {
+  const kw = (appState.noteSearch || ``).trim();
+  const chapter = appState.noteChapter || `all`;
+  let visibleCount = 0;
+
+  document.querySelectorAll('.acc-card').forEach(function (card) {
+    const id = card.dataset.accId;
+    const cardChap = card.dataset.chapter;
+    const body = card.querySelector('.acc-body');
+    const titleEl = card.querySelector('.acc-title');
+    const trigger = card.querySelector('.acc-trigger');
+
+    // Restore original HTML before applying fresh highlight
+    if (body && originalCardBodies[id]) {
+      body.innerHTML = originalCardBodies[id];
+    }
+
+    const chapterOk = chapter === `all` || cardChap === chapter;
+    const fullText = ((titleEl ? titleEl.textContent : ``) + ` ` + (body ? body.textContent : ``)).toLowerCase();
+    const kwOk = !kw || fullText.includes(kw.toLowerCase());
+
+    if (chapterOk && kwOk) {
+      card.style.display = ``;
+      visibleCount += 1;
+      if (kw && body) {
+        highlightTextNodes(body, kw);
+        if (trigger) trigger.setAttribute(`aria-expanded`, `true`);
+        body.classList.add(`is-open`);
+      }
+    } else {
+      card.style.display = `none`;
+    }
+  });
+
+  // Re-bind three-basin lab if 5-1-2 was restored
+  selectBasinStep(appState.selectedBasinStep);
+
+  const countEl = document.getElementById('note-match-count');
+  if (countEl) countEl.textContent = `顯示 ${visibleCount} / 6 個重點單元`;
+
+  const emptyEl = document.getElementById('note-empty-search');
+  if (emptyEl) emptyEl.style.display = visibleCount === 0 ? `block` : `none`;
+}
+
+// ==================== 6. TAB 3: 22-QUESTION QUIZ ====================
+
+function setQuizCategory(cat) {
+  appState.quizCategory = cat;
+  document.querySelectorAll('[data-qcat]').forEach(function (btn) {
+    btn.setAttribute(`aria-pressed`, btn.dataset.qcat === cat ? `true` : `false`);
+  });
+  renderQuizList();
+  persistState();
+}
+
+function renderQuizNav() {
+  const navEl = document.getElementById('quiz-nav-grid');
+  if (!navEl) return;
+  navEl.innerHTML = QUIZ_DATA.map(function (q) {
+    const chosen = appState.quizAnswers[q.id];
+    let cls = ``;
+    if (chosen) {
+      cls = chosen === q.answer ? `is-correct` : `is-wrong`;
+    }
+    return `<button type="button" class="q-dot-btn ${cls}" onclick="jumpToQuestion(${q.id})">Q${q.id}</button>`;
+  }).join(``);
+}
+
+function jumpToQuestion(qId) {
+  const q = QUIZ_DATA.find(function (item) { return item.id === qId; });
+  if (!q) return;
+  if (appState.quizCategory !== `all` && appState.quizCategory !== q.category) {
+    setQuizCategory(`all`);
+  }
+  const el = document.getElementById(`quiz-card-${qId}`);
+  if (el) {
+    el.scrollIntoView({ behavior: `smooth`, block: `center` });
+  }
+}
+
+function renderQuizList() {
+  const container = document.getElementById('quiz-list-container');
+  if (!container) return;
+
+  const filtered = QUIZ_DATA.filter(function (q) {
+    return appState.quizCategory === `all` || q.category === appState.quizCategory;
+  });
+
+  container.innerHTML = filtered.map(function (q) {
+    const chosen = appState.quizAnswers[q.id];
+    const hasAnswered = Boolean(chosen);
+    const isCorrect = chosen === q.answer;
+    const cardStateClass = hasAnswered ? (isCorrect ? `is-correct` : `is-wrong`) : ``;
+
+    const statusBadge = hasAnswered
+      ? (isCorrect
+          ? `<span class="q-status-tag ok">答對</span>`
+          : `<span class="q-status-tag bad">答錯（已收錄至錯題區）</span>`)
+      : `<span class="q-status-tag">尚未作答</span>`;
+
+    const optionsHtml = q.options.map(function (opt) {
+      let optCls = ``;
+      if (hasAnswered) {
+        if (opt.key === chosen && isCorrect) optCls = `is-selected-correct`;
+        else if (opt.key === chosen && !isCorrect) optCls = `is-selected-wrong`;
+        else if (!isCorrect && opt.key === q.answer) optCls = `is-reveal-answer`;
+      }
+      return `
+        <button type="button" class="opt-btn ${optCls}" onclick="answerQuizQuestion(${q.id}, '${opt.key}')">
+          <span class="opt-letter">(${opt.key})</span>
+          <span>${opt.text}</span>
+        </button>
+      `;
+    }).join(``);
+
+    const expHtml = hasAnswered ? `
+      <div class="explanation-box ${isCorrect ? `` : `is-wrong`}">
+        <div class="exp-head">【標準答案】(${q.answer}) ${isCorrect ? `— 觀念正確` : `— 你選擇了 (${chosen})`}</div>
+        <div>【詳解】${q.explanation}</div>
+      </div>
+    ` : ``;
+
+    return `
+      <article class="q-card ${cardStateClass}" id="quiz-card-${q.id}">
+        <div class="q-meta">
+          <span class="q-num-badge">${q.categoryLabel}</span>
+          ${statusBadge}
+        </div>
+        <p class="q-stem">${q.stem}</p>
+        <div class="options-grid">${optionsHtml}</div>
+        ${expHtml}
+      </article>
+    `;
+  }).join(``);
+
+  renderQuizNav();
+  updateSummaryStats();
+}
+
+function answerQuizQuestion(qId, optKey) {
+  const q = QUIZ_DATA.find(function (item) { return item.id === qId; });
+  if (!q) return;
+
+  appState.quizAnswers[qId] = optKey;
+  if (optKey !== q.answer) {
+    if (appState.wrongBank.indexOf(qId) === -1) {
+      appState.wrongBank.push(qId);
+      appState.wrongBank.sort(function (a, b) { return a - b; });
+    }
+  }
+  renderQuizList();
+  persistState();
+}
+
+function resetQuizAnswers(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再點一次確認重設測驗`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `重設全部測驗作答`;
+  appState.quizAnswers = {};
+  renderQuizList();
+  persistState();
+}
+
+// ==================== 7. TAB 4: WRONG BANK RETRY ====================
+
+function renderWrongBank() {
+  const emptyEl = document.getElementById('wrong-empty-state');
+  const listEl = document.getElementById('wrong-list-container');
+  const clearBtn = document.getElementById('btn-clear-wrong');
+  if (!emptyEl || !listEl) return;
+
+  const wrongIds = appState.wrongBank;
+  if (clearBtn) {
+    clearBtn.disabled = wrongIds.length === 0;
+  }
+
+  if (wrongIds.length === 0) {
+    emptyEl.style.display = `block`;
+    listEl.innerHTML = ``;
+    updateSummaryStats();
+    return;
+  }
+
+  emptyEl.style.display = `none`;
+  listEl.innerHTML = wrongIds.map(function (qId) {
+    const q = QUIZ_DATA.find(function (item) { return item.id === qId; });
+    if (!q) return ``;
+
+    const retryChosen = appState.retryAnswers[q.id];
+    const hasRetried = Boolean(retryChosen);
+    const isRetryCorrect = retryChosen === q.answer;
+    const prevWrong = appState.quizAnswers[q.id] && appState.quizAnswers[q.id] !== q.answer
+      ? `原測驗錯選 (${appState.quizAnswers[q.id]})`
+      : `曾答錯收錄`;
+
+    const optionsHtml = q.options.map(function (opt) {
+      let optCls = ``;
+      if (hasRetried) {
+        if (opt.key === retryChosen && isRetryCorrect) optCls = `is-selected-correct`;
+        else if (opt.key === retryChosen && !isRetryCorrect) optCls = `is-selected-wrong`;
+        else if (!isRetryCorrect && opt.key === q.answer) optCls = `is-reveal-answer`;
+      }
+      return `
+        <button type="button" class="opt-btn ${optCls}" onclick="answerWrongRetry(${q.id}, '${opt.key}')">
+          <span class="opt-letter">(${opt.key})</span>
+          <span>${opt.text}</span>
+        </button>
+      `;
+    }).join(``);
+
+    const expHtml = hasRetried ? `
+      <div class="explanation-box ${isRetryCorrect ? `` : `is-wrong`}">
+        <div class="exp-head">${isRetryCorrect ? `重練答對！標準答案為 (${q.answer})` : `仍然答錯，你選了 (${retryChosen})，標準答案為 (${q.answer})`}</div>
+        <div style="margin-bottom: var(--space-sm);">【詳解】${q.explanation}</div>
+        ${isRetryCorrect ? `<button type="button" class="btn btn-primary btn-sm" onclick="removeFromWrongBank(${q.id})">已精熟此題，移出錯題區</button>` : ``}
+      </div>
+    ` : ``;
+
+    return `
+      <article class="q-card ${hasRetried ? (isRetryCorrect ? `is-correct` : `is-wrong`) : `is-wrong`}">
+        <div class="q-meta">
+          <span class="q-num-badge">${q.categoryLabel}｜${prevWrong}</span>
+          <button type="button" class="btn btn-sm" onclick="removeFromWrongBank(${q.id})">移出錯題區</button>
+        </div>
+        <p class="q-stem">${q.stem}</p>
+        <div class="options-grid">${optionsHtml}</div>
+        ${expHtml}
+      </article>
+    `;
+  }).join(``);
+
+  updateSummaryStats();
+}
+
+function answerWrongRetry(qId, optKey) {
+  appState.retryAnswers[qId] = optKey;
+  renderWrongBank();
+  persistState();
+}
+
+function removeFromWrongBank(qId) {
+  appState.wrongBank = appState.wrongBank.filter(function (id) { return id !== qId; });
+  delete appState.retryAnswers[qId];
+  renderWrongBank();
+  persistState();
+}
+
+function clearWrongBank(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再點一次確認清空錯題`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `清空錯題紀錄`;
+  appState.wrongBank = [];
+  appState.retryAnswers = {};
+  renderWrongBank();
+  persistState();
+}
+
+// ==================== 8. EXPORT STUDY REPORT ====================
+
+function exportStudyReport() {
+  const totalAnswered = Object.keys(appState.quizAnswers).length;
+  let correctCount = 0;
+  const wrongDetails = [];
+  QUIZ_DATA.forEach(function (q) {
+    const ans = appState.quizAnswers[q.id];
+    if (ans === q.answer) {
+      correctCount += 1;
+    } else if (ans) {
+      wrongDetails.push(`- Q${q.id}（你的選擇：${ans}｜正解：${q.answer}）${q.stem.replace(/^Q\d+\.\s*/, ``)}`);
+    }
+  });
+
+  const lines = [
+    `七年級自然（生物）5-1 刺激與反應 ＆ 5-2 神經系統｜學習複習紀錄`,
+    `==========================================================`,
+    `講義已複習單元：${appState.reviewedCards.length} / 6`,
+    `22 題單選測驗進度：${totalAnswered} / 22 題（目前答對 ${correctCount} 題）`,
+    `錯題區待加強題數：${appState.wrongBank.length} 題`,
+    ``,
+    `待加強錯題清單（題號）：${appState.wrongBank.length > 0 ? appState.wrongBank.map(function (id) { return `Q${id}`; }).join(`, `) : `無`}`,
+    wrongDetails.length > 0 ? `\n本次測驗答錯題目：\n${wrongDetails.join(`\n`)}` : ``
+  ].join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: lines,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `七年級生物_5-1與5-2複習紀錄.txt`
+    });
+  } else {
+    const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = `七年級生物_5-1與5-2複習紀錄.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+}
+
+// ==================== 9. INITIALIZATION ====================
+
+async function initApp() {
+  captureOriginalCardBodies();
+  await loadState();
+
+  // Restore reviewed checkboxes
+  appState.reviewedCards.forEach(function (accId) {
+    const card = document.querySelector(`.acc-card[data-acc-id="${accId}"]`);
+    if (card) {
+      card.classList.add(`is-reviewed`);
+      const cb = card.querySelector('.review-toggle-label input[type="checkbox"]');
+      if (cb) cb.checked = true;
+    }
+  });
+
+  // Restore search & chapter filters
+  const searchInput = document.getElementById('note-search');
+  if (searchInput && appState.noteSearch) {
+    searchInput.value = appState.noteSearch;
+  }
+  setNoteChapter(appState.noteChapter || `all`);
+
+  // Restore Tab 1 interactive selections
+  selectPathway(appState.selectedPathway || `smile`);
+  selectBasinStep(appState.selectedBasinStep || `step1`);
+
+  // Restore Tab 3 & Tab 4
+  setQuizCategory(appState.quizCategory || `all`);
+  renderWrongBank();
+
+  // Restore Active Tab
+  switchTab(appState.activeTab || `pathways`);
+  updateSummaryStats();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

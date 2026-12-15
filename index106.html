@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>〈兒時記趣〉文言文字義與成語修辭互動複習</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base + Muji warm rice-white & low-saturation ink-green palette */
+      --background: #FAF8F2;
+      --surface-container-low: #F3EFE4;
+      --surface-container: #EAE4D6;
+      --surface-container-high: #E0D8C7;
+
+      /* Ink */
+      --on-surface: #1C1B18;
+      --on-surface-variant: #5E5A51;
+
+      /* Rules */
+      --outline: #1C1B18;
+      --outline-variant: #D5CEBF;
+
+      /* Accents: low-saturation ink-green + cinnabar seal */
+      --primary: #3A5241;
+      --on-primary: #FAF8F2;
+      --primary-container: #E3EAE3;
+      --on-primary-container: #243629;
+      --secondary: #4D6553;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --error-container: #F5E5E3;
+      --on-error: #FAF8F2;
+
+      /* Data series */
+      --data-1: #3A5241;
+      --data-2: #9E3B2B;
+      --data-3: #1C1B18;
+      --data-4: #8A6F48;
+      --data-context: #C7BFB0;
+
+      /* Fonts (Traditional Chinese first, paired with Kiln voices) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #3A5241;
+      --positive-container: #E3EAE3;
+      --warning: #8A6F48;
+      --warning-container: #F2EBD9;
+      --focus: #3A5241;
+
+      /* Type scale (tool form) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .masthead-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .masthead-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 65ch;
+    }
+    .masthead-aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      padding: 0.375rem 0.3125rem;
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.625rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .status-pill strong {
+      color: var(--primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-pill.is-alert strong {
+      color: var(--tertiary);
+    }
+
+    /* Top Horizontal Tab Bar */
+    .tab-nav-wrap {
+      margin-top: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .tab-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 600;
+    }
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.375rem;
+      height: 1.375rem;
+      padding: 0 0.375rem;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn[aria-selected="true"] .tab-badge {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .tab-badge.has-items {
+      background-color: var(--tertiary);
+      color: var(--on-error);
+    }
+
+    /* Tab Panels (strict separation) */
+    .tab-panel {
+      display: none;
+      padding-top: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .panel-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    /* Controls & Inputs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: flex;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem 0.5rem 2.375rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-danger {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--background);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .btn-danger.is-armed {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-height: 44px;
+      padding: 0.375rem 0.875rem;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .chip.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Accordion Cards (Tab 1) */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .accordion-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .accordion-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .accordion-chevron {
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+      display: flex;
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--rule-linen);
+      background-color: var(--background);
+    }
+    .accordion-body.is-open {
+      display: block;
+    }
+
+    .subhead-group {
+      margin-top: var(--space-lg);
+    }
+    .subhead-group:first-child {
+      margin-top: var(--space-md);
+    }
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-linen);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .guide-item {
+      padding: 0.75rem 0.875rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .guide-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .guide-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .guide-stem {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      flex: 1;
+    }
+    .guide-ans {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.9375rem;
+    }
+    .guide-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .target-char {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    mark.hl {
+      background-color: var(--warning-container);
+      color: var(--on-surface);
+      padding: 0 0.125rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Code Reference Legend in Section III */
+    .legend-box {
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+    }
+    .legend-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: 0.375rem var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .legend-entry {
+      display: flex;
+      gap: 0.375rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 1.25rem;
+    }
+
+    /* Sub-mode Switcher (Tab 2) */
+    .mode-switch {
+      display: inline-flex;
+      padding: 0.25rem;
+      background-color: var(--surface-container);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      gap: 0.25rem;
+    }
+    .mode-btn {
+      min-height: 40px;
+      padding: 0.375rem 1rem;
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Flashcards Grid (Tab 2) */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      min-height: 224px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard:hover {
+      background-color: var(--surface-container);
+    }
+    .flashcard.is-flipped {
+      background-color: var(--background);
+      border-color: var(--primary);
+      border-left: var(--rule-moss-left);
+    }
+    .flashcard.is-mastered {
+      border-left-color: var(--primary);
+    }
+    .fc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .fc-char-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.1875rem 0.5rem;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+    }
+    .fc-index {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .fc-body {
+      margin: var(--space-md) 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+    .fc-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .fc-sub-examples {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .fc-answer-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .fc-answer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-bottom: 0.25rem;
+    }
+    .meta-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.125rem 0.4375rem;
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+    .fc-answer-detail {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .fc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .fc-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .mastery-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-height: 44px;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .mastery-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .mastery-btn.is-done {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Quiz Card (Tab 2 Quiz & Tab 3) */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      max-width: 780px;
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .quiz-cat-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-stem {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+    }
+    .option-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 48px;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct .option-letter {
+      background-color: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .explanation-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+      background-color: var(--background);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .explanation-box.is-wrong {
+      border-left-color: var(--error);
+    }
+    .explanation-status {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .explanation-status.ok { color: var(--positive); }
+    .explanation-status.bad { color: var(--error); }
+
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      padding: var(--space-xl) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+    }
+    .summary-score {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    /* Mistakes Tab (Tab 4) */
+    .empty-state {
+      padding: var(--space-2xl) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state svg {
+      color: var(--primary);
+    }
+    .empty-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .empty-desc {
+      max-width: 50ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .mistake-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mistake-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .mistake-card.is-cleared {
+      border-left-color: var(--positive);
+    }
+    .mistake-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .mistake-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .miss-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+      padding: 0.125rem 0.4375rem;
+      border-radius: var(--rounded);
+    }
+
+    .footer-note {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 768px) {
+      .tab-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .masthead-aside {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        padding: 0.25rem 0.5rem;
+      }
+      .tab-list {
+        grid-template-columns: 1fr;
+      }
+      .tab-btn {
+        justify-content: flex-start;
+      }
+      .quiz-card, .mistake-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span>七年級國文 L7｜〈兒時記趣〉進階重點練習卷</span>
+        </div>
+        <h1 class="masthead-title">文言文字義與成語修辭互動複習</h1>
+        <p class="masthead-subtitle">標準答案講義查閱、一詞多義翻牌訓練、國字注音與「然」字成語即時測驗、錯題自動收錄重練</p>
+        <div class="status-strip">
+          <span class="status-pill">全卷收錄 <strong id="stat-total-guide">82</strong> 條重點</span>
+          <span class="status-pill">多義記憶卡已熟記 <strong id="stat-mastered">0</strong> / 24</span>
+          <span class="status-pill" id="stat-mistakes-pill">待重練錯題 <strong id="stat-mistakes">0</strong> 題</span>
+          <span class="status-pill" id="stat-sync">學習進度就緒</span>
+        </div>
+      </div>
+      <div class="masthead-aside">
+        <div class="seal-stamp" aria-hidden="true">兒時記趣</div>
+      </div>
+    </header>
+
+    <!-- Top Horizontal Tabs -->
+    <nav class="tab-nav-wrap" aria-label="複習功能分頁">
+      <div class="tab-list" role="tablist">
+        <button class="tab-btn" id="tab-guide" role="tab" aria-selected="true" aria-controls="panel-guide" onclick="switchTab('guide')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span>全卷標準答案講義</span>
+        </button>
+
+        <button class="tab-btn" id="tab-polysemy" role="tab" aria-selected="false" aria-controls="panel-polysemy" onclick="switchTab('polysemy')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="14" height="14" rx="1"/>
+            <path d="M7 3h13v13"/>
+          </svg>
+          <span>一詞多義專題訓練</span>
+          <span class="tab-badge" id="badge-polysemy">24</span>
+        </button>
+
+        <button class="tab-btn" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>然字成語與國字注音測驗</span>
+          <span class="tab-badge" id="badge-quiz">30</span>
+        </button>
+
+        <button class="tab-btn" id="tab-mistakes" role="tab" aria-selected="false" aria-controls="panel-mistakes" onclick="switchTab('mistakes')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>錯題重練區</span>
+          <span class="tab-badge" id="badge-mistakes">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- TAB 1: 全卷標準答案講義 -->
+      <section class="tab-panel is-active" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">全卷標準答案講義</h2>
+            <p class="panel-desc">完整收錄練習卷五大單元標準答案與解析，可利用關鍵字即時搜尋或展開手風琴卡片核對訂正。</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="toggleAllAccordions(true)">全部展開</button>
+            <button class="btn" type="button" onclick="toggleAllAccordions(false)">全部收合</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="field-group">
+            <label class="field-label" for="guide-search-input">關鍵字即時搜尋（支援國字、注音如 ㄐㄧㄤˋ、詞義、成語或例句）</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.3-4.3"/>
+                </svg>
+              </span>
+              <input class="text-input" id="guide-search-input" type="search" placeholder="例如：強、ㄐㄧㄤˋ、蓋、潸然、拔山倒樹" oninput="onGuideSearchInput(this.value)">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="guide-clear-btn" type="button" onclick="clearGuideSearch()" disabled>清除搜尋</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="guide-filter-chips" aria-label="講義分區篩選">
+          <button class="chip is-active" type="button" data-sec="all" onclick="setGuideSectionFilter('all')">全部分區</button>
+          <button class="chip" type="button" data-sec="sec1" onclick="setGuideSectionFilter('sec1')">一、國字注音（10）</button>
+          <button class="chip" type="button" data-sec="sec2" onclick="setGuideSectionFilter('sec2')">二、字形字音（24）</button>
+          <button class="chip" type="button" data-sec="sec3" onclick="setGuideSectionFilter('sec3')">三、然字成語（20）</button>
+          <button class="chip" type="button" data-sec="sec4" onclick="setGuideSectionFilter('sec4')">四、一詞多義（20）</button>
+          <button class="chip" type="button" data-sec="sec5" onclick="setGuideSectionFilter('sec5')">五、修辭與成語（8）</button>
+        </div>
+
+        <p id="guide-search-meta" class="panel-desc" style="margin-bottom: var(--space-md);">顯示全卷 82 筆標準答案與解析</p>
+
+        <div class="accordion-stack" id="guide-accordion-container"></div>
+      </section>
+
+      <!-- TAB 2: 一詞多義專題訓練 -->
+      <section class="tab-panel" id="panel-polysemy" role="tabpanel" aria-labelledby="tab-polysemy">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">一詞多義專題訓練</h2>
+            <p class="panel-desc">精選〈兒時記趣〉與練習卷「之、為、強、蓋、以、於」24 組易混淆字義，支援翻牌記憶與單選測驗。</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="訓練模式切換">
+            <button class="mode-btn is-active" id="poly-mode-cards-btn" type="button" onclick="setPolyMode('cards')">點擊翻牌記憶卡（24 組）</button>
+            <button class="mode-btn" id="poly-mode-quiz-btn" type="button" onclick="setPolyMode('quiz')">單選實戰測驗</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Flip Cards -->
+        <div id="poly-cards-view">
+          <div class="chip-row" id="poly-filter-chips">
+            <button class="chip is-active" type="button" data-char="all" onclick="setPolyCharFilter('all')">全部（24）</button>
+            <button class="chip" type="button" data-char="之" onclick="setPolyCharFilter('之')">之（5）</button>
+            <button class="chip" type="button" data-char="為" onclick="setPolyCharFilter('為')">為（5）</button>
+            <button class="chip" type="button" data-char="強" onclick="setPolyCharFilter('強')">強（4）</button>
+            <button class="chip" type="button" data-char="蓋" onclick="setPolyCharFilter('蓋')">蓋（3）</button>
+            <button class="chip" type="button" data-char="以" onclick="setPolyCharFilter('以')">以（4）</button>
+            <button class="chip" type="button" data-char="於" onclick="setPolyCharFilter('於')">於（3）</button>
+            <button class="chip" type="button" data-char="unmastered" onclick="setPolyCharFilter('unmastered')">僅看未熟記</button>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button class="btn" type="button" onclick="flipAllVisibleCards(true)">全部翻開看解析</button>
+            <button class="btn" type="button" onclick="flipAllVisibleCards(false)">全部蓋回題面</button>
+            <button class="btn" id="poly-reset-mastery-btn" type="button" onclick="resetMastery(this)">重置熟記紀錄</button>
+          </div>
+
+          <div class="flashcard-grid" id="poly-flashcard-grid"></div>
+        </div>
+
+        <!-- Mode B: Polysemy Single-Choice Quiz -->
+        <div id="poly-quiz-view" style="display: none;">
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button class="btn btn-primary" type="button" onclick="startPolyQuiz(true)">重新洗牌出題</button>
+            <span class="status-pill">範圍：之、為、強、蓋、以、於（共 <strong id="poly-quiz-total-pill">24</strong> 題）</span>
+          </div>
+          <div class="quiz-layout" id="poly-quiz-container"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 然字成語與國字注音測驗 -->
+      <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">然字成語與國字注音測驗</h2>
+            <p class="panel-desc">針對「項為之強（ㄐㄧㄤˋ）」等 10 題國字注音與 20 個「然」字成語設計四選一單選題，作答後即時顯示標準詳解。</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" onclick="restartMainQuiz()">重新洗牌出題</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="main-quiz-mode-chips">
+          <button class="chip is-active" type="button" data-qmode="all" onclick="setMainQuizMode('all')">綜合全卷測驗（30 題）</button>
+          <button class="chip" type="button" data-qmode="phonetics" onclick="setMainQuizMode('phonetics')">國字注音重點（10 題・含項為之強）</button>
+          <button class="chip" type="button" data-qmode="ran_idioms" onclick="setMainQuizMode('ran_idioms')">「然」字成語專攻（20 題）</button>
+        </div>
+
+        <div class="quiz-layout" id="main-quiz-container"></div>
+      </section>
+
+      <!-- TAB 4: 錯題重練區 -->
+      <section class="tab-panel" id="panel-mistakes" role="tabpanel" aria-labelledby="tab-mistakes">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">錯題重練區</h2>
+            <p class="panel-desc">測驗中答錯的題目會自動收錄於此，可反覆作答檢視解析，答對後可手動移出錯題本。</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="export-mistakes-btn" type="button" onclick="exportMistakesTxt()">匯出錯題筆記 (.txt)</button>
+            <button class="btn btn-danger" id="clear-mistakes-btn" type="button" onclick="clearAllMistakes(this)">清空錯題紀錄</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="mistakes-filter-chips">
+          <button class="chip is-active" type="button" data-mcat="all" onclick="setMistakeFilter('all')">全部錯題</button>
+          <button class="chip" type="button" data-mcat="一詞多義" onclick="setMistakeFilter('一詞多義')">一詞多義</button>
+          <button class="chip" type="button" data-mcat="國字注音" onclick="setMistakeFilter('國字注音')">國字注音</button>
+          <button class="chip" type="button" data-mcat="然字成語" onclick="setMistakeFilter('然字成語')">然字成語</button>
+        </div>
+
+        <div id="mistakes-container"></div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>資料來源：七年級國文 L7〈兒時記趣〉進階重點練習卷 完整標準答案與解析（嚴格依原卷編製）</span>
+      <span>進度與錯題本透過系統狀態 API 同步儲存</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       SOURCE DATA — Strictly derived from L7〈兒時記趣〉進階重點練習卷
+       ========================================================================= */
+
+    var GUIDE_SECTIONS = [
+      {
+        id: `sec1`,
+        title: `【一、國字注音】`,
+        badge: `10 題`,
+        groups: [
+          {
+            subhead: `課文重點國字與注音（1～10 題）`,
+            items: [
+              { num: `01`, stem: `童「稚」`, ans: `ㄓˋ`, note: `孩童` },
+              { num: `02`, stem: `私「擬」`, ans: `ㄋㄧˇ`, note: `私自比擬` },
+              { num: `03`, stem: `鶴「唳」雲端`, ans: `ㄌㄧˋ`, note: `鳥類高聲鳴叫` },
+              { num: `04`, stem: `土「礫」`, ans: `ㄌㄧˋ`, note: `小石頭` },
+              { num: `05`, stem: `凹者為「壑」`, ans: `ㄏㄨㄛˋ`, note: `山谷` },
+              { num: `06`, stem: `「癩」蝦蟆`, ans: `ㄌㄞˋ`, note: `皮膚生瘡的蟾蜍` },
+              { num: `07`, stem: `「呀」然`, ans: `ㄒㄧㄚ`, note: `吃驚的樣子` },
+              { num: `08`, stem: `項為之「強」`, ans: `ㄐㄧㄤˋ`, note: `通「僵」，僵硬；注意不讀 ㄑㄧㄤˊ` },
+              { num: `09`, stem: `「龐」然`, ans: `ㄆㄤˊ`, note: `巨大的樣子` },
+              { num: `10`, stem: `「藐」小`, ans: `ㄇㄧㄠˇ`, note: `細小` }
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec2`,
+        title: `【二、字形字音辨析】`,
+        badge: `24 題`,
+        groups: [
+          {
+            subhead: `（一）同音異字（1～10 題）`,
+            items: [
+              { num: `01`, stem: `容「ㄇㄠˋ」`, ans: `貌`, note: `同音異字辨析` },
+              { num: `02`, stem: `鶴「ㄌㄧˋ」雲端`, ans: `唳`, note: `同音異字辨析` },
+              { num: `03`, stem: `暴「ㄌㄧˋ」之氣`, ans: `戾`, note: `同音異字辨析` },
+              { num: `04`, stem: `眼「ㄌㄧˋ」`, ans: `力`, note: `同音異字辨析` },
+              { num: `05`, stem: `土「ㄌㄧˋ」`, ans: `礫`, note: `同音異字辨析` },
+              { num: `06`, stem: `閃「ㄕㄨㄛˋ」`, ans: `爍`, note: `同音異字辨析` },
+              { num: `07`, stem: `眾口「ㄕㄨㄛˋ」金`, ans: `鑠`, note: `同音異字辨析` },
+              { num: `08`, stem: `「ㄑㄩ」之別院`, ans: `驅`, note: `同音異字辨析` },
+              { num: `09`, stem: `身「ㄑㄩ」`, ans: `軀`, note: `同音異字辨析` },
+              { num: `10`, stem: `山路崎「ㄑㄩ」`, ans: `嶇`, note: `同音異字辨析` }
+            ]
+          },
+          {
+            subhead: `（二）「為」字多音多義（11～17 題）`,
+            items: [
+              { num: `11`, stem: `項「為」之強`, ans: `音 ㄨㄟˋ`, note: `因為（介詞）` },
+              { num: `12`, stem: `十寸「為」一尺`, ans: `音 ㄨㄟˊ`, note: `是、算作（動詞）` },
+              { num: `13`, stem: `盡「為」所吞`, ans: `音 ㄨㄟˊ`, note: `被（介詞，表被動）` },
+              { num: `14`, stem: `「為」正義而戰`, ans: `音 ㄨㄟˋ`, note: `為了、替（介詞）` },
+              { num: `15`, stem: `「為」大家謀幸福`, ans: `音 ㄨㄟˋ`, note: `替、給（介詞）` },
+              { num: `16`, stem: `「為」之怡然稱快`, ans: `音 ㄨㄟˋ`, note: `因為（介詞）` },
+              { num: `17`, stem: `以叢草「為」林`, ans: `音 ㄨㄟˊ`, note: `當作（動詞）` }
+            ]
+          },
+          {
+            subhead: `（三）「強」字多音多義（18～21 題）`,
+            items: [
+              { num: `18`, stem: `項為之「強」`, ans: `音 ㄐㄧㄤˋ`, note: `通「僵」，僵硬` },
+              { num: `19`, stem: `「強」壯`, ans: `音 ㄑㄧㄤˊ`, note: `健壯、有力` },
+              { num: `20`, stem: `「強」迫`, ans: `音 ㄑㄧㄤˇ`, note: `硬要、逼迫` },
+              { num: `21`, stem: `倔「強」`, ans: `音 ㄐㄧㄤˋ`, note: `性情剛烈不屈` }
+            ]
+          },
+          {
+            subhead: `（四）「為」字詞義延伸（22～24 題）`,
+            items: [
+              { num: `22`, stem: `以蟲蟻「為」獸`, ans: `音 ㄨㄟˊ`, note: `當作（動詞）` },
+              { num: `23`, stem: `以土礫凸者「為」丘`, ans: `音 ㄨㄟˊ`, note: `當作（動詞）` },
+              { num: `24`, stem: `「為」了考第一名`, ans: `音 ㄨㄟˋ`, note: `目的在於（介詞）` }
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec3`,
+        title: `【三、「然」字成語詞義配合題】`,
+        badge: `20 題`,
+        legend: [
+          { code: `A`, text: `無所知的樣子` },
+          { code: `B`, text: `發怒衝動的樣子` },
+          { code: `C`, text: `整齊、有條理的樣子` },
+          { code: `D`, text: `心動的樣子` },
+          { code: `E`, text: `開闊的樣子` },
+          { code: `F`, text: `乏味、落寞` },
+          { code: `G`, text: `閒適自得的樣子` },
+          { code: `H`, text: `有文采的樣子` },
+          { code: `I`, text: `嚴謹恭敬的樣子` },
+          { code: `K`, text: `突然` },
+          { code: `L`, text: `自然而然` },
+          { code: `M`, text: `完全、全然` },
+          { code: `N`, text: `不關心、不相關或無知覺` },
+          { code: `O`, text: `明顯的樣子` },
+          { code: `P`, text: `孤獨的樣子` },
+          { code: `Q`, text: `差異很大的樣子` },
+          { code: `R`, text: `光明的樣子／光彩的樣子` },
+          { code: `S`, text: `嘆息、嘆氣的樣子` }
+        ],
+        groups: [
+          {
+            subhead: `題目與標準答案對照（1～20 題）`,
+            items: [
+              { num: `01`, stem: `勃然大怒`, ans: `代號 B`, note: `發怒衝動的樣子` },
+              { num: `02`, stem: `豁然開朗`, ans: `代號 E`, note: `開闊的樣子` },
+              { num: `03`, stem: `斐然成章`, ans: `代號 H`, note: `有文采的樣子` },
+              { num: `04`, stem: `溘然長逝`, ans: `代號 K`, note: `突然；形容突然去世` },
+              { num: `05`, stem: `漠然不顧`, ans: `代號 N`, note: `不關心、不相關或無知覺` },
+              { num: `06`, stem: `怦然心動`, ans: `代號 D`, note: `心動的樣子` },
+              { num: `07`, stem: `茫然不解`, ans: `代號 A`, note: `無所知的樣子` },
+              { num: `08`, stem: `喟然而嘆`, ans: `代號 S`, note: `嘆息、嘆氣的樣子` },
+              { num: `09`, stem: `煥然一新`, ans: `代號 R`, note: `光明的樣子／光彩的樣子` },
+              { num: `10`, stem: `渾然忘我`, ans: `代號 M`, note: `完全、全然` },
+              { num: `11`, stem: `油然而生`, ans: `代號 L`, note: `自然而然` },
+              { num: `12`, stem: `潸然欲泣`, ans: `S 或 落淚貌`, note: `註：若依本表限定代號，對應哀傷嘆息之情或需特別記憶「潸然」為流淚的樣子` },
+              { num: `13`, stem: `悵然若失`, ans: `代號 F`, note: `乏味、落寞；形容失意惆悵` },
+              { num: `14`, stem: `索然無味`, ans: `代號 F`, note: `乏味、落寞` },
+              { num: `15`, stem: `井然有序`, ans: `代號 C`, note: `整齊、有條理的樣子` },
+              { num: `16`, stem: `孑然一身`, ans: `代號 P`, note: `孤獨的樣子` },
+              { num: `17`, stem: `迥然不同`, ans: `代號 Q`, note: `差異很大的樣子` },
+              { num: `18`, stem: `昭然若揭`, ans: `代號 O`, note: `明顯的樣子` },
+              { num: `19`, stem: `肅然起敬`, ans: `代號 I`, note: `嚴謹恭敬的樣子` },
+              { num: `20`, stem: `悠然自得`, ans: `代號 G`, note: `閒適自得的樣子` }
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec4`,
+        title: `【四、一詞多義辨析（之、蓋、以、於）】`,
+        badge: `20 題`,
+        groups: [
+          {
+            subhead: `（一）「之」字辨析（1～8 題）`,
+            items: [
+              { num: `01`, stem: `物外「之」趣`, ans: `的（助詞）`, note: `助詞，表所屬` },
+              { num: `02`, stem: `心「之」所向`, ans: `助詞，無義`, note: `語氣助詞，無實義` },
+              { num: `03`, stem: `昂首觀「之」`, ans: `代詞`, note: `指「蚊子」` },
+              { num: `04`, stem: `項為「之」強`, ans: `代詞`, note: `指「抬頭看蚊子這件事」` },
+              { num: `05`, stem: `觀「之」興正濃`, ans: `代詞`, note: `指「二蟲鬥草間這件事」` },
+              { num: `06`, stem: `驅「之」別院`, ans: `代詞`, note: `指「癩蝦蟆」` },
+              { num: `07`, stem: `黃鶴樓送孟浩然「之」廣陵`, ans: `動詞`, note: `往、去、到` },
+              { num: `08`, stem: `使「之」沖煙飛鳴`, ans: `代詞`, note: `指「蚊子」` }
+            ]
+          },
+          {
+            subhead: `（二）「蓋」字辨析（9～11 題）`,
+            items: [
+              { num: `09`, stem: `「蓋」一癩蝦蟆也`, ans: `原來是`, note: `副詞，表推斷` },
+              { num: `10`, stem: `「蓋」被子`, ans: `遮蔽、覆蓋`, note: `動詞` },
+              { num: `11`, stem: `鍋「蓋」`, ans: `器物上部有遮蔽作用的東西`, note: `名詞` }
+            ]
+          },
+          {
+            subhead: `（三）「以」字辨析（12～15 題）`,
+            items: [
+              { num: `12`, stem: `徐噴「以」煙`, ans: `用（介詞）`, note: `介詞，用` },
+              { num: `13`, stem: `「以」叢草為林`, ans: `把（介詞）`, note: `介詞，把` },
+              { num: `14`, stem: `予「以」清除`, ans: `助詞，無義`, note: `表動作的施行` },
+              { num: `15`, stem: `不知所「以」`, ans: `原因、緣故`, note: `名詞` }
+            ]
+          },
+          {
+            subhead: `（四）「於」字辨析（16～20 題）`,
+            items: [
+              { num: `16`, stem: `留蚊「於」素帳中`, ans: `在（介詞）`, note: `介詞，在` },
+              { num: `17`, stem: `取之「於」民`, ans: `向、從（介詞）`, note: `介詞，向、從` },
+              { num: `18`, stem: `己所不欲勿施「於」人`, ans: `給、對（介詞）`, note: `介詞，給、對` },
+              { num: `19`, stem: `「於」事無補`, ans: `對、對於（介詞）`, note: `介詞，對、對於` },
+              { num: `20`, stem: `又常「於」土牆凹凸處`, ans: `在（介詞）`, note: `介詞，在` }
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec5`,
+        title: `【五、修辭與成語重點】`,
+        badge: `8 條`,
+        groups: [
+          {
+            subhead: `（一）誇飾修辭（課文經典例句）`,
+            items: [
+              { num: `01`, stem: `夏蚊成雷`, ans: `誇飾修辭`, note: `將蚊子嗡嗡聲誇大成雷鳴` },
+              { num: `02`, stem: `鶴唳雲端`, ans: `誇飾修辭`, note: `將蚊飛帳中比擬並誇大為白鶴鳴於雲端` },
+              { num: `03`, stem: `龐然大物`, ans: `誇飾修辭`, note: `將癩蝦蟆誇大為巨獸` },
+              { num: `04`, stem: `忽有龐然大物，「拔山倒樹」而來`, ans: `誇飾修辭`, note: `將癩蝦蟆撞倒小草與土塊誇大為拉動山、推倒樹` }
+            ]
+          },
+          {
+            subhead: `（二）四大成語釋義`,
+            items: [
+              { num: `01`, stem: `風聲鶴唳`, ans: `成語釋義`, note: `形容人在驚慌疑懼時，一有風吹草動就以為追兵來了，極度驚恐的樣子。` },
+              { num: `02`, stem: `青雲直上`, ans: `成語釋義`, note: `比喻人仕途順利，官位迅速升遷。` },
+              { num: `03`, stem: `驚恐萬分`, ans: `成語釋義`, note: `形容非常驚慌害怕。` },
+              { num: `04`, stem: `生意盎然`, ans: `成語釋義`, note: `形容生命力非常旺盛、充滿生機的樣子（注意：此處「生意」指生機、生命力，非做買賣）。` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* 24 組「之、為、強、蓋、以、於」易混淆字義翻牌記憶卡 */
+    var POLYSEMY_CARDS = [
+      /* 之 (5) */
+      {
+        id: `poly-c1`, char: `之`, sentence: `物外「之」趣 ／ 心「之」所向`,
+        sub: `助詞類對比`,
+        pos: `助詞`, reading: `—`, meaning: `「的」／助詞，無義`,
+        detail: `1. 物外「之」趣：的（助詞）。\n2. 心「之」所向：助詞，無義。`
+      },
+      {
+        id: `poly-c2`, char: `之`, sentence: `昂首觀「之」 ／ 使「之」沖煙飛鳴`,
+        sub: `課文代詞指代（同指一物）`,
+        pos: `代詞`, reading: `—`, meaning: `指「蚊子」`,
+        detail: `「昂首觀之」與「使之沖煙飛鳴」中的「之」，皆為代詞，指「蚊子」。`
+      },
+      {
+        id: `poly-c3`, char: `之`, sentence: `驅「之」別院`,
+        sub: `課文代詞指代`,
+        pos: `代詞`, reading: `—`, meaning: `指「癩蝦蟆」`,
+        detail: `驅「之」別院：代詞，指「癩蝦蟆」。`
+      },
+      {
+        id: `poly-c4`, char: `之`, sentence: `項為「之」強 ／ 觀「之」興正濃`,
+        sub: `課文代詞指代（指稱事件）`,
+        pos: `代詞`, reading: `—`, meaning: `指前文發生的事情`,
+        detail: `1. 項為「之」強：代詞，指「抬頭看蚊子這件事」。\n2. 觀「之」興正濃：代詞，指「二蟲鬥草間這件事」。`
+      },
+      {
+        id: `poly-c5`, char: `之`, sentence: `黃鶴樓送孟浩然「之」廣陵`,
+        sub: `動詞用法（非代詞或助詞）`,
+        pos: `動詞`, reading: `—`, meaning: `往、去、到`,
+        detail: `黃鶴樓送孟浩然「之」廣陵：動詞，往、去、到。`
+      },
+
+      /* 為 (5) */
+      {
+        id: `poly-c6`, char: `為`, sentence: `項「為」之強 ／ 「為」之怡然稱快`,
+        sub: `表示原因`,
+        pos: `介詞`, reading: `音 ㄨㄟˋ`, meaning: `因為`,
+        detail: `項「為」之強、「為」之怡然稱快：皆讀 ㄨㄟˋ，詞性為介詞，義為「因為」。`
+      },
+      {
+        id: `poly-c7`, char: `為`, sentence: `「為」正義而戰 ／ 「為」大家謀幸福 ／ 「為」了考第一名`,
+        sub: `表示對象或目的`,
+        pos: `介詞`, reading: `音 ㄨㄟˋ`, meaning: `為了、替、給、目的在於`,
+        detail: `1. 「為」正義而戰：音 ㄨㄟˋ，為了、替（介詞）。\n2. 「為」大家謀幸福：音 ㄨㄟˋ，替、給（介詞）。\n3. 「為」了考第一名：音 ㄨㄟˋ，目的在於（介詞）。`
+      },
+      {
+        id: `poly-c8`, char: `為`, sentence: `十寸「為」一尺`,
+        sub: `換算判斷`,
+        pos: `動詞`, reading: `音 ㄨㄟˊ`, meaning: `是、算作`,
+        detail: `十寸「為」一尺：音 ㄨㄟˊ，是、算作（動詞）。`
+      },
+      {
+        id: `poly-c9`, char: `為`, sentence: `盡「為」所吞`,
+        sub: `表被動句式`,
+        pos: `介詞`, reading: `音 ㄨㄟˊ`, meaning: `被（表被動）`,
+        detail: `盡「為」所吞：音 ㄨㄟˊ，被（介詞，表被動）。`
+      },
+      {
+        id: `poly-c10`, char: `為`, sentence: `以叢草「為」林`,
+        sub: `延伸同義：以蟲蟻「為」獸／以土礫凸者「為」丘`,
+        pos: `動詞`, reading: `音 ㄨㄟˊ`, meaning: `當作`,
+        detail: `以叢草「為」林、以蟲蟻「為」獸、以土礫凸者「為」丘：皆音 ㄨㄟˊ，當作（動詞）。`
+      },
+
+      /* 強 (4) */
+      {
+        id: `poly-c11`, char: `強`, sentence: `項為之「強」`,
+        sub: `課文通假字（極易誤讀）`,
+        pos: `通假字`, reading: `音 ㄐㄧㄤˋ`, meaning: `通「僵」，僵硬`,
+        detail: `項為之「強」：音 ㄐㄧㄤˋ，通「僵」，僵硬；注意不讀 ㄑㄧㄤˊ。`
+      },
+      {
+        id: `poly-c12`, char: `強`, sentence: `「強」壯`,
+        sub: `常見詞彙讀音`,
+        pos: `形容詞`, reading: `音 ㄑㄧㄤˊ`, meaning: `健壯、有力`,
+        detail: `「強」壯：音 ㄑㄧㄤˊ，健壯、有力。`
+      },
+      {
+        id: `poly-c13`, char: `強`, sentence: `「強」迫`,
+        sub: `常見詞彙讀音`,
+        pos: `動詞`, reading: `音 ㄑㄧㄤˇ`, meaning: `硬要、逼迫`,
+        detail: `「強」迫：音 ㄑㄧㄤˇ，硬要、逼迫。`
+      },
+      {
+        id: `poly-c14`, char: `強`, sentence: `倔「強」`,
+        sub: `同音字義比較`,
+        pos: `形容詞`, reading: `音 ㄐㄧㄤˋ`, meaning: `性情剛烈不屈`,
+        detail: `倔「強」：音 ㄐㄧㄤˋ，性情剛烈不屈。`
+      },
+
+      /* 蓋 (3) */
+      {
+        id: `poly-c15`, char: `蓋`, sentence: `「蓋」一癩蝦蟆也`,
+        sub: `課文推斷語氣`,
+        pos: `副詞`, reading: `—`, meaning: `原來是（表推斷）`,
+        detail: `「蓋」一癩蝦蟆也：原來是（副詞，表推斷）。`
+      },
+      {
+        id: `poly-c16`, char: `蓋`, sentence: `「蓋」被子`,
+        sub: `動作義`,
+        pos: `動詞`, reading: `—`, meaning: `遮蔽、覆蓋`,
+        detail: `「蓋」被子：遮蔽、覆蓋（動詞）。`
+      },
+      {
+        id: `poly-c17`, char: `蓋`, sentence: `鍋「蓋」`,
+        sub: `器物名稱`,
+        pos: `名詞`, reading: `—`, meaning: `器物上部有遮蔽作用的東西`,
+        detail: `鍋「蓋」：器物上部有遮蔽作用的東西（名詞）。`
+      },
+
+      /* 以 (4) */
+      {
+        id: `poly-c18`, char: `以`, sentence: `徐噴「以」煙`,
+        sub: `課文工具介詞`,
+        pos: `介詞`, reading: `—`, meaning: `用`,
+        detail: `徐噴「以」煙：介詞，用。`
+      },
+      {
+        id: `poly-c19`, char: `以`, sentence: `「以」叢草為林`,
+        sub: `課文處置介詞`,
+        pos: `介詞`, reading: `—`, meaning: `把`,
+        detail: `「以」叢草為林：介詞，把。`
+      },
+      {
+        id: `poly-c20`, char: `以`, sentence: `予「以」清除`,
+        sub: `虛詞用法`,
+        pos: `助詞`, reading: `—`, meaning: `無義（表動作的施行）`,
+        detail: `予「以」清除：助詞，無義（表動作的施行）。`
+      },
+      {
+        id: `poly-c21`, char: `以`, sentence: `不知所「以」`,
+        sub: `名詞用法`,
+        pos: `名詞`, reading: `—`, meaning: `原因、緣故`,
+        detail: `不知所「以」：原因、緣故（名詞）。`
+      },
+
+      /* 於 (3) */
+      {
+        id: `poly-c22`, char: `於`, sentence: `留蚊「於」素帳中 ／ 又常「於」土牆凹凸處`,
+        sub: `表示處所`,
+        pos: `介詞`, reading: `—`, meaning: `在`,
+        detail: `「留蚊於素帳中」與「又常於土牆凹凸處」中的「於」，皆為介詞，義為「在」。`
+      },
+      {
+        id: `poly-c23`, char: `於`, sentence: `取之「於」民`,
+        sub: `表示來源`,
+        pos: `介詞`, reading: `—`, meaning: `向、從`,
+        detail: `取之「於」民：向、從（介詞）。`
+      },
+      {
+        id: `poly-c24`, char: `於`, sentence: `己所不欲勿施「於」人 ／ 「於」事無補`,
+        sub: `表示對象`,
+        pos: `介詞`, reading: `—`, meaning: `給、對 ／ 對、對於`,
+        detail: `1. 己所不欲勿施「於」人：給、對（介詞）。\n2. 「於」事無補：對、對於（介詞）。`
+      }
+    ];
+
+    /* 題庫：一詞多義單選題（24 題，涵蓋之、為、強、蓋、以、於，全部來自來源資料） */
+    var POLY_QUIZ_BANK = [
+      {
+        id: `pq-1`, category: `一詞多義`,
+        stem: `下列文句中，物外「之」趣的「之」字字義與詞性為何？`,
+        options: [`的（助詞）`, `助詞，無義`, `代詞，指「蚊子」`, `動詞，往、去、到`],
+        answer: 0,
+        explanation: `物外「之」趣：的（助詞）。`
+      },
+      {
+        id: `pq-2`, category: `一詞多義`,
+        stem: `心「之」所向的「之」字，其用法為何？`,
+        options: [`助詞，無義`, `的（助詞）`, `動詞，往、去、到`, `代詞，指「癩蝦蟆」`],
+        answer: 0,
+        explanation: `心「之」所向：助詞，無義。`
+      },
+      {
+        id: `pq-3`, category: `一詞多義`,
+        stem: `昂首觀「之」與使「之」沖煙飛鳴中的「之」，共同指代什麼？`,
+        options: [`蚊子`, `癩蝦蟆`, `抬頭看蚊子這件事`, `二蟲鬥草間這件事`],
+        answer: 0,
+        explanation: `昂首觀「之」與使「之」沖煙飛鳴中的「之」，皆為代詞，指「蚊子」。`
+      },
+      {
+        id: `pq-4`, category: `一詞多義`,
+        stem: `項為「之」強的「之」字指代何者？`,
+        options: [`抬頭看蚊子這件事`, `二蟲鬥草間這件事`, `蚊子`, `癩蝦蟆`],
+        answer: 0,
+        explanation: `項為「之」強：代詞，指「抬頭看蚊子這件事」。`
+      },
+      {
+        id: `pq-5`, category: `一詞多義`,
+        stem: `觀「之」興正濃的「之」字指代何者？`,
+        options: [`二蟲鬥草間這件事`, `抬頭看蚊子這件事`, `癩蝦蟆`, `蚊子`],
+        answer: 0,
+        explanation: `觀「之」興正濃：代詞，指「二蟲鬥草間這件事」。`
+      },
+      {
+        id: `pq-6`, category: `一詞多義`,
+        stem: `驅「之」別院的「之」字指代何者？`,
+        options: [`癩蝦蟆`, `蚊子`, `二蟲鬥草間這件事`, `抬頭看蚊子這件事`],
+        answer: 0,
+        explanation: `驅「之」別院：代詞，指「癩蝦蟆」。`
+      },
+      {
+        id: `pq-7`, category: `一詞多義`,
+        stem: `黃鶴樓送孟浩然「之」廣陵的「之」字字義為何？`,
+        options: [`動詞，往、去、到`, `的（助詞）`, `助詞，無義`, `代詞，指「蚊子」`],
+        answer: 0,
+        explanation: `黃鶴樓送孟浩然「之」廣陵：動詞，往、去、到。`
+      },
+      {
+        id: `pq-8`, category: `一詞多義`,
+        stem: `項「為」之強與「為」之怡然稱快中的「為」字，讀音與詞義為何？`,
+        options: [`音 ㄨㄟˋ，因為（介詞）`, `音 ㄨㄟˊ，是、算作（動詞）`, `音 ㄨㄟˊ，被（介詞，表被動）`, `音 ㄨㄟˊ，當作（動詞）`],
+        answer: 0,
+        explanation: `項「為」之強、「為」之怡然稱快：皆音 ㄨㄟˋ，因為（介詞）。`
+      },
+      {
+        id: `pq-9`, category: `一詞多義`,
+        stem: `十寸「為」一尺的「為」字，讀音與詞義為何？`,
+        options: [`音 ㄨㄟˊ，是、算作（動詞）`, `音 ㄨㄟˋ，因為（介詞）`, `音 ㄨㄟˊ，被（介詞，表被動）`, `音 ㄨㄟˋ，為了、替（介詞）`],
+        answer: 0,
+        explanation: `十寸「為」一尺：音 ㄨㄟˊ，是、算作（動詞）。`
+      },
+      {
+        id: `pq-10`, category: `一詞多義`,
+        stem: `盡「為」所吞的「為」字，讀音與詞義為何？`,
+        options: [`音 ㄨㄟˊ，被（介詞，表被動）`, `音 ㄨㄟˊ，當作（動詞）`, `音 ㄨㄟˋ，因為（介詞）`, `音 ㄨㄟˋ，目的在於（介詞）`],
+        answer: 0,
+        explanation: `盡「為」所吞：音 ㄨㄟˊ，被（介詞，表被動）。`
+      },
+      {
+        id: `pq-11`, category: `一詞多義`,
+        stem: `「為」正義而戰與「為」大家謀幸福的「為」字，讀音與詞義為何？`,
+        options: [`音 ㄨㄟˋ，為了、替／替、給（介詞）`, `音 ㄨㄟˊ，是、算作（動詞）`, `音 ㄨㄟˊ，被（介詞，表被動）`, `音 ㄨㄟˊ，當作（動詞）`],
+        answer: 0,
+        explanation: `「為」正義而戰：音 ㄨㄟˋ，為了、替（介詞）；「為」大家謀幸福：音 ㄨㄟˋ，替、給（介詞）。`
+      },
+      {
+        id: `pq-12`, category: `一詞多義`,
+        stem: `以叢草「為」林、以蟲蟻「為」獸的「為」字，讀音與詞義為何？`,
+        options: [`音 ㄨㄟˊ，當作（動詞）`, `音 ㄨㄟˋ，因為（介詞）`, `音 ㄨㄟˊ，被（介詞，表被動）`, `音 ㄨㄟˋ，目的在於（介詞）`],
+        answer: 0,
+        explanation: `以叢草「為」林、以蟲蟻「為」獸、以土礫凸者「為」丘：皆音 ㄨㄟˊ，當作（動詞）。`
+      },
+      {
+        id: `pq-13`, category: `一詞多義`,
+        stem: `「為」了考第一名的「為」字，讀音與詞義為何？`,
+        options: [`音 ㄨㄟˋ，目的在於（介詞）`, `音 ㄨㄟˊ，當作（動詞）`, `音 ㄨㄟˊ，是、算作（動詞）`, `音 ㄨㄟˊ，被（介詞，表被動）`],
+        answer: 0,
+        explanation: `「為」了考第一名：音 ㄨㄟˋ，目的在於（介詞）。`
+      },
+      {
+        id: `pq-14`, category: `一詞多義`,
+        stem: `項為之「強」的「強」字，讀音與字義為何？`,
+        options: [`音 ㄐㄧㄤˋ，通「僵」，僵硬`, `音 ㄑㄧㄤˊ，健壯、有力`, `音 ㄑㄧㄤˇ，硬要、逼迫`, `音 ㄐㄧㄤˋ，性情剛烈不屈`],
+        answer: 0,
+        explanation: `項為之「強」：音 ㄐㄧㄤˋ，通「僵」，僵硬；注意不讀 ㄑㄧㄤˊ。`
+      },
+      {
+        id: `pq-15`, category: `一詞多義`,
+        stem: `「強」壯與「強」迫的「強」字讀音分別為何？`,
+        options: [`ㄑㄧㄤˊ ／ ㄑㄧㄤˇ`, `ㄐㄧㄤˋ ／ ㄑㄧㄤˊ`, `ㄑㄧㄤˇ ／ ㄐㄧㄤˋ`, `ㄑㄧㄤˊ ／ ㄐㄧㄤˋ`],
+        answer: 0,
+        explanation: `「強」壯：音 ㄑㄧㄤˊ，健壯、有力；「強」迫：音 ㄑㄧㄤˇ，硬要、逼迫。`
+      },
+      {
+        id: `pq-16`, category: `一詞多義`,
+        stem: `倔「強」的「強」字，讀音與詞義為何？`,
+        options: [`音 ㄐㄧㄤˋ，性情剛烈不屈`, `音 ㄑㄧㄤˊ，健壯、有力`, `音 ㄑㄧㄤˇ，硬要、逼迫`, `音 ㄐㄧㄤˋ，通「僵」，僵硬`],
+        answer: 0,
+        explanation: `倔「強」：音 ㄐㄧㄤˋ，性情剛烈不屈。`
+      },
+      {
+        id: `pq-17`, category: `一詞多義`,
+        stem: `「蓋」一癩蝦蟆也的「蓋」字，詞義與詞性為何？`,
+        options: [`原來是（副詞，表推斷）`, `遮蔽、覆蓋（動詞）`, `器物上部有遮蔽作用的東西（名詞）`, `因為（介詞）`],
+        answer: 0,
+        explanation: `「蓋」一癩蝦蟆也：原來是（副詞，表推斷）。`
+      },
+      {
+        id: `pq-18`, category: `一詞多義`,
+        stem: `「蓋」被子與鍋「蓋」的「蓋」字詞性分別為何？`,
+        options: [`動詞 ／ 名詞`, `副詞 ／ 動詞`, `名詞 ／ 副詞`, `動詞 ／ 副詞`],
+        answer: 0,
+        explanation: `「蓋」被子：遮蔽、覆蓋（動詞）；鍋「蓋」：器物上部有遮蔽作用的東西（名詞）。`
+      },
+      {
+        id: `pq-19`, category: `一詞多義`,
+        stem: `徐噴「以」煙的「以」字，詞性與字義為何？`,
+        options: [`介詞，用`, `介詞，把`, `助詞，無義`, `名詞，原因、緣故`],
+        answer: 0,
+        explanation: `徐噴「以」煙：介詞，用。`
+      },
+      {
+        id: `pq-20`, category: `一詞多義`,
+        stem: `「以」叢草為林的「以」字，詞性與字義為何？`,
+        options: [`介詞，把`, `介詞，用`, `助詞，無義（表動作的施行）`, `名詞，原因、緣故`],
+        answer: 0,
+        explanation: `「以」叢草為林：介詞，把。`
+      },
+      {
+        id: `pq-21`, category: `一詞多義`,
+        stem: `予「以」清除與不知所「以」的「以」字詞義分別為何？`,
+        options: [`助詞，無義 ／ 原因、緣故（名詞）`, `介詞，用 ／ 介詞，把`, `名詞，原因 ／ 介詞，用`, `介詞，把 ／ 助詞，無義`],
+        answer: 0,
+        explanation: `予「以」清除：助詞，無義（表動作的施行）；不知所「以」：原因、緣故（名詞）。`
+      },
+      {
+        id: `pq-22`, category: `一詞多義`,
+        stem: `留蚊「於」素帳中與又常「於」土牆凹凸處的「於」字，字義為何？`,
+        options: [`在（介詞）`, `向、從（介詞）`, `給、對（介詞）`, `對、對於（介詞）`],
+        answer: 0,
+        explanation: `留蚊「於」素帳中、又常「於」土牆凹凸處：皆為「在（介詞）」。`
+      },
+      {
+        id: `pq-23`, category: `一詞多義`,
+        stem: `取之「於」民的「於」字，字義為何？`,
+        options: [`向、從（介詞）`, `在（介詞）`, `給、對（介詞）`, `對、對於（介詞）`],
+        answer: 0,
+        explanation: `取之「於」民：向、從（介詞）。`
+      },
+      {
+        id: `pq-24`, category: `一詞多義`,
+        stem: `己所不欲勿施「於」人與「於」事無補的「於」字字義分別為何？`,
+        options: [`給、對 ／ 對、對於`, `在 ／ 向、從`, `向、從 ／ 給、對`, `在 ／ 對、對於`],
+        answer: 0,
+        explanation: `己所不欲勿施「於」人：給、對（介詞）；「於」事無補：對、對於（介詞）。`
+      }
+    ];
+
+    /* 題庫：國字注音（10 題，來自【一、國字注音】） */
+    var PHONETICS_QUIZ_BANK = [
+      {
+        id: `ph-1`, category: `國字注音`,
+        stem: `童「稚」的「稚」字，正確讀音為何？`,
+        options: [`ㄓˋ`, `ㄓˇ`, `ㄔˋ`, `ㄗˋ`],
+        answer: 0,
+        explanation: `童「稚」：ㄓˋ（孩童）。`
+      },
+      {
+        id: `ph-2`, category: `國字注音`,
+        stem: `私「擬」的「擬」字，正確讀音為何？`,
+        options: [`ㄋㄧˇ`, `ㄋㄧˋ`, `ㄧˇ`, `ㄌㄧˇ`],
+        answer: 0,
+        explanation: `私「擬」：ㄋㄧˇ（私自比擬）。`
+      },
+      {
+        id: `ph-3`, category: `國字注音`,
+        stem: `鶴「唳」雲端的「唳」字，正確讀音與字義為何？`,
+        options: [`ㄌㄧˋ（鳥類高聲鳴叫）`, `ㄌㄟˋ（眼淚）`, `ㄌㄧㄝˋ（分裂）`, `ㄌㄧˋ（小石頭）`],
+        answer: 0,
+        explanation: `鶴「唳」雲端：ㄌㄧˋ（鳥類高聲鳴叫）。`
+      },
+      {
+        id: `ph-4`, category: `國字注音`,
+        stem: `土「礫」的「礫」字，正確讀音與字義為何？`,
+        options: [`ㄌㄧˋ（小石頭）`, `ㄌㄨㄛˋ（閃耀）`, `ㄕㄨㄛˋ（光明）`, `ㄌㄜˋ（快樂）`],
+        answer: 0,
+        explanation: `土「礫」：ㄌㄧˋ（小石頭）。`
+      },
+      {
+        id: `ph-5`, category: `國字注音`,
+        stem: `凹者為「壑」的「壑」字，正確讀音與字義為何？`,
+        options: [`ㄏㄨㄛˋ（山谷）`, `ㄏㄜˋ（山谷）`, `ㄍㄨˇ（溪谷）`, `ㄏㄠˊ（壕溝）`],
+        answer: 0,
+        explanation: `凹者為「壑」：ㄏㄨㄛˋ（山谷）。`
+      },
+      {
+        id: `ph-6`, category: `國字注音`,
+        stem: `「癩」蝦蟆的「癩」字，正確讀音與字義為何？`,
+        options: [`ㄌㄞˋ（皮膚生瘡的蟾蜍）`, `ㄌㄢˇ（懶惰）`, `ㄌㄚˋ（臘月）`, `ㄋㄞˋ（忍耐）`],
+        answer: 0,
+        explanation: `「癩」蝦蟆：ㄌㄞˋ（皮膚生瘡的蟾蜍）。`
+      },
+      {
+        id: `ph-7`, category: `國字注音`,
+        stem: `「呀」然的「呀」字，正確讀音與詞義為何？`,
+        options: [`ㄒㄧㄚ（吃驚的樣子）`, `ㄧㄚ（驚呼聲）`, `ㄧㄚˊ（齒牙）`, `ㄒㄧㄚˋ（嚇唬）`],
+        answer: 0,
+        explanation: `「呀」然：ㄒㄧㄚ（吃驚的樣子）。`
+      },
+      {
+        id: `ph-8`, category: `國字注音`,
+        stem: `【重點必考】項為之「強」的「強」字，正確讀音與字義為何？`,
+        options: [`ㄐㄧㄤˋ（通「僵」，僵硬）`, `ㄑㄧㄤˊ（健壯、有力）`, `ㄑㄧㄤˇ（硬要、逼迫）`, `ㄐㄧㄤ（生硬不變）`],
+        answer: 0,
+        explanation: `項為之「強」：ㄐㄧㄤˋ（通「僵」，僵硬；注意不讀 ㄑㄧㄤˊ）。`
+      },
+      {
+        id: `ph-9`, category: `國字注音`,
+        stem: `「龐」然的「龐」字，正確讀音與字義為何？`,
+        options: [`ㄆㄤˊ（巨大的樣子）`, `ㄌㄨㄥˊ（高大）`, `ㄆㄤˇ（龐雜）`, `ㄅㄤˊ（旁邊）`],
+        answer: 0,
+        explanation: `「龐」然：ㄆㄤˊ（巨大的樣子）。`
+      },
+      {
+        id: `ph-10`, category: `國字注音`,
+        stem: `「藐」小的「藐」字，正確讀音與字義為何？`,
+        options: [`ㄇㄧㄠˇ（細小）`, `ㄇㄠˋ（容貌）`, `ㄇㄧㄠˋ（神妙）`, `ㄇㄛˋ（冷漠）`],
+        answer: 0,
+        explanation: `「藐」小：ㄇㄧㄠˇ（細小）。`
+      }
+    ];
+
+    /* 題庫：「然」字成語 20 題（來自【三、「然」字成語詞義配合題】） */
+    var RAN_IDIOM_QUIZ_BANK = [
+      {
+        id: `ri-1`, category: `然字成語`,
+        stem: `成語「勃然大怒」中，「勃然」的詞義與配合代號為何？`,
+        options: [`B：發怒衝動的樣子`, `E：開闊的樣子`, `K：突然`, `I：嚴謹恭敬的樣子`],
+        answer: 0,
+        explanation: `1. 勃然大怒 → B（發怒衝動的樣子）。`
+      },
+      {
+        id: `ri-2`, category: `然字成語`,
+        stem: `成語「豁然開朗」中，「豁然」的詞義與配合代號為何？`,
+        options: [`E：開闊的樣子`, `R：光明的樣子／光彩的樣子`, `G：閒適自得的樣子`, `O：明顯的樣子`],
+        answer: 0,
+        explanation: `2. 豁然開朗 → E（開闊的樣子）。`
+      },
+      {
+        id: `ri-3`, category: `然字成語`,
+        stem: `成語「斐然成章」中，「斐然」的詞義與配合代號為何？`,
+        options: [`H：有文采的樣子`, `C：整齊、有條理的樣子`, `R：光明的樣子／光彩的樣子`, `L：自然而然`],
+        answer: 0,
+        explanation: `3. 斐然成章 → H（有文采的樣子）。`
+      },
+      {
+        id: `ri-4`, category: `然字成語`,
+        stem: `成語「溘然長逝」中，「溘然」的詞義與配合代號為何？`,
+        options: [`K：突然`, `P：孤獨的樣子`, `F：乏味、落寞`, `M：完全、全然`],
+        answer: 0,
+        explanation: `4. 溘然長逝 → K（突然；形容突然去世）。`
+      },
+      {
+        id: `ri-5`, category: `然字成語`,
+        stem: `成語「漠然不顧」中，「漠然」的詞義與配合代號為何？`,
+        options: [`N：不關心、不相關或無知覺`, `A：無所知的樣子`, `P：孤獨的樣子`, `Q：差異很大的樣子`],
+        answer: 0,
+        explanation: `5. 漠然不顧 → N（不關心、不相關或無知覺）。`
+      },
+      {
+        id: `ri-6`, category: `然字成語`,
+        stem: `成語「怦然心動」中，「怦然」的詞義與配合代號為何？`,
+        options: [`D：心動的樣子`, `L：自然而然`, `B：發怒衝動的樣子`, `G：閒適自得的樣子`],
+        answer: 0,
+        explanation: `6. 怦然心動 → D（心動的樣子）。`
+      },
+      {
+        id: `ri-7`, category: `然字成語`,
+        stem: `成語「茫然不解」中，「茫然」的詞義與配合代號為何？`,
+        options: [`A：無所知的樣子`, `N：不關心、不相關或無知覺`, `F：乏味、落寞`, `Q：差異很大的樣子`],
+        answer: 0,
+        explanation: `7. 茫然不解 → A（無所知的樣子）。`
+      },
+      {
+        id: `ri-8`, category: `然字成語`,
+        stem: `成語「喟然而嘆」中，「喟然」的詞義與配合代號為何？`,
+        options: [`S：嘆息、嘆氣的樣子`, `F：乏味、落寞`, `K：突然`, `I：嚴謹恭敬的樣子`],
+        answer: 0,
+        explanation: `8. 喟然而嘆 → S（嘆息、嘆氣的樣子）。`
+      },
+      {
+        id: `ri-9`, category: `然字成語`,
+        stem: `成語「煥然一新」中，「煥然」的詞義與配合代號為何？`,
+        options: [`R：光明的樣子／光彩的樣子`, `H：有文采的樣子`, `C：整齊、有條理的樣子`, `O：明顯的樣子`],
+        answer: 0,
+        explanation: `9. 煥然一新 → R（光明的樣子／光彩的樣子）。`
+      },
+      {
+        id: `ri-10`, category: `然字成語`,
+        stem: `成語「渾然忘我」中，「渾然」的詞義與配合代號為何？`,
+        options: [`M：完全、全然`, `L：自然而然`, `A：無所知的樣子`, `G：閒適自得的樣子`],
+        answer: 0,
+        explanation: `10. 渾然忘我 → M（完全、全然）。`
+      },
+      {
+        id: `ri-11`, category: `然字成語`,
+        stem: `成語「油然而生」中，「油然」的詞義與配合代號為何？`,
+        options: [`L：自然而然`, `D：心動的樣子`, `E：開闊的樣子`, `M：完全、全然`],
+        answer: 0,
+        explanation: `11. 油然而生 → L（自然而然）。`
+      },
+      {
+        id: `ri-12`, category: `然字成語`,
+        stem: `成語「潸然欲泣」中，「潸然」的詞義與配合代號為何？`,
+        options: [`S 或 落淚貌（註：「潸然」特別指流淚的樣子）`, `B：發怒衝動的樣子`, `C：整齊、有條理的樣子`, `E：開闊的樣子`],
+        answer: 0,
+        explanation: `12. 潸然欲泣 → S 或 落淚貌（註：若依本表限定代號，對應哀傷嘆息之情或需特別記憶「潸然」為流淚的樣子）。`
+      },
+      {
+        id: `ri-13`, category: `然字成語`,
+        stem: `成語「悵然若失」中，「悵然」的詞義與配合代號為何？`,
+        options: [`F：乏味、落寞（形容失意惆悵）`, `P：孤獨的樣子`, `A：無所知的樣子`, `N：不關心、不相關或無知覺`],
+        answer: 0,
+        explanation: `13. 悵然若失 → F（乏味、落寞；形容失意惆悵）。`
+      },
+      {
+        id: `ri-14`, category: `然字成語`,
+        stem: `成語「索然無味」中，「索然」的詞義與配合代號為何？`,
+        options: [`F：乏味、落寞`, `Q：差異很大的樣子`, `M：完全、全然`, `K：突然`],
+        answer: 0,
+        explanation: `14. 索然無味 → F（乏味、落寞）。`
+      },
+      {
+        id: `ri-15`, category: `然字成語`,
+        stem: `成語「井然有序」中，「井然」的詞義與配合代號為何？`,
+        options: [`C：整齊、有條理的樣子`, `O：明顯的樣子`, `I：嚴謹恭敬的樣子`, `H：有文采的樣子`],
+        answer: 0,
+        explanation: `15. 井然有序 → C（整齊、有條理的樣子）。`
+      },
+      {
+        id: `ri-16`, category: `然字成語`,
+        stem: `成語「孑然一身」中，「孑然」的詞義與配合代號為何？`,
+        options: [`P：孤獨的樣子`, `F：乏味、落寞`, `N：不關心、不相關或無知覺`, `Q：差異很大的樣子`],
+        answer: 0,
+        explanation: `16. 孑然一身 → P（孤獨的樣子）。`
+      },
+      {
+        id: `ri-17`, category: `然字成語`,
+        stem: `成語「迥然不同」中，「迥然」的詞義與配合代號為何？`,
+        options: [`Q：差異很大的樣子`, `O：明顯的樣子`, `M：完全、全然`, `E：開闊的樣子`],
+        answer: 0,
+        explanation: `17. 迥然不同 → Q（差異很大的樣子）。`
+      },
+      {
+        id: `ri-18`, category: `然字成語`,
+        stem: `成語「昭然若揭」中，「昭然」的詞義與配合代號為何？`,
+        options: [`O：明顯的樣子`, `R：光明的樣子／光彩的樣子`, `C：整齊、有條理的樣子`, `H：有文采的樣子`],
+        answer: 0,
+        explanation: `18. 昭然若揭 → O（明顯的樣子）。`
+      },
+      {
+        id: `ri-19`, category: `然字成語`,
+        stem: `成語「肅然起敬」中，「肅然」的詞義與配合代號為何？`,
+        options: [`I：嚴謹恭敬的樣子`, `B：發怒衝動的樣子`, `C：整齊、有條理的樣子`, `D：心動的樣子`],
+        answer: 0,
+        explanation: `19. 肅然起敬 → I（嚴謹恭敬的樣子）。`
+      },
+      {
+        id: `ri-20`, category: `然字成語`,
+        stem: `成語「悠然自得」中，「悠然」的詞義與配合代號為何？`,
+        options: [`G：閒適自得的樣子`, `L：自然而然`, `E：開闊的樣子`, `P：孤獨的樣子`],
+        answer: 0,
+        explanation: `20. 悠然自得 → G（閒適自得的樣子）。`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE & PERSISTENCE
+       ========================================================================= */
+    var appState = {
+      activeTab: `guide`,
+      masteredPolyIds: [],
+      mistakes: {}, // map of questionId -> { id, category, stem, options, answer, explanation, missCount }
+      clearedCount: 0
+    };
+
+    /* Ephemeral UI state */
+    var uiState = {
+      guideQuery: ``,
+      guideSection: `all`,
+      openAccordions: { sec1: true, sec2: false, sec3: false, sec4: false, sec5: false },
+      polyMode: `cards`,
+      polyCharFilter: `all`,
+      flippedCards: {},
+      polyQuiz: { questions: [], index: 0, score: 0, answered: {}, done: false },
+      mainQuizMode: `all`,
+      mainQuiz: { questions: [], index: 0, score: 0, answered: {}, done: false },
+      mistakeFilter: `all`,
+      mistakeRetryAnswered: {} // map of questionId -> { selectedIdx, isCorrect }
+    };
+
+    /* Question lookup map */
+    var ALL_QUESTIONS_MAP = {};
+    function buildQuestionLookup() {
+      var list = POLY_QUIZ_BANK.concat(PHONETICS_QUIZ_BANK, RAN_IDIOM_QUIZ_BANK);
+      for (var i = 0; i < list.length; i++) {
+        ALL_QUESTIONS_MAP[list[i].id] = list[i];
+      }
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function highlightText(text, query) {
+      var safe = escapeHtml(text);
+      if (!query) return safe;
+      var safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      try {
+        var re = new RegExp(`(` + safeQ + `)`, `gi`);
+        return safe.replace(re, `<mark class="hl">$1</mark>`);
+      } catch (e) {
+        return safe;
+      }
+    }
+
+    function shuffleArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    /* Shuffle options for a question cleanly while tracking the correct index */
+    function prepareShuffledQuestion(q) {
+      var pairs = [];
+      for (var i = 0; i < q.options.length; i++) {
+        pairs.push({ text: q.options[i], isCorrect: i === q.answer });
+      }
+      var shuffled = shuffleArray(pairs);
+      var newOptions = [];
+      var newAnswer = 0;
+      for (var k = 0; k < shuffled.length; k++) {
+        newOptions.push(shuffled[k].text);
+        if (shuffled[k].isCorrect) newAnswer = k;
+      }
+      return {
+        id: q.id,
+        category: q.category,
+        stem: q.stem,
+        options: newOptions,
+        answer: newAnswer,
+        explanation: q.explanation
+      };
+    }
+
+    async function persistState() {
+      updateStatusIndicators();
+      var syncEl = document.getElementById(`stat-sync`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            masteredPolyIds: appState.masteredPolyIds,
+            mistakes: appState.mistakes,
+            clearedCount: appState.clearedCount
+          });
+          if (syncEl) syncEl.textContent = `已同步儲存`;
+        } catch (err) {
+          if (syncEl) syncEl.textContent = `僅暫存於本頁`;
+        }
+      } else {
+        if (syncEl) syncEl.textContent = `離線預覽模式`;
+      }
+    }
+
+    function updateStatusIndicators() {
+      var masteredCount = appState.masteredPolyIds.length;
+      var mistakeKeys = Object.keys(appState.mistakes);
+      var mistakeCount = mistakeKeys.length;
+
+      var elMastered = document.getElementById(`stat-mastered`);
+      if (elMastered) elMastered.textContent = String(masteredCount);
+
+      var elMistakes = document.getElementById(`stat-mistakes`);
+      if (elMistakes) elMistakes.textContent = String(mistakeCount);
+
+      var pillMistakes = document.getElementById(`stat-mistakes-pill`);
+      if (pillMistakes) {
+        if (mistakeCount > 0) pillMistakes.classList.add(`is-alert`);
+        else pillMistakes.classList.remove(`is-alert`);
+      }
+
+      var badgeMistakes = document.getElementById(`badge-mistakes`);
+      if (badgeMistakes) {
+        badgeMistakes.textContent = String(mistakeCount);
+        if (mistakeCount > 0) badgeMistakes.classList.add(`has-items`);
+        else badgeMistakes.classList.remove(`has-items`);
+      }
+    }
+
+    /* =========================================================================
+       TAB NAVIGATION
+       ========================================================================= */
+    function switchTab(tabKey) {
+      appState.activeTab = tabKey;
+      var keys = [`guide`, `polysemy`, `quiz`, `mistakes`];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var btn = document.getElementById(`tab-` + k);
+        var panel = document.getElementById(`panel-` + k);
+        var isTarget = k === tabKey;
+        if (btn) btn.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+        if (panel) {
+          if (isTarget) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      }
+      if (tabKey === `mistakes`) renderMistakesPanel();
+      if (tabKey === `polysemy`) renderPolyView();
+      persistState();
+    }
+
+    /* =========================================================================
+       TAB 1: 全卷標準答案講義
+       ========================================================================= */
+    function onGuideSearchInput(val) {
+      uiState.guideQuery = val.trim();
+      var clearBtn = document.getElementById(`guide-clear-btn`);
+      if (clearBtn) clearBtn.disabled = uiState.guideQuery.length === 0;
+      renderGuide();
+    }
+
+    function clearGuideSearch() {
+      uiState.guideQuery = ``;
+      var input = document.getElementById(`guide-search-input`);
+      if (input) input.value = ``;
+      var clearBtn = document.getElementById(`guide-clear-btn`);
+      if (clearBtn) clearBtn.disabled = true;
+      renderGuide();
+    }
+
+    function setGuideSectionFilter(secId) {
+      uiState.guideSection = secId;
+      var chipsWrap = document.getElementById(`guide-filter-chips`);
+      if (chipsWrap) {
+        var btns = chipsWrap.querySelectorAll(`.chip`);
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          if (b.getAttribute(`data-sec`) === secId) b.classList.add(`is-active`);
+          else b.classList.remove(`is-active`);
+        }
+      }
+      if (secId !== `all`) {
+        uiState.openAccordions[secId] = true;
+      }
+      renderGuide();
+    }
+
+    function toggleAccordion(secId) {
+      uiState.openAccordions[secId] = !uiState.openAccordions[secId];
+      renderGuide();
+    }
+
+    function toggleAllAccordions(expand) {
+      for (var i = 0; i < GUIDE_SECTIONS.length; i++) {
+        uiState.openAccordions[GUIDE_SECTIONS[i].id] = expand;
+      }
+      renderGuide();
+    }
+
+    function renderGuide() {
+      var container = document.getElementById(`guide-accordion-container`);
+      var metaEl = document.getElementById(`guide-search-meta`);
+      if (!container) return;
+
+      var q = uiState.guideQuery;
+      var qLower = q.toLowerCase();
+      var html = ``;
+      var matchedCount = 0;
+      var totalCount = 0;
+
+      for (var s = 0; s < GUIDE_SECTIONS.length; s++) {
+        var sec = GUIDE_SECTIONS[s];
+        var secTotal = 0;
+        for (var g0 = 0; g0 < sec.groups.length; g0++) {
+          secTotal += sec.groups[g0].items.length;
+        }
+        totalCount += secTotal;
+
+        if (uiState.guideSection !== `all` && uiState.guideSection !== sec.id) {
+          continue;
+        }
+
+        var filteredGroups = [];
+        var secMatches = 0;
+        for (var g = 0; g < sec.groups.length; g++) {
+          var grp = sec.groups[g];
+          var matchedItems = [];
+          for (var it = 0; it < grp.items.length; it++) {
+            var item = grp.items[it];
+            var combined = (item.stem + ` ` + item.ans + ` ` + item.note + ` ` + grp.subhead).toLowerCase();
+            if (!qLower || combined.indexOf(qLower) !== -1) {
+              matchedItems.push(item);
+              secMatches++;
+            }
+          }
+          if (matchedItems.length > 0) {
+            filteredGroups.push({ subhead: grp.subhead, items: matchedItems });
+          }
+        }
+
+        if (qLower && secMatches === 0) continue;
+        matchedCount += secMatches;
+
+        var isOpen = qLower ? true : Boolean(uiState.openAccordions[sec.id]);
+        var countLabel = qLower ? (secMatches + ` / ` + secTotal + ` 筆符合`) : sec.badge;
+
+        html += `<article class="accordion-card">`;
+        html += `<button class="accordion-trigger" type="button" aria-expanded="` + (isOpen ? `true` : `false`) + `" onclick="toggleAccordion('` + sec.id + `')">`;
+        html += `<div class="accordion-title-wrap">`;
+        html += `<span class="accordion-title">` + escapeHtml(sec.title) + `</span>`;
+        html += `<span class="accordion-count">` + escapeHtml(countLabel) + `</span>`;
+        html += `</div>`;
+        html += `<span class="accordion-chevron"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`;
+        html += `</button>`;
+
+        html += `<div class="accordion-body` + (isOpen ? ` is-open` : ``) + `">`;
+
+        if (sec.legend && !qLower) {
+          html += `<div class="legend-box">`;
+          html += `<div class="legend-title">選項代號表（A–I、K–S）</div>`;
+          html += `<div class="legend-grid">`;
+          for (var l = 0; l < sec.legend.length; l++) {
+            html += `<div class="legend-entry"><span class="legend-code">` + escapeHtml(sec.legend[l].code) + `</span><span>` + escapeHtml(sec.legend[l].text) + `</span></div>`;
+          }
+          html += `</div></div>`;
+        }
+
+        for (var fg = 0; fg < filteredGroups.length; fg++) {
+          var fgrp = filteredGroups[fg];
+          html += `<div class="subhead-group">`;
+          html += `<h3 class="subhead-title">` + escapeHtml(fgrp.subhead) + `</h3>`;
+          html += `<div class="guide-grid">`;
+          for (var mi = 0; mi < fgrp.items.length; mi++) {
+            var mitem = fgrp.items[mi];
+            html += `<div class="guide-item">`;
+            html += `<div class="guide-item-head">`;
+            html += `<span class="guide-stem">` + highlightText(mitem.stem, q) + `</span>`;
+            html += `<span class="guide-num">#` + escapeHtml(mitem.num) + `</span>`;
+            html += `</div>`;
+            html += `<div class="guide-ans">` + highlightText(mitem.ans, q) + `</div>`;
+            html += `<div class="guide-note">` + highlightText(mitem.note, q) + `</div>`;
+            html += `</div>`;
+          }
+          html += `</div></div>`;
+        }
+
+        html += `</div></article>`;
+      }
+
+      if (!html) {
+        html = `<div class="empty-state">`;
+        html += `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+        html += `<h3 class="empty-title">找不到符合「` + escapeHtml(q) + `」的講義條目</h3>`;
+        html += `<p class="empty-desc">請嘗試搜尋其他關鍵字（例如：強、ㄐㄧㄤˋ、蓋、之、拔山倒樹），或切換分區篩選。</p>`;
+        html += `<button class="btn" type="button" onclick="clearGuideSearch()">清除搜尋條件</button>`;
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+
+      if (metaEl) {
+        if (q) metaEl.textContent = `關鍵字「` + q + `」共找到 ` + matchedCount + ` 筆符合條目（全卷共 ` + totalCount + ` 筆）`;
+        else if (uiState.guideSection !== `all`) metaEl.textContent = `目前顯示單一分區，共 ` + matchedCount + ` 筆條目`;
+        else metaEl.textContent = `顯示全卷 ` + totalCount + ` 筆標準答案與解析`;
+      }
+    }
+
+    /* =========================================================================
+       TAB 2: 一詞多義專題訓練
+       ========================================================================= */
+    function setPolyMode(mode) {
+      uiState.polyMode = mode;
+      var btnCards = document.getElementById(`poly-mode-cards-btn`);
+      var btnQuiz = document.getElementById(`poly-mode-quiz-btn`);
+      if (btnCards) {
+        if (mode === `cards`) btnCards.classList.add(`is-active`);
+        else btnCards.classList.remove(`is-active`);
+      }
+      if (btnQuiz) {
+        if (mode === `quiz`) btnQuiz.classList.add(`is-active`);
+        else btnQuiz.classList.remove(`is-active`);
+      }
+      renderPolyView();
+    }
+
+    function renderPolyView() {
+      var cardsView = document.getElementById(`poly-cards-view`);
+      var quizView = document.getElementById(`poly-quiz-view`);
+      if (!cardsView || !quizView) return;
+
+      if (uiState.polyMode === `cards`) {
+        cardsView.style.display = `block`;
+        quizView.style.display = `none`;
+        renderPolyCards();
+      } else {
+        cardsView.style.display = `none`;
+        quizView.style.display = `block`;
+        if (uiState.polyQuiz.questions.length === 0) startPolyQuiz(false);
+        else renderPolyQuiz();
+      }
+    }
+
+    function setPolyCharFilter(charKey) {
+      uiState.polyCharFilter = charKey;
+      var wrap = document.getElementById(`poly-filter-chips`);
+      if (wrap) {
+        var btns = wrap.querySelectorAll(`.chip`);
+        for (var i = 0; i < btns.length; i++) {
+          if (btns[i].getAttribute(`data-char`) === charKey) btns[i].classList.add(`is-active`);
+          else btns[i].classList.remove(`is-active`);
+        }
+      }
+      renderPolyCards();
+    }
+
+    function toggleFlipCard(cardId) {
+      uiState.flippedCards[cardId] = !uiState.flippedCards[cardId];
+      renderPolyCards();
+    }
+
+    function flipAllVisibleCards(openState) {
+      var list = getVisiblePolyCards();
+      for (var i = 0; i < list.length; i++) {
+        uiState.flippedCards[list[i].id] = openState;
+      }
+      renderPolyCards();
+    }
+
+    function toggleMastery(event, cardId) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      var idx = appState.masteredPolyIds.indexOf(cardId);
+      if (idx === -1) appState.masteredPolyIds.push(cardId);
+      else appState.masteredPolyIds.splice(idx, 1);
+      persistState();
+      renderPolyCards();
+    }
+
+    function resetMastery(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重置`;
+        btn.classList.add(`btn-danger`, `is-armed`);
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重置熟記紀錄`;
+            btn.classList.remove(`btn-danger`, `is-armed`);
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重置熟記紀錄`;
+      btn.classList.remove(`btn-danger`, `is-armed`);
+      appState.masteredPolyIds = [];
+      persistState();
+      renderPolyCards();
+    }
+
+    function getVisiblePolyCards() {
+      var filter = uiState.polyCharFilter;
+      var out = [];
+      for (var i = 0; i < POLYSEMY_CARDS.length; i++) {
+        var c = POLYSEMY_CARDS[i];
+        var isM = appState.masteredPolyIds.indexOf(c.id) !== -1;
+        if (filter === `all`) out.push(c);
+        else if (filter === `unmastered` && !isM) out.push(c);
+        else if (c.char === filter) out.push(c);
+      }
+      return out;
+    }
+
+    function renderPolyCards() {
+      var grid = document.getElementById(`poly-flashcard-grid`);
+      if (!grid) return;
+
+      var list = getVisiblePolyCards();
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <h3 class="empty-title">此篩選條件下已無未熟記卡片</h3>
+          <p class="empty-desc">你已標記熟記所有「之、為、強、蓋、以、於」字義記憶卡，可切回「全部（24）」或進入「單選實戰測驗」驗證成果。</p>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="setPolyCharFilter('all')">顯示全部 24 張</button>
+            <button class="btn btn-primary" type="button" onclick="setPolyMode('quiz')">進入單選實戰測驗</button>
+          </div>
+        </div>`;
+        return;
+      }
+
+      var html = ``;
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        var isFlipped = Boolean(uiState.flippedCards[c.id]);
+        var isMastered = appState.masteredPolyIds.indexOf(c.id) !== -1;
+
+        html += `<div class="flashcard` + (isFlipped ? ` is-flipped` : ``) + (isMastered ? ` is-mastered` : ``) + `" role="button" tabindex="0" aria-pressed="` + (isFlipped ? `true` : `false`) + `" onclick="toggleFlipCard('` + c.id + `')" onkeydown="handleCardKey(event, '` + c.id + `')">`;
+        html += `<div class="fc-top">`;
+        html += `<span class="fc-char-badge">字「` + escapeHtml(c.char) + `」</span>`;
+        html += `<span class="fc-index">` + (isFlipped ? `背面・解析` : `正面・例句`) + `</span>`;
+        html += `</div>`;
+
+        html += `<div class="fc-body">`;
+        if (!isFlipped) {
+          html += `<div class="fc-sentence">` + escapeHtml(c.sentence) + `</div>`;
+          html += `<div class="fc-sub-examples">` + escapeHtml(c.sub) + `</div>`;
+        } else {
+          html += `<div class="fc-answer-meta">`;
+          html += `<span class="meta-tag">詞性：` + escapeHtml(c.pos) + `</span>`;
+          if (c.reading !== `—`) html += `<span class="meta-tag">` + escapeHtml(c.reading) + `</span>`;
+          html += `</div>`;
+          html += `<div class="fc-answer-title">` + escapeHtml(c.meaning) + `</div>`;
+          html += `<div class="fc-answer-detail">` + escapeHtml(c.detail).replace(/\n/g, `<br>`) + `</div>`;
+        }
+        html += `</div>`;
+
+        html += `<div class="fc-footer">`;
+        html += `<span class="fc-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> ` + (isFlipped ? `點擊蓋回` : `點擊翻面`) + `</span>`;
+        html += `<button class="mastery-btn` + (isMastered ? ` is-done` : ``) + `" type="button" onclick="toggleMastery(event, '` + c.id + `')">` + (isMastered ? `已熟記` : `標記熟記`) + `</button>`;
+        html += `</div>`;
+        html += `</div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function handleCardKey(event, cardId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        toggleFlipCard(cardId);
+      }
+    }
+
+    function startPolyQuiz(shouldShuffle) {
+      var source = shouldShuffle ? shuffleArray(POLY_QUIZ_BANK) : POLY_QUIZ_BANK.slice();
+      var prepared = [];
+      for (var i = 0; i < source.length; i++) {
+        prepared.push(prepareShuffledQuestion(source[i]));
+      }
+      uiState.polyQuiz = { questions: prepared, index: 0, score: 0, answered: {}, done: false };
+      renderPolyQuiz();
+    }
+
+    function answerPolyQuiz(optIdx) {
+      var qState = uiState.polyQuiz;
+      var q = qState.questions[qState.index];
+      if (!q || qState.answered[q.id] !== undefined) return;
+
+      var isCorrect = optIdx === q.answer;
+      qState.answered[q.id] = optIdx;
+      if (isCorrect) {
+        qState.score += 1;
+      } else {
+        recordMistake(q.id);
+      }
+      renderPolyQuiz();
+    }
+
+    function movePolyQuiz(delta) {
+      var qState = uiState.polyQuiz;
+      var next = qState.index + delta;
+      if (next >= qState.questions.length) {
+        qState.done = true;
+      } else if (next >= 0) {
+        qState.index = next;
+        qState.done = false;
+      }
+      renderPolyQuiz();
+    }
+
+    function renderPolyQuiz() {
+      var container = document.getElementById(`poly-quiz-container`);
+      if (!container) return;
+      renderQuizIntoContainer(container, uiState.polyQuiz, `answerPolyQuiz`, `movePolyQuiz`, `startPolyQuiz(true)`);
+    }
+
+    /* =========================================================================
+       TAB 3: 然字成語與國字注音測驗
+       ========================================================================= */
+    function setMainQuizMode(mode) {
+      uiState.mainQuizMode = mode;
+      var wrap = document.getElementById(`main-quiz-mode-chips`);
+      if (wrap) {
+        var btns = wrap.querySelectorAll(`.chip`);
+        for (var i = 0; i < btns.length; i++) {
+          if (btns[i].getAttribute(`data-qmode`) === mode) btns[i].classList.add(`is-active`);
+          else btns[i].classList.remove(`is-active`);
+        }
+      }
+      restartMainQuiz();
+    }
+
+    function restartMainQuiz() {
+      var pool = [];
+      if (uiState.mainQuizMode === `phonetics`) {
+        pool = PHONETICS_QUIZ_BANK.slice();
+      } else if (uiState.mainQuizMode === `ran_idioms`) {
+        pool = RAN_IDIOM_QUIZ_BANK.slice();
+      } else {
+        pool = PHONETICS_QUIZ_BANK.concat(RAN_IDIOM_QUIZ_BANK);
+      }
+      var shuffled = shuffleArray(pool);
+      var prepared = [];
+      for (var i = 0; i < shuffled.length; i++) {
+        prepared.push(prepareShuffledQuestion(shuffled[i]));
+      }
+      uiState.mainQuiz = { questions: prepared, index: 0, score: 0, answered: {}, done: false };
+      renderMainQuiz();
+    }
+
+    function answerMainQuiz(optIdx) {
+      var qState = uiState.mainQuiz;
+      var q = qState.questions[qState.index];
+      if (!q || qState.answered[q.id] !== undefined) return;
+
+      var isCorrect = optIdx === q.answer;
+      qState.answered[q.id] = optIdx;
+      if (isCorrect) {
+        qState.score += 1;
+      } else {
+        recordMistake(q.id);
+      }
+      renderMainQuiz();
+    }
+
+    function moveMainQuiz(delta) {
+      var qState = uiState.mainQuiz;
+      var next = qState.index + delta;
+      if (next >= qState.questions.length) {
+        qState.done = true;
+      } else if (next >= 0) {
+        qState.index = next;
+        qState.done = false;
+      }
+      renderMainQuiz();
+    }
+
+    function renderMainQuiz() {
+      var container = document.getElementById(`main-quiz-container`);
+      if (!container) return;
+      renderQuizIntoContainer(container, uiState.mainQuiz, `answerMainQuiz`, `moveMainQuiz`, `restartMainQuiz()`);
+    }
+
+    /* Shared Quiz Renderer */
+    function renderQuizIntoContainer(container, qState, answerFnName, moveFnName, restartFnCall) {
+      var total = qState.questions.length;
+      if (total === 0) return;
+
+      if (qState.done) {
+        var answeredCount = Object.keys(qState.answered).length;
+        var wrongInSession = answeredCount - qState.score;
+        var pct = Math.round((qState.score / total) * 100);
+        var htmlDone = `<div class="summary-card">`;
+        htmlDone += `<div class="field-label">測驗結算</div>`;
+        htmlDone += `<div class="summary-score">` + qState.score + ` / ` + total + ` 題正確（` + pct + `%）</div>`;
+        htmlDone += `<p class="panel-desc">` + (wrongInSession > 0 ? `本次共有 ` + wrongInSession + ` 題答錯，已自動收錄至「錯題重練區」，建議立即前往加強練習。` : `全部答對！表現非常優秀，所有重點字音與詞義皆已掌握。`) + `</p>`;
+        htmlDone += `<div class="btn-row" style="margin-top: var(--space-lg);">`;
+        htmlDone += `<button class="btn btn-primary" type="button" onclick="` + restartFnCall + `">再測驗一次（重新洗牌）</button>`;
+        if (Object.keys(appState.mistakes).length > 0) {
+          htmlDone += `<button class="btn" type="button" onclick="switchTab('mistakes')">前往錯題重練區（` + Object.keys(appState.mistakes).length + ` 題）</button>`;
+        }
+        htmlDone += `</div></div>`;
+        container.innerHTML = htmlDone;
+        return;
+      }
+
+      var q = qState.questions[qState.index];
+      var selectedIdx = qState.answered[q.id];
+      var isAnswered = selectedIdx !== undefined;
+      var progressPct = Math.round(((qState.index + (isAnswered ? 1 : 0)) / total) * 100);
+      var letters = [`A`, `B`, `C`, `D`];
+
+      var html = `<div class="quiz-meta-row">`;
+      html += `<span>第 ` + (qState.index + 1) + ` / ` + total + ` 題</span>`;
+      html += `<span>目前已答對 ` + qState.score + ` 題</span>`;
+      html += `</div>`;
+      html += `<div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width: ` + progressPct + `%;"></div></div>`;
+
+      html += `<div class="quiz-card">`;
+      html += `<span class="quiz-cat-tag">` + escapeHtml(q.category) + `</span>`;
+      html += `<h3 class="quiz-stem">` + escapeHtml(q.stem) + `</h3>`;
+      html += `<div class="option-list">`;
+
+      for (var i = 0; i < q.options.length; i++) {
+        var optClass = `option-btn`;
+        var iconHtml = ``;
+        if (isAnswered) {
+          if (i === q.answer) {
+            optClass += ` is-correct`;
+            iconHtml = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+          } else if (i === selectedIdx) {
+            optClass += ` is-wrong`;
+            iconHtml = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+          }
+        }
+        html += `<button class="` + optClass + `" type="button" ` + (isAnswered ? `disabled` : `onclick="` + answerFnName + `(` + i + `)"`) + `>`;
+        html += `<span class="option-label"><span class="option-letter">` + letters[i] + `</span><span>` + escapeHtml(q.options[i]) + `</span></span>`;
+        html += iconHtml;
+        html += `</button>`;
+      }
+      html += `</div>`;
+
+      if (isAnswered) {
+        var isRight = selectedIdx === q.answer;
+        html += `<div class="explanation-box` + (isRight ? `` : ` is-wrong`) + `">`;
+        html += `<div class="explanation-status ` + (isRight ? `ok` : `bad`) + `">`;
+        if (isRight) {
+          html += `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>作答正確</span>`;
+        } else {
+          html += `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>作答有誤（已自動收錄至錯題重練區）</span>`;
+        }
+        html += `</div>`;
+        html += `<div><strong>標準詳解：</strong>` + escapeHtml(q.explanation) + `</div>`;
+        html += `</div>`;
+      }
+
+      html += `<div class="quiz-nav-row">`;
+      html += `<button class="btn" type="button" ` + (qState.index === 0 ? `disabled` : `onclick="` + moveFnName + `(-1)"`) + `>上一題</button>`;
+      if (isAnswered) {
+        var isLast = qState.index === total - 1;
+        html += `<button class="btn btn-primary" type="button" onclick="` + moveFnName + `(1)">` + (isLast ? `查看本次測驗結果` : `下一題`) + `</button>`;
+      } else {
+        html += `<span class="guide-note">請點選上方選項作答</span>`;
+      }
+      html += `</div>`;
+      html += `</div>`;
+
+      container.innerHTML = html;
+    }
+
+    /* =========================================================================
+       TAB 4: 錯題重練區
+       ========================================================================= */
+    function recordMistake(qId) {
+      var orig = ALL_QUESTIONS_MAP[qId];
+      if (!orig) return;
+      if (appState.mistakes[qId]) {
+        appState.mistakes[qId].missCount += 1;
+      } else {
+        appState.mistakes[qId] = {
+          id: orig.id,
+          category: orig.category,
+          stem: orig.stem,
+          options: orig.options.slice(),
+          answer: orig.answer,
+          explanation: orig.explanation,
+          missCount: 1
+        };
+      }
+      persistState();
+    }
+
+    function setMistakeFilter(cat) {
+      uiState.mistakeFilter = cat;
+      var wrap = document.getElementById(`mistakes-filter-chips`);
+      if (wrap) {
+        var btns = wrap.querySelectorAll(`.chip`);
+        for (var i = 0; i < btns.length; i++) {
+          if (btns[i].getAttribute(`data-mcat`) === cat) btns[i].classList.add(`is-active`);
+          else btns[i].classList.remove(`is-active`);
+        }
+      }
+      renderMistakesPanel();
+    }
+
+    function answerMistakeRetry(qId, optIdx) {
+      var item = appState.mistakes[qId];
+      if (!item) return;
+      var isCorrect = optIdx === item.answer;
+      if (!isCorrect) {
+        item.missCount += 1;
+        persistState();
+      }
+      uiState.mistakeRetryAnswered[qId] = { selectedIdx: optIdx, isCorrect: isCorrect };
+      renderMistakesPanel();
+    }
+
+    function retryMistakeAgain(qId) {
+      delete uiState.mistakeRetryAnswered[qId];
+      renderMistakesPanel();
+    }
+
+    function markMistakeCleared(qId) {
+      if (appState.mistakes[qId]) {
+        delete appState.mistakes[qId];
+        delete uiState.mistakeRetryAnswered[qId];
+        appState.clearedCount += 1;
+        persistState();
+        renderMistakesPanel();
+      }
+    }
+
+    function clearAllMistakes(btn) {
+      var keys = Object.keys(appState.mistakes);
+      if (keys.length === 0) return;
+
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認清空（` + keys.length + ` 題）`;
+        btn.classList.add(`is-armed`);
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `清空錯題紀錄`;
+            btn.classList.remove(`is-armed`);
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空錯題紀錄`;
+      btn.classList.remove(`is-armed`);
+      appState.mistakes = {};
+      uiState.mistakeRetryAnswered = {};
+      persistState();
+      renderMistakesPanel();
+    }
+
+    function exportMistakesTxt() {
+      var keys = Object.keys(appState.mistakes);
+      var lines = [];
+      lines.push(`七年級國文 L7〈兒時記趣〉錯題重練筆記`);
+      lines.push(`========================================`);
+      if (keys.length === 0) {
+        lines.push(`目前沒有待重練的錯題。`);
+      } else {
+        for (var i = 0; i < keys.length; i++) {
+          var m = appState.mistakes[keys[i]];
+          lines.push((i + 1) + `. 【` + m.category + `】（曾錯 ` + m.missCount + ` 次）`);
+          lines.push(`   題目：` + m.stem);
+          lines.push(`   正解：` + m.options[m.answer]);
+          lines.push(`   解析：` + m.explanation);
+          lines.push(``);
+        }
+      }
+      var content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `L7兒時記趣_錯題重練筆記.txt`
+        });
+      } else {
+        var blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement(`a`);
+        a.href = url;
+        a.download = `L7兒時記趣_錯題重練筆記.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function renderMistakesPanel() {
+      var container = document.getElementById(`mistakes-container`);
+      if (!container) return;
+
+      var allKeys = Object.keys(appState.mistakes);
+      var filtered = [];
+      for (var i = 0; i < allKeys.length; i++) {
+        var m = appState.mistakes[allKeys[i]];
+        if (uiState.mistakeFilter === `all` || m.category === uiState.mistakeFilter) {
+          filtered.push(m);
+        }
+      }
+
+      var clearBtn = document.getElementById(`clear-mistakes-btn`);
+      if (clearBtn) clearBtn.disabled = allKeys.length === 0;
+      var exportBtn = document.getElementById(`export-mistakes-btn`);
+      if (exportBtn) exportBtn.disabled = allKeys.length === 0;
+
+      if (allKeys.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+          <h3 class="empty-title">錯題本目前是空的</h3>
+          <p class="empty-desc">當你在「一詞多義專題訓練（單選測驗）」或「然字成語與國字注音測驗」中答錯題目時，系統會自動把該題收錄到這裡供你反覆練習` + (appState.clearedCount > 0 ? `（你已累積攻克 ` + appState.clearedCount + ` 道錯題）` : ``) + `。</p>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="switchTab('polysemy'); setPolyMode('quiz');">前往一詞多義測驗</button>
+            <button class="btn btn-primary" type="button" onclick="switchTab('quiz')">前往國字注音與成語測驗</button>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <h3 class="empty-title">此分類目前沒有錯題</h3>
+          <p class="empty-desc">請點選「全部錯題」檢視其他分類的待重練題目。</p>
+          <button class="btn" type="button" onclick="setMistakeFilter('all')">顯示全部錯題（` + allKeys.length + ` 題）</button>
+        </div>`;
+        return;
+      }
+
+      var letters = [`A`, `B`, `C`, `D`];
+      var html = `<div class="mistake-list">`;
+      for (var k = 0; k < filtered.length; k++) {
+        var item = filtered[k];
+        var retryState = uiState.mistakeRetryAnswered[item.id];
+        var isAnswered = Boolean(retryState);
+        var isRight = isAnswered && retryState.isCorrect;
+
+        html += `<article class="mistake-card` + (isRight ? ` is-cleared` : ``) + `">`;
+        html += `<div class="mistake-header">`;
+        html += `<div class="mistake-meta">`;
+        html += `<span class="quiz-cat-tag" style="margin-bottom: 0;">` + escapeHtml(item.category) + `</span>`;
+        html += `<span class="miss-count">曾錯 ` + item.missCount + ` 次</span>`;
+        html += `</div>`;
+        html += `<span class="guide-num">重練 #` + (k + 1) + `</span>`;
+        html += `</div>`;
+
+        html += `<h3 class="quiz-stem" style="margin-bottom: var(--space-md);">` + escapeHtml(item.stem) + `</h3>`;
+        html += `<div class="option-list">`;
+        for (var o = 0; o < item.options.length; o++) {
+          var cls = `option-btn`;
+          var icon = ``;
+          if (isAnswered) {
+            if (o === item.answer) {
+              cls += ` is-correct`;
+              icon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+            } else if (o === retryState.selectedIdx) {
+              cls += ` is-wrong`;
+              icon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+            }
+          }
+          html += `<button class="` + cls + `" type="button" ` + (isAnswered ? `disabled` : `onclick="answerMistakeRetry('` + item.id + `', ` + o + `)"`) + `>`;
+          html += `<span class="option-label"><span class="option-letter">` + letters[o] + `</span><span>` + escapeHtml(item.options[o]) + `</span></span>`;
+          html += icon;
+          html += `</button>`;
+        }
+        html += `</div>`;
+
+        if (isAnswered) {
+          html += `<div class="explanation-box` + (isRight ? `` : ` is-wrong`) + `">`;
+          html += `<div class="explanation-status ` + (isRight ? `ok` : `bad`) + `">`;
+          html += isRight ? `<span>重練答對！</span>` : `<span>仍需加強，請再核對一次解析</span>`;
+          html += `</div>`;
+          html += `<div><strong>標準詳解：</strong>` + escapeHtml(item.explanation) + `</div>`;
+          html += `<div class="btn-row" style="margin-top: var(--space-sm);">`;
+          if (isRight) {
+            html += `<button class="btn btn-primary" type="button" onclick="markMistakeCleared('` + item.id + `')">標記已精熟並移出錯題本</button>`;
+          }
+          html += `<button class="btn" type="button" onclick="retryMistakeAgain('` + item.id + `')">再重練一次</button>`;
+          html += `</div></div>`;
+        }
+        html += `</article>`;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    /* =========================================================================
+       INIT & LIFECYCLE
+       ========================================================================= */
+    async function initApp() {
+      buildQuestionLookup();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.masteredPolyIds)) appState.masteredPolyIds = saved.masteredPolyIds;
+            if (saved.mistakes && typeof saved.mistakes === `object`) appState.mistakes = saved.mistakes;
+            if (typeof saved.clearedCount === `number`) appState.clearedCount = saved.clearedCount;
+            if (saved.activeTab && [`guide`, `polysemy`, `quiz`, `mistakes`].indexOf(saved.activeTab) !== -1) {
+              appState.activeTab = saved.activeTab;
+            }
+          }
+        } catch (err) {
+          /* Ignore load errors and continue with clean default state */
+        }
+      }
+
+      renderGuide();
+      renderPolyCards();
+      startPolyQuiz(false);
+      restartMainQuiz();
+      renderMistakesPanel();
+      updateStatusIndicators();
+
+      if (appState.activeTab !== `guide`) {
+        switchTab(appState.activeTab);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
