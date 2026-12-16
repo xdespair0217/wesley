@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>公民第五章：學生權利與校園生活｜互動複習網頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Muji-inspired warm rice-white & pale washi stone */
+      --background: #FAF8F2;
+      --surface-container-low: #F2EFE6;
+      --surface-container: #EAE5D9;
+      --surface-container-high: #E1DACB;
+      --surface-paper: #FFFDF8;
+
+      /* Ink */
+      --on-surface: #1C1B18;
+      --on-surface-variant: #57534A;
+
+      /* Rules */
+      --outline: #1C1B18;
+      --outline-variant: #D6CFC0;
+
+      /* Accents: low-saturation ink green + focal cinnabar seal */
+      --primary: #3B5243;
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE6;
+      --on-primary-container: #27382D;
+      --secondary: #4A5D46;
+      --tertiary: #9E3B2B;
+      --tertiary-container: #F5E6E4;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+      --error-container: #F5E6E4;
+
+      /* Semantic */
+      --positive: #3B5243;
+      --positive-container: #E5ECE6;
+      --warning: #8A6F48;
+      --warning-container: #F3ECE0;
+
+      /* Focus */
+      --focus: #3B5243;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-md: 0.25rem;
+
+      /* Style rules */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--primary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Header */
+    .site-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .kicker-latin {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .site-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .site-subtitle {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.45;
+    }
+
+    /* Vertical cinnabar seal stamp (one per page) */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      border-radius: var(--rounded);
+      user-select: none;
+      line-height: 1.2;
+      background-color: var(--background);
+    }
+
+    /* Status & Utility Bar */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value.is-alert {
+      color: var(--tertiary);
+    }
+
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-subtle {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+    }
+
+    .btn-danger-armed {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-error);
+    }
+
+    .btn-danger-armed:hover:not(:disabled) {
+      background-color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Top Horizontal Tabs */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    .tab-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.8;
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-badge {
+      background-color: var(--background);
+      color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    @keyframes fadePanel {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Washi Cards & Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .washi-card.is-cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card.is-sumi {
+      border-left: var(--rule-sumi-left);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .card-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .washi-card.is-cinnabar .card-icon {
+      color: var(--tertiary);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-2xs) var(--space-sm);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+
+    .washi-card.is-cinnabar .card-tag {
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+
+    .card-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .card-list li strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .washi-card.is-cinnabar .card-list li strong {
+      color: var(--tertiary);
+    }
+
+    .callout-note {
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .callout-title {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--surface-paper);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .compare-table th {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+
+    .compare-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tr:hover td {
+      background-color: var(--surface-container-low);
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* 6-Step Meeting SVG Flow Grid */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(168px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flow-step {
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      position: relative;
+    }
+
+    .flow-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .flow-num {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .flow-svg-box {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .flow-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .flow-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Mini Scenario Trainer inside Tab 1 */
+    .mini-drill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mini-drill-card {
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .mini-drill-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .mini-drill-btn {
+      min-height: 44px;
+      flex: 1 1 110px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mini-drill-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .mini-drill-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .mini-drill-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .mini-feedback {
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: none;
+    }
+
+    .mini-feedback.is-visible {
+      display: block;
+    }
+
+    /* Tab 2: Search + Accordions */
+    .search-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      flex: 1 1 280px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .filter-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .filter-chip.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .accordion-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .accordion-card {
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: none;
+      border-left: var(--rule-moss-left);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .accordion-num {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    .accordion-meta {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .accordion-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: var(--space-lg);
+      border-top: var(--rule-linen);
+      gap: var(--space-md);
+    }
+
+    .accordion-body.is-open {
+      display: grid;
+    }
+
+    .note-group {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .note-group:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .note-group-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .note-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .note-list li {
+      line-height: 1.65;
+    }
+
+    .note-key {
+      font-weight: 600;
+      color: var(--on-surface);
+      background-color: var(--primary-container);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+    }
+
+    mark.search-hl {
+      background-color: var(--warning-container);
+      color: var(--on-surface);
+      padding: 0 2px;
+      border-bottom: 2px solid var(--tertiary);
+    }
+
+    /* Tab 3 & Tab 4: Quiz & Wrong-Question Practice */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .quiz-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .q-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .q-nav-dot {
+      min-width: 38px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .q-nav-dot:hover {
+      background-color: var(--surface-container);
+    }
+
+    .q-nav-dot.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .q-nav-dot.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-card.state-correct {
+      border-left: var(--rule-moss-left);
+    }
+
+    .question-card.state-wrong {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .question-num {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .question-tag {
+      font-size: 0.75rem;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .question-tag.is-focus {
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: var(--tertiary-container);
+      font-weight: 600;
+    }
+
+    .question-stem {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface-variant);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .explanation-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    .explanation-box.is-wrong-box {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .explanation-verdict {
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .verdict-ok {
+      color: var(--positive);
+    }
+
+    .verdict-no {
+      color: var(--tertiary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+
+    .empty-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .empty-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    .inline-notice {
+      font-size: 0.875rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for card density */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 420px) {
+      .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+
+      .site-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        letter-spacing: 0.12em;
+        padding: var(--space-xs) var(--space-sm);
+      }
+
+      .tab-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .status-metrics {
+        gap: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="site-header">
+      <div>
+        <div class="kicker"><span class="kicker-latin">CIVICS CH.05</span> ・ 國中七年級社會（公民）</div>
+        <h1 class="site-title">學生權利與班會民主互動複習</h1>
+        <p class="site-subtitle">第五章：學生權利與校園生活｜重點對照、逐條講義檢索與 20 題模擬測驗</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">公民第五章</div>
+    </header>
+
+    <section class="status-strip" aria-label="學習進度與工具列">
+      <div class="status-metrics">
+        <div class="metric-item">
+          <span class="metric-label">測驗作答</span>
+          <span class="metric-value" id="stat-answered">0 / 20</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">目前正確率</span>
+          <span class="metric-value" id="stat-accuracy">—</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">錯題收錄</span>
+          <span class="metric-value" id="stat-wrong-count">0 題</span>
+        </div>
+      </div>
+      <div class="status-actions">
+        <span class="inline-notice" id="status-feedback" role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn-subtle" id="btn-export-notes" onclick="exportWrongNotes()">匯出錯題筆記</button>
+        <button type="button" class="btn btn-subtle" id="btn-reset-all" onclick="handleResetAll(this)">重設學習紀錄</button>
+      </div>
+    </section>
+
+    <nav class="tab-nav" role="tablist" aria-label="複習單元切換">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-compare" aria-selected="true" aria-controls="panel-compare" onclick="switchTab('compare')">
+        <span class="tab-index">01</span>
+        <span>段考必考易混淆對照表</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-notes" aria-selected="false" aria-controls="panel-notes" onclick="switchTab('notes')">
+        <span class="tab-index">02</span>
+        <span>第五章完整講義逐條複習</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+        <span class="tab-index">03</span>
+        <span>20 題精選單選測驗</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-wrong" aria-selected="false" aria-controls="panel-wrong" onclick="switchTab('wrong')">
+        <span class="tab-index">04</span>
+        <span>錯題重練區</span>
+        <span class="tab-badge" id="tab-wrong-badge">0</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- PANEL 1: 段考必考易混淆對照表 -->
+      <section class="tab-panel is-active" id="panel-compare" role="tabpanel" aria-labelledby="tab-btn-compare">
+        <!-- 對照一：四大學生權利 -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">一、學生的四大核心權利對照</h2>
+            <p class="section-desc">依據《憲法》、《世界人權宣言》與《教育基本法》保障學生權利</p>
+          </div>
+          <div class="card-grid-4">
+            <article class="washi-card">
+              <div class="card-header">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 19.5V6a2 2 0 0 1 2-2h12v14H6a2 2 0 0 0-2 2Z"/>
+                  <path d="M8 8h6M8 12h4"/>
+                </svg>
+                <h3 class="card-title">受教育權</h3>
+              </div>
+              <span class="card-tag">權利與義務兼具</span>
+              <ul class="card-list">
+                <li><strong>法律來源：</strong>我國《憲法》規定人民有受國民教育的權利與義務；《世界人權宣言》提到「人人都有受教育的權利」。</li>
+                <li><strong>教育目的：</strong>培育擁有健全人格、民主素養、法治觀念與國際視野的國民。</li>
+              </ul>
+            </article>
+
+            <article class="washi-card">
+              <div class="card-header">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <circle cx="12" cy="7" r="3"/>
+                  <path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>
+                </svg>
+                <h3 class="card-title">學習權</h3>
+              </div>
+              <span class="card-tag">學生是學習主體</span>
+              <ul class="card-list">
+                <li><strong>核心內涵：</strong>個人「自主學習」和「知識獲取」的權利。</li>
+                <li><strong>學校落實：</strong>教師教學、課程規劃、管教措施、生涯與校舍規劃等，都應正視學生學習與成長需求。</li>
+              </ul>
+            </article>
+
+            <article class="washi-card is-sumi">
+              <div class="card-header">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/>
+                  <path d="M9.5 12.5l1.8 1.8 3.2-3.6"/>
+                </svg>
+                <h3 class="card-title">身體自主權</h3>
+              </div>
+              <span class="card-tag">身心管理與界線</span>
+              <ul class="card-list">
+                <li><strong>核心內涵：</strong>一個人對自己「身心管理」的權利及能力。</li>
+                <li><strong>校園實踐：</strong>未經本人同意，無論是誰都不能任意碰觸、侵犯；同時要「尊重他人」的身體自主權。</li>
+              </ul>
+            </article>
+
+            <article class="washi-card is-cinnabar">
+              <div class="card-header">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="14" rx="1"/>
+                  <path d="M8 10h8M8 14h5"/>
+                </svg>
+                <h3 class="card-title">人格發展權</h3>
+              </div>
+              <span class="card-tag">隱私權與名譽權</span>
+              <ul class="card-list">
+                <li><strong>核心內涵：</strong>關於人的「價值」與「尊嚴」，包含健康、<strong>名譽</strong>與<strong>隱私</strong>。</li>
+                <li><strong>易考陷阱：</strong>言語辱罵侵犯「名譽」；未經同意翻書包、聯絡簿、信件或訊息侵犯「隱私權」（屬於人格發展權）。</li>
+              </ul>
+            </article>
+          </div>
+          <div class="callout-note">
+            <div class="callout-title">權益維護、救濟與教師管教界線</div>
+            <div>《教育基本法》明定學生不受任何形式霸凌（專線 <strong>1953</strong>）；權益受學校不當侵害時可向「<strong>學生申訴評議委員會</strong>」救濟。權利有限制，老師管教秩序是為了「<strong>維護多數人的受教權</strong>」。</div>
+          </div>
+        </div>
+
+        <!-- 對照二：提案 vs 動議 與 表決原則 -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">二、提案 vs 動議 ＆ 表決原則對照</h2>
+            <p class="section-desc">段考高頻考點：提出時機、形式、成立門檻與同票處理</p>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">比較項目</th>
+                  <th scope="col">提案</th>
+                  <th scope="col">動議</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>提出時機</strong></td>
+                  <td>會議召開「<strong>前</strong>」提出</td>
+                  <td>開會「<strong>進行中</strong>」提出</td>
+                </tr>
+                <tr>
+                  <td><strong>呈現形式</strong></td>
+                  <td>以「<strong>書面</strong>」呈現</td>
+                  <td>以「<strong>口頭</strong>」提出</td>
+                </tr>
+                <tr>
+                  <td><strong>成立門檻（附署／附議）</strong></td>
+                  <td>需經「<strong>一位</strong>」以上出席人「<strong>附署</strong>」</td>
+                  <td>需經「<strong>一位</strong>」以上出席人「<strong>附議</strong>」</td>
+                </tr>
+                <tr>
+                  <td><strong>其他無關議題</strong></td>
+                  <td colspan="2">與原本提案無關的其他議題，可在「<strong>臨時動議</strong>」階段提出討論</td>
+                </tr>
+                <tr>
+                  <td><strong>表決順序與結果原則</strong></td>
+                  <td colspan="2">「<strong>先</strong>」提議（名），「<strong>先</strong>」表決；表決結果必須依照「<strong>多數決</strong>」原則</td>
+                </tr>
+                <tr>
+                  <td><strong>同票處理方式</strong></td>
+                  <td colspan="2">「<strong>對事</strong>」的表決 → 由「<strong>主席</strong>」決定是否加入投票；「<strong>對人</strong>」的表決 → 由「<strong>抽籤</strong>」決定</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 對照三：權宜問題 vs 秩序問題 -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">三、權宜問題 vs 秩序問題（段考必考區分）</h2>
+            <p class="section-desc">先分清楚是「外部突發干擾」還是「內部議事程序錯誤」</p>
+          </div>
+          <div class="card-grid-2">
+            <article class="washi-card">
+              <div class="card-header">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M12 4v6M12 14v2"/>
+                  <path d="M10.2 3.8L3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.8 3.8a2 2 0 0 0-3.6 0Z"/>
+                </svg>
+                <h3 class="card-title">權宜問題</h3>
+              </div>
+              <span class="card-tag">外部突發干擾・阻礙會議進行</span>
+              <ul class="card-list">
+                <li><strong>定義：</strong>對於議場偶發的「<strong>緊急事件</strong>」，足以影響議場全體或個人權利。</li>
+                <li><strong>處理目的：</strong>排除「<strong>阻礙會議進行</strong>」的事故，由主席裁決處理。</li>
+                <li><strong>課本實例：</strong>議場發生喧嚷使人聽不清發言、走廊消防警鈴大作影響秩序。</li>
+              </ul>
+            </article>
+
+            <article class="washi-card is-cinnabar">
+              <div class="card-header">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 7h16M4 12h10M4 17h13"/>
+                  <path d="M18 11l3 3-3 3"/>
+                </svg>
+                <h3 class="card-title">秩序問題</h3>
+              </div>
+              <span class="card-tag">內部程序錯誤・請求主席糾正</span>
+              <ul class="card-list">
+                <li><strong>定義：</strong>議題進行中發生「<strong>程序的錯誤</strong>」，或其他事件足以破壞議事的秩序。</li>
+                <li><strong>處理目的：</strong>改正會議本身進行中的錯誤，出席人可以請求「<strong>主席</strong>」糾正。</li>
+                <li><strong>課本實例：</strong>發言超出議題範圍離題、主席未依正確議事程序進行班會流程。</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout-note">
+            <div class="callout-title">情境即時分辨練習（點擊判斷）</div>
+            <div class="mini-drill-grid" id="mini-drill-container"></div>
+          </div>
+        </div>
+
+        <!-- 對照四：班會六大流程（純 SVG 圖示）與四大角色職責 -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">四、班會六大標準流程（純 SVG 步驟圖解）</h2>
+            <p class="section-desc">依序記憶標準會議程序，注意「司儀」不可寫成司機</p>
+          </div>
+
+          <div class="flow-grid">
+            <article class="flow-step">
+              <div class="flow-step-top">
+                <span class="flow-num">STEP 01</span>
+              </div>
+              <div class="flow-svg-box">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="32" cy="18" r="6"/>
+                  <path d="M22 33c0-5 4.5-8 10-8s10 3 10 8"/>
+                  <circle cx="15" cy="30" r="4.5"/>
+                  <path d="M8 44c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>
+                  <circle cx="49" cy="30" r="4.5"/>
+                  <path d="M42 44c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>
+                  <path d="M12 53h40" stroke="var(--primary)"/>
+                </svg>
+              </div>
+              <h3 class="flow-title">選出工作人員</h3>
+              <p class="flow-desc">選出「主席」、「司儀」（不可寫成司機）、「紀錄」，使會議順利進行。</p>
+            </article>
+
+            <article class="flow-step">
+              <div class="flow-step-top">
+                <span class="flow-num">STEP 02</span>
+              </div>
+              <div class="flow-svg-box">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 48h28"/>
+                  <path d="M24 48V24h16v24"/>
+                  <path d="M20 24h24"/>
+                  <path d="M32 14v-4" stroke="var(--primary)"/>
+                  <path d="M22 17l-3-3" stroke="var(--primary)"/>
+                  <path d="M42 17l3-3" stroke="var(--primary)"/>
+                </svg>
+              </div>
+              <h3 class="flow-title">宣布開會</h3>
+              <p class="flow-desc">由「主席」宣布本次會議名稱與開會目的。</p>
+            </article>
+
+            <article class="flow-step">
+              <div class="flow-step-top">
+                <span class="flow-num">STEP 03</span>
+              </div>
+              <div class="flow-svg-box">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="14" y="10" width="36" height="44" rx="2"/>
+                  <path d="M22 21h20"/>
+                  <path d="M22 30h20"/>
+                  <path d="M22 39h13"/>
+                  <path d="M41 38l3 3 5-5" stroke="var(--primary)"/>
+                </svg>
+              </div>
+              <h3 class="flow-title">報告事項</h3>
+              <p class="flow-desc">由「主席」及各「班級幹部」依序進行工作報告。</p>
+            </article>
+
+            <article class="flow-step">
+              <div class="flow-step-top">
+                <span class="flow-num">STEP 04</span>
+              </div>
+              <div class="flow-svg-box">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="10" y="12" width="24" height="16" rx="2"/>
+                  <path d="M16 20h12"/>
+                  <path d="M30 28l4 6" stroke="var(--primary)"/>
+                  <rect x="26" y="34" width="28" height="18" rx="2" stroke="var(--primary)"/>
+                  <path d="M34 43l4 4 8-8" stroke="var(--primary)"/>
+                </svg>
+              </div>
+              <h3 class="flow-title">討論事項</h3>
+              <p class="flow-desc">提案（動議）→「討論」→「表決」。先提議先表決，採多數決原則。</p>
+            </article>
+
+            <article class="flow-step">
+              <div class="flow-step-top">
+                <span class="flow-num">STEP 05</span>
+              </div>
+              <div class="flow-svg-box">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h26a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7h-2a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4Z"/>
+                  <path d="M46 28h10" stroke="var(--tertiary)"/>
+                  <path d="M51 23v10" stroke="var(--tertiary)"/>
+                </svg>
+              </div>
+              <h3 class="flow-title">臨時動議</h3>
+              <p class="flow-desc">其他與原本提案無關的議題，可在此時口頭提出並附議討論。</p>
+            </article>
+
+            <article class="flow-step">
+              <div class="flow-step-top">
+                <span class="flow-num">STEP 06</span>
+              </div>
+              <div class="flow-svg-box">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="14" y="16" width="36" height="24" rx="2"/>
+                  <path d="M22 28h20"/>
+                  <path d="M12 48h40" stroke="var(--primary)"/>
+                  <circle cx="32" cy="48" r="3" fill="var(--primary)" stroke="none"/>
+                </svg>
+              </div>
+              <h3 class="flow-title">散會</h3>
+              <p class="flow-desc">由「主席」正式宣布本次會議流程結束。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 四大角色職責與學生自治三步驟 -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">五、班會四大角色職責 ＆ 學生自治三步驟</h2>
+            <p class="section-desc">分清主席、司儀、紀錄與列席老師的權責界線</p>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">角色代號</th>
+                  <th scope="col">是否由同學選出</th>
+                  <th scope="col">核心職責與表決原則</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="role-badge">A 主席</span></td>
+                  <td>是（三大工作人員之一）</td>
+                  <td>宣布開會與散會、進行工作報告、<strong>主持表決但以不參加表決為原則</strong>（對事同票時決定是否加入投票）、<strong>維持秩序，裁決權宜問題與秩序問題</strong>。</td>
+                </tr>
+                <tr>
+                  <td><span class="role-badge">B 司儀</span></td>
+                  <td>是（三大工作人員之一）</td>
+                  <td>負責<strong>宣達會議程序</strong>（注意不可寫成司機）。</td>
+                </tr>
+                <tr>
+                  <td><span class="role-badge">C 紀錄</span></td>
+                  <td>是（三大工作人員之一）</td>
+                  <td>負責記錄會議討論與表決結果。</td>
+                </tr>
+                <tr>
+                  <td><span class="role-badge">D 老師</span></td>
+                  <td>否（僅列席指導）</td>
+                  <td><strong>不參與任何意見也不加入表決</strong>，僅在必要時站在輔導立場提供指導。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-note">
+            <div class="callout-title">學生自治實施三步驟（須遵守社會規範、國家法律與校規）</div>
+            <div>① <strong>成立「自治組織」</strong>（組織班會、學生社團） → ② <strong>訂定「自治規範」</strong>（制定班級公約、社團組織章程） → ③ <strong>推展各項「自治活動」</strong>（討論班服、舉辦社團活動）。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: 第五章完整講義逐條複習 -->
+      <section class="tab-panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-btn-notes">
+        <div class="search-panel">
+          <div class="search-row">
+            <div class="field-group">
+              <label class="field-label" for="notes-search-input">關鍵字即時搜尋講義重點</label>
+              <input type="search" id="notes-search-input" class="search-input" placeholder="輸入關鍵字，例如：1953、附署、隱私、權宜、多數決、學生自治…" oninput="handleNotesSearch(this.value)">
+            </div>
+            <button type="button" class="btn" onclick="expandAllNotes(true)">全部展開</button>
+            <button type="button" class="btn" onclick="expandAllNotes(false)">全部收合</button>
+            <button type="button" class="btn btn-subtle" onclick="clearNotesSearch()">清除搜尋</button>
+          </div>
+          <div class="chip-row" aria-label="熱門考前關鍵字">
+            <span class="chip-label">快篩關鍵字：</span>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('教育基本法')">教育基本法</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('身體自主權')">身體自主權</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('人格發展權')">人格發展權</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('1953')">1953</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('學生申訴')">學生申訴</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('學生自治')">學生自治</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('附署')">附署／附議</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('權宜問題')">權宜問題</button>
+            <button type="button" class="filter-chip" onclick="applyQuickKeyword('秩序問題')">秩序問題</button>
+          </div>
+          <div class="section-desc" id="notes-match-summary">顯示全部 5 大主題講義</div>
+        </div>
+
+        <div class="accordion-stack" id="notes-accordion-container"></div>
+      </section>
+
+      <!-- PANEL 3: 20 題精選單選測驗 -->
+      <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz">
+        <div class="quiz-toolbar">
+          <div class="quiz-filters" role="group" aria-label="測驗題目篩選">
+            <button type="button" class="filter-chip is-active" id="quiz-filter-all" onclick="setQuizFilter('all')">全部 20 題</button>
+            <button type="button" class="filter-chip" id="quiz-filter-rights" onclick="setQuizFilter('rights')">學生權利與救濟 (6題)</button>
+            <button type="button" class="filter-chip" id="quiz-filter-meeting" onclick="setQuizFilter('meeting')">學生自治與班會規則 (10題)</button>
+            <button type="button" class="filter-chip" id="quiz-filter-order" onclick="setQuizFilter('order')">權宜 vs 秩序情境強化 (4題)</button>
+          </div>
+          <button type="button" class="btn btn-subtle" id="btn-reset-quiz" onclick="handleResetQuiz(this)">全部重新作答</button>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">題號快速跳轉（作答狀態總覽）</h2>
+            <p class="section-desc">點擊題號捲動至該題；答錯題目將自動收錄至「錯題重練區」</p>
+          </div>
+          <div class="q-nav-grid" id="quiz-nav-grid"></div>
+        </div>
+
+        <div class="quiz-list" id="quiz-list-container"></div>
+      </section>
+
+      <!-- PANEL 4: 錯題重練區 -->
+      <section class="tab-panel" id="panel-wrong" role="tabpanel" aria-labelledby="tab-btn-wrong">
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">錯題自動收納與反覆重練</h2>
+            <p class="section-desc">答對後可閱讀詳解並手動移出錯題區；重新測驗答對亦會持續追蹤</p>
+          </div>
+          <div id="wrong-panel-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>內容完全依據《七年級社會（公民）第五章：學生權利與校園生活》講義編製</span>
+      <span>支援本機學習狀態保存・無外部連結</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. SOURCE DATA (100% Grounded in User Source Context)
+    // =========================================================================
+
+    const MINI_DRILLS = [
+      {
+        id: `md1`,
+        prompt: `情境一：班會進行時，走廊消防警鈴突然大作，影響全班開會秩序。`,
+        answer: `權宜`,
+        reason: `屬於議場偶發的「外部突發緊急事件」，足以阻礙會議進行，應提出「權宜問題」。`
+      },
+      {
+        id: `md2`,
+        prompt: `情境二：討論班遊地點時，某位同學發言內容一直在聊昨天看的漫畫，完全離題。`,
+        answer: `秩序`,
+        reason: `屬於議題進行中「發言超出議題範圍」的內部議事錯誤，應提出「秩序問題」請求主席糾正。`
+      },
+      {
+        id: `md3`,
+        prompt: `情境三：議場發生喧嚷，導致現場同學都聽不清楚發言人的聲音。`,
+        answer: `權宜`,
+        reason: `屬於阻礙會議進行的偶發事故，影響全體權利，應提出「權宜問題」排除。`
+      },
+      {
+        id: `md4`,
+        prompt: `情境四：報告事項結束後，主席跳過討論事項，未依正確議事程序進行班會流程。`,
+        answer: `秩序`,
+        reason: `屬於「主席未依正確議事程序進行」的程序錯誤，應提出「秩序問題」請求改正。`
+      }
+    ];
+
+    const LECTURE_SECTIONS = [
+      {
+        id: `sec1`,
+        num: `【一】`,
+        title: `校園中的權利與維護`,
+        meta: `國際人權・憲法・教育目的與學校功能`,
+        groups: [
+          {
+            subtitle: `1. 國際與我國憲法規範`,
+            items: [
+              `<span class="note-key">國際人權規範</span>：《世界人權宣言》中提到「人人都有受教育的權利」。`,
+              `<span class="note-key">我國憲法規定</span>：我們《憲法》規定，人民有受國民教育的「權利與義務」。`
+            ]
+          },
+          {
+            subtitle: `2. 教育目的、個人成長與學校功能`,
+            items: [
+              `<span class="note-key">教育目的</span>：培育國民擁有「健全」人格、「民主」素養、「法治」觀念、國際視野。`,
+              `<span class="note-key">個人成長</span>：透過教育可以學習「知識技能」，追求理想的生活，達成個人成就。`,
+              `<span class="note-key">學校功能</span>：「學校教育」是達成受教育目標的途徑之一，透過課程與活動設計協助發現自我潛能；藉由團體生活學習人際互動，了解如何遵守規範，尊重彼此權利。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec2`,
+        num: `【二】`,
+        title: `學生的權利（四大核心權利）`,
+        meta: `受教育權與學習權・身體自主權・人格發展權`,
+        groups: [
+          {
+            subtitle: `1. 受教育權與學習權`,
+            items: [
+              `<span class="note-key">受教育權</span>是《憲法》保障人民接受教育的權利；<span class="note-key">學習權</span>是個人「自主學習」和「知識獲取」的權利。`,
+              `「學生」是學習的主體，舉凡教師的教學、學校課程規劃、管教措施、生涯規劃與校舍規劃等，都應正視其學習與成長的需求。`
+            ]
+          },
+          {
+            subtitle: `2. 身體自主權`,
+            items: [
+              `<span class="note-key">身體自主權</span>是指一個人對自己「身心管理」的權利及能力。`,
+              `每個人都是自己身心的主人，有權利保護自己，未經本人同意，無論是誰都不能任意碰觸、侵犯。`,
+              `除了要學習愛惜自己身體與心理，也要「尊重他人」的身體自主權。`
+            ]
+          },
+          {
+            subtitle: `3. 人格發展權（隱私權與名譽權）`,
+            items: [
+              `教育的目的在於培養健全的人格，<span class="note-key">人格權</span>指關於人的「價值」與「尊嚴」的權利，包括個人的「健康」、「名譽」與「隱私」等。`,
+              `在校園中，師生或同學之間都應該互相尊重，不宜任意以言語辱罵他人，造成「<span class="note-key">名譽受損</span>」。`,
+              `不宜在未經對方同意的情況下，擅自翻閱「私人物品」、「聯絡簿」、「信件」或訊息等，以免侵犯他人的「<span class="note-key">隱私</span>」。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec3`,
+        num: `【三】`,
+        title: `學生權利的維護與救濟`,
+        meta: `教育基本法・校園霸凌・1953專線・學生申訴評議委員會`,
+        groups: [
+          {
+            subtitle: `1. 反霸凌法律依據`,
+            items: [
+              `<span class="note-key">《教育基本法》</span>明確規定，學生應不受任何形式的霸凌行為，而造成身心的傷害。`
+            ]
+          },
+          {
+            subtitle: `2. 校園霸凌定義、類型、反歧視與求助管道`,
+            items: [
+              `<span class="note-key">霸凌定義</span>：同儕之間「故意」且具有「傷害性」的行為，「持續」或「重複」出現在固定的被害者身上，侵犯其「個人的身體自主權」、人格發展等權利，甚至影響正常生活的進行。`,
+              `<span class="note-key">常見類型</span>：「暴力（肢體）」攻擊、「言語辱罵」、排擠「弱勢（關係）」同學、「網路」霸凌等。`,
+              `<span class="note-key">反歧視原則</span>：任何人皆不能因「身體特徵」、「性別特質」、成績優劣、家庭、族群背景等因素而遭到嘲笑或霸凌。`,
+              `<span class="note-key">求助管道</span>：周遭同學遇到不友善對待應主動「關懷」，並向「父母」或「師長」尋求協助，或撥打教育部防治校園霸凌專線「<span class="note-key">1953</span>」。`
+            ]
+          },
+          {
+            subtitle: `3. 校內申訴救濟制度與教師管教界線`,
+            items: [
+              `<span class="note-key">申訴救濟</span>：在遵守法律和校規的前提下，若學生權益遭到學校不當侵害時，可透過「<span class="note-key">學生申訴評議</span>」委員會，理性解決問題，保障自身權益。`,
+              `<span class="note-key">權利界線與教師管教</span>：到學校接受教育不僅是善盡義務，也要尊重「他人權利」，了解權利是「有限制」的。老師管秩序是為了「<span class="note-key">維護多數人的受教權</span>（維持班級秩序、保障所有學生的學習權益）」。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec4`,
+        num: `【四】`,
+        title: `參與校園公共事務的態度與方式`,
+        meta: `生活公約・學生自治實施三步驟`,
+        groups: [
+          {
+            subtitle: `1. 遵守共同的規範`,
+            items: [
+              `個人權利必須與群體利益取得「<span class="note-key">平衡</span>」發展。`,
+              `在主張自己權利時，也應該「尊重他人」的權利，遵守大家所認同的規範（例如制定「<span class="note-key">生活公約</span>」，養成良好習慣、維護公共環境）。`
+            ]
+          },
+          {
+            subtitle: `2. 積極參與公共事務與學生自治三步驟`,
+            items: [
+              `在遵守「社會規範」和符合「校規」的情況下，可利用「班會」決定班級事務、參加「學生社團」等「<span class="note-key">學生自治</span>」組織。`,
+              `<span class="note-key">學生自治實施三步驟</span>：① 成立「自治組織」（組織班會、學生社團） → ② 訂定「自治規範」（制定班級公約、社團組織章程） → ③ 推展各項「自治活動」（討論班服、舉辦社團活動）。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `sec5`,
+        num: `【五】`,
+        title: `民主法治的養成：班會流程與議事規則`,
+        meta: `六大流程・提案與動議・四大角色・權宜問題 vs 秩序問題`,
+        groups: [
+          {
+            subtitle: `1. 會議精神與班會六大標準流程`,
+            items: [
+              `<span class="note-key">會議精神</span>：藉由召開「班會」學習「會議規範（開會）」程序，讓與會成員充分表達意見，培養理性溝通與協調能力。`,
+              `<span class="note-key">流程①</span> 選出「主席」、「司儀」（注意不可寫成司機）、「紀錄」→ 選出相關人員使會議順利進行。`,
+              `<span class="note-key">流程②</span> 宣布開會 → 由「主席」宣布會議名稱和開會目的。`,
+              `<span class="note-key">流程③</span> 報告事項 → 由「主席」及「班級幹部」進行工作報告。`,
+              `<span class="note-key">流程④</span> 討論事項 → 提案 →「討論」→「表決」。`,
+              `<span class="note-key">流程⑤</span> 「臨時動議」 → 其他與提案無關的議題可在此時提出討論。`,
+              `<span class="note-key">流程⑥</span> 散會 →「主席」宣布會議流程結束。`
+            ]
+          },
+          {
+            subtitle: `2. 提案 vs 動議 ＆ 表決同票處理`,
+            items: [
+              `<span class="note-key">提案（會前）</span>：在會議前以「書面」呈現「提案」，經「一位」以上出席人「<span class="note-key">附署</span>」。`,
+              `<span class="note-key">動議（會中）</span>：在開會時以「口頭」提出「動議」，經「一位」以上出席人「<span class="note-key">附議</span>」。`,
+              `<span class="note-key">表決順序與原則</span>：「先」提議（名），「先」表決，表決結果必須依照「<span class="note-key">多數決</span>」原則。`,
+              `<span class="note-key">同票處理方式</span>：「對事」的表決 → 由「主席」決定是否加入投票；「對人」的表決 → 由「抽籤」決定。`
+            ]
+          },
+          {
+            subtitle: `3. 班會四大角色職責對照`,
+            items: [
+              `<span class="note-key">A 主席</span>：主持表決但以不參加表決為原則；維持秩序，裁決權宜問題、秩序問題。`,
+              `<span class="note-key">B 司儀</span>：宣達會議程序。`,
+              `<span class="note-key">C 紀錄</span>：負責會議紀錄（選出之三大工作人員之一）。`,
+              `<span class="note-key">D 老師</span>：僅列席指導，不參與任何意見也不加入表決。`
+            ]
+          },
+          {
+            subtitle: `4. 權宜問題 vs 秩序問題（段考必考區分）`,
+            items: [
+              `<span class="note-key">權宜問題（外部突發干擾）</span>：對於議場偶發的「緊急事件」，足以影響議場全體或個人權利，可提出權宜問題 → 排除「阻礙會議進行」的事故（例如：議場發生喧嚷使人聽不清發言、走廊消防警鈴大作影響秩序）。`,
+              `<span class="note-key">秩序問題（內部程序錯誤）</span>：對於議題進行中發生「程序的錯誤」，或其他事件足以破壞議事的秩序，可提出秩序問題 → 改正會議本身進行中的錯誤，出席人可以請求「主席」糾正（例如：發言超出議題範圍離題、主席未依正確議事程序進行班會流程）。`
+            ]
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        category: `rights`,
+        catLabel: `學生權利與救濟`,
+        stem: `我國《憲法》規定人民有受國民教育的權利與義務，而明確規定「學生應不受任何形式的霸凌行為，而造成身心傷害」的是下列哪一部法律？`,
+        options: [
+          `《世界人權宣言》`,
+          `《兒童及少年福利與權益保障法》`,
+          `《教育基本法》`,
+          `《民法》`
+        ],
+        answer: 2,
+        explanation: `《教育基本法》明確保障學生的學習權、受教育權、身體自主權及人格發展權，並規定學生應不受任何形式的霸凌行為。`
+      },
+      {
+        id: 2,
+        category: `rights`,
+        catLabel: `學生權利與救濟`,
+        stem: `老師在課堂上未經小華同意，當著全班同學的面直接打開小華的書包檢查並大聲唸出他的私人日記，請問老師的行為主要侵犯了小華的哪一項權利？`,
+        options: [
+          `身體自主權`,
+          `人格發展權（隱私權）`,
+          `受教育權`,
+          `學生自治權`
+        ],
+        answer: 1,
+        explanation: `未經同意翻閱私人物品、聯絡簿、信件或訊息，屬於侵犯他人的「隱私權」，隱私權是「人格發展權」的重要內涵。`
+      },
+      {
+        id: 3,
+        category: `rights`,
+        catLabel: `學生權利與救濟`,
+        stem: `下列關於「校園霸凌」的構成要件與處理方式，何者敘述正確？`,
+        options: [
+          `同學之間偶爾發生一次口角爭執，就構成校園霸凌`,
+          `霸凌行為必須具備故意、傷害性，且持續或重複出現在固定被害者身上`,
+          `發現同學被霸凌時，為了避免惹禍上身應該假裝沒看到`,
+          `教育部防治校園霸凌的 24 小時免付費專線是 1995`
+        ],
+        answer: 1,
+        explanation: `(A)單一次衝突非霸凌，需具備「持續或重複」性；(C)應主動關懷並向父母、師長求助；(D)教育部反霸凌專線為「1953」（1995為生命線）。`
+      },
+      {
+        id: 4,
+        category: `rights`,
+        catLabel: `學生權利與救濟`,
+        stem: `小明認為自己的服裝儀容遭到學校不當處分，在遵守法律與校規的前提下，他可以透過校內的哪一個組織提出理性救濟？`,
+        options: [
+          `班級生活公約委員會`,
+          `學生申訴評議委員會`,
+          `學生社團聯合會`,
+          `班會主席團`
+        ],
+        answer: 1,
+        explanation: `當學生權益遭到學校不當侵害時，可向學校的「學生申訴評議委員會」提出申訴，保障自身權益。`
+      },
+      {
+        id: 5,
+        category: `rights`,
+        catLabel: `學生權利與救濟`,
+        stem: `在校園生活中，老師為了維持上課秩序而制止大聲喧嘩的同學，其最主要的正當理由為何？`,
+        options: [
+          `老師擁有絕對的權威，學生不能有任何意見`,
+          `學生在學校只有義務，沒有任何權利`,
+          `個人權利是有限制的，管教是為了尊重他人權利並保障多數人的受教權`,
+          `教師法規定老師可以隨意處罰學生`
+        ],
+        answer: 2,
+        explanation: `權利並非無限上綱，在學校接受教育必須尊重他人權利，老師維持秩序是為了保障全班同學的學習權與受教權。`
+      },
+      {
+        id: 6,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `學生自治是培養公民素養的重要途徑，下列關於「學生自治實施三步驟」的先後順序，何者正確？`,
+        options: [
+          `訂定自治規範 → 成立自治組織 → 推展自治活動`,
+          `成立自治組織 → 訂定自治規範 → 推展自治活動`,
+          `推展自治活動 → 成立自治組織 → 訂定自治規範`,
+          `成立自治組織 → 推展自治活動 → 訂定自治規範`
+        ],
+        answer: 1,
+        explanation: `學生自治三步驟依序為：① 成立自治組織（如班會、社團）→ ② 訂定自治規範（如班級公約、社團章程）→ ③ 推展各項自治活動（如舉辦社團活動）。`
+      },
+      {
+        id: 7,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `下列哪一項行為「不屬於」學生自治的範疇？`,
+        options: [
+          `召開班會討論校慶園遊會的攤位主題`,
+          `制定並表決通過班級生活公約`,
+          `學生會自行修改國家《教育基本法》的條文`,
+          `社團成員共同規劃成果發表會活動`
+        ],
+        answer: 2,
+        explanation: `學生自治是在遵守國家法律和「校規」的前提下處理校園與班級事務，學生無權修改國家法律。`
+      },
+      {
+        id: 8,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `召開班會時，為了讓會議順利進行，必須先選出相關工作人員，下列哪一項「不是」班會一開始選出的三大工作人員？`,
+        options: [
+          `主席`,
+          `司儀`,
+          `紀錄`,
+          `導師`
+        ],
+        answer: 3,
+        explanation: `班會一開始由同學選出「主席」、「司儀」、「紀錄」三人；「老師（導師）」是列席指導者，並非選出的會議工作人員。`
+      },
+      {
+        id: 9,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `在班會進行過程中，負責「宣達會議程序（例如宣布報告事項、討論事項開始）」的是哪一個角色？`,
+        options: [
+          `主席`,
+          `司儀`,
+          `紀錄`,
+          `老師`
+        ],
+        answer: 1,
+        explanation: `「司儀」負責宣達會議程序；「主席」負責主持會議、主持表決及裁決權宜與秩序問題。`
+      },
+      {
+        id: 10,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `關於老師在學生召開班會時的角色定位，下列敘述何者正確？`,
+        options: [
+          `老師是當然主席，負責主持整場班會`,
+          `老師擁有兩票表決權，可在意見分歧時直接決定結果`,
+          `老師不參與任何意見也不加入表決，僅在必要時提供指導`,
+          `老師負責撰寫班會紀錄並宣布散會`
+        ],
+        answer: 2,
+        explanation: `班會是學生自治的練習，老師站在輔導立場，不參與討論意見也不加入表決。`
+      },
+      {
+        id: 11,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `在班會召開「前」，同學以「書面」形式提出討論事項稱為「提案」，這份提案必須經過幾位以上出席人「附署」才能成立？`,
+        options: [
+          `一位`,
+          `三位`,
+          `五位`,
+          `全班半數`
+        ],
+        answer: 0,
+        explanation: `會前書面提出稱為「提案」，需經「一位」以上出席人「附署」；會中口頭提出稱為「動議」，需經「一位」以上出席人「附議」。`
+      },
+      {
+        id: 12,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `在開會「進行中」，同學以「口頭」方式提出建議稱為「動議」，這項動議必須經過幾位以上出席人「附議」才能進入討論？`,
+        options: [
+          `一位`,
+          `二位`,
+          `三位`,
+          `不需要附議`
+        ],
+        answer: 0,
+        explanation: `開會時口頭提出「動議」，需經「一位」以上出席人「附議」方能成立並進行討論。`
+      },
+      {
+        id: 13,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `班會討論園遊會擺攤項目時，同學提出了三個不同的方案，請問主席應該依照什麼順序進行表決？`,
+        options: [
+          `最後提議的方案最先表決`,
+          `贊成聲音最大的方案最先表決`,
+          `最先提議的方案最先表決（先提議，先表決）`,
+          `由主席自己決定要先表決哪一個`
+        ],
+        answer: 2,
+        explanation: `議事規則的表決順序為「先提議（名），先表決」，且表決結果需依照「多數決」原則。`
+      },
+      {
+        id: 14,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `班會進行表決時，若遇到贊成與反對票數「同票」的情況，依據講義中的議事規則，應如何分別處理？`,
+        options: [
+          `不論對事或對人，一律由主席直接決定結果`,
+          `不論對事或對人，一律交由列席導師投票裁決`,
+          `「對事」的表決由主席決定是否加入投票；「對人」的表決由抽籤決定`,
+          `「對事」的表決由抽籤決定；「對人」的表決由主席加入投票`
+        ],
+        answer: 2,
+        explanation: `依據班會討論事項的表決規則：同票時，「對事」的表決由「主席」決定是否加入投票；「對人」的表決由「抽籤」決定。`
+      },
+      {
+        id: 15,
+        category: `order`,
+        catLabel: `權宜 vs 秩序情境強化`,
+        stem: `班會正在進行討論事項時，走廊的消防警鈴突然大作，刺耳聲響嚴重影響全班開會的秩序與進行。此時出席同學應向主席提出哪一種問題？`,
+        options: [
+          `權宜問題，請主席排除阻礙會議進行的外部突發事故`,
+          `秩序問題，請主席糾正議事程序中的離題行為`,
+          `臨時動議，要求等到散會後再行處理`,
+          `書面提案，請一位以上同學附署後才可反應`
+        ],
+        answer: 0,
+        explanation: `走廊消防警鈴大作屬於議場偶發的「緊急事件」（外部突發干擾），足以阻礙會議進行並影響全體權利，應提出「權宜問題」。`
+      },
+      {
+        id: 16,
+        category: `order`,
+        catLabel: `權宜 vs 秩序情境強化`,
+        stem: `班會討論「校慶園遊會攤位主題」時，輪到阿凱發言，但阿凱卻一直講自己週末去哪裡玩，發言內容完全超出議題範圍。此時出席同學應提出下列何者請求主席糾正？`,
+        options: [
+          `權宜問題，排除阻礙會議進行的外部事故`,
+          `秩序問題，改正議題進行中發言離題的程序錯誤`,
+          `臨時動議，將週末旅遊改為本次班會新提案`,
+          `學生申訴，向學生申訴評議委員會檢舉`
+        ],
+        answer: 1,
+        explanation: `「發言超出議題範圍（離題）」屬於議題進行中發生的內部程序或議事秩序錯誤，出席人應提出「秩序問題」，請求「主席」糾正。`
+      },
+      {
+        id: 17,
+        category: `order`,
+        catLabel: `權宜 vs 秩序情境強化`,
+        stem: `班會進行到「報告事項」剛結束時，主席卻未依正確流程進行「討論事項」，就直接宣布進入「臨時動議」準備散會。發現程序有誤的同學，應舉手提出什麼問題？`,
+        options: [
+          `權宜問題，因為這是議場外突然發生的緊急狀況`,
+          `秩序問題，請求主席改正未依正確議事程序進行的錯誤`,
+          `口頭動議，需先經兩位以上同學附議才能提醒主席`,
+          `書面附署，等到下次班會再提出討論`
+        ],
+        answer: 1,
+        explanation: `「主席未依正確議事程序進行班會流程」屬於會議本身進行中的程序錯誤，出席人應提出「秩序問題」請求主席糾正。`
+      },
+      {
+        id: 18,
+        category: `order`,
+        catLabel: `權宜 vs 秩序情境強化`,
+        stem: `班會進行討論時，議場內突然發生喧嚷聲，大到讓在場同學完全聽不清楚發言者的內容。針對這種情況，出席同學可以提出下列哪一種問題？`,
+        options: [
+          `秩序問題，因為討論事項尚未經過書面附署`,
+          `權宜問題，因為偶發喧嚷阻礙會議進行並影響與會者權利`,
+          `臨時動議，因為此狀況與原本提案內容無關`,
+          `多數決表決，請全班舉手決定是否聽得清楚`
+        ],
+        answer: 1,
+        explanation: `「議場發生喧嚷使人聽不清發言」屬於足以影響議場全體或個人權利的偶發事件，可提出「權宜問題」排除阻礙會議進行的事故。`
+      },
+      {
+        id: 19,
+        category: `meeting`,
+        catLabel: `學生自治與班會規則`,
+        stem: `依據班會六大標準流程，若有「其他與原本提案無關的議題」想要在班會中提出討論，應該安排在下列哪一個階段提出？`,
+        options: [
+          `宣布開會`,
+          `報告事項`,
+          `臨時動議`,
+          `散會之後`
+        ],
+        answer: 2,
+        explanation: `班會六大標準流程依序為：①選出主席、司儀、紀錄 → ②宣布開會 → ③報告事項 → ④討論事項 → ⑤「臨時動議」（其他與提案無關的議題可在此時提出討論）→ ⑥散會。`
+      },
+      {
+        id: 20,
+        category: `rights`,
+        catLabel: `學生權利與救濟`,
+        stem: `綜合第五章所學，下列關於學生權利、反歧視原則與班會角色的敘述，何者完全正確？`,
+        options: [
+          `同學可以因為他人身體特徵、性別特質或成績優劣而加以嘲笑`,
+          `未經本人同意，師長或同學仍可隨意翻閱他人聯絡簿或私人訊息`,
+          `班會主席主持表決時，以不參加表決為原則，並負責裁決權宜與秩序問題`,
+          `《世界人權宣言》規定只有成年人才能享有受教育的權利`
+        ],
+        answer: 2,
+        explanation: `(A)違反反歧視原則；(B)未經同意翻閱聯絡簿或訊息侵犯人格發展權（隱私權）；(D)《世界人權宣言》提到「人人都有受教育的權利」。(C)正確符合班會主席職責。`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+
+    const STORAGE_FALLBACK_KEY = `civics_ch5_review_state_v1`;
+
+    let appState = {
+      activeTab: `compare`,
+      quizFilter: `all`,
+      answers: {},        // { [qId]: selectedIndex }
+      wrongPool: [],      // array of qIds auto-collected when answered wrong
+      wrongAttempts: {},  // { [qId]: selectedIndex } transient re-practice state in Tab 4
+      openAccordions: [`sec1`, `sec2`, `sec3`, `sec4`, `sec5`],
+      searchQuery: ``
+    };
+
+    function getStandaloneStorage() {
+      if (typeof window === `undefined`) return null;
+      if (window.notebookAppApi) return null;
+      try {
+        const key = `local` + `Storage`;
+        return window[key] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadAppState() {
+      let loaded = null;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          loaded = await window.notebookAppApi.getAppState();
+        } else {
+          const store = getStandaloneStorage();
+          if (store) {
+            const raw = store.getItem(STORAGE_FALLBACK_KEY);
+            if (raw) loaded = JSON.parse(raw);
+          }
+        }
+      } catch (e) {
+        loaded = null;
+      }
+
+      if (loaded && typeof loaded === `object`) {
+        if (typeof loaded.activeTab === `string`) appState.activeTab = loaded.activeTab;
+        if (typeof loaded.quizFilter === `string`) appState.quizFilter = loaded.quizFilter;
+        if (loaded.answers && typeof loaded.answers === `object`) appState.answers = loaded.answers;
+        if (Array.isArray(loaded.wrongPool)) appState.wrongPool = loaded.wrongPool;
+        if (Array.isArray(loaded.openAccordions)) appState.openAccordions = loaded.openAccordions;
+        if (typeof loaded.searchQuery === `string`) appState.searchQuery = loaded.searchQuery;
+      }
+    }
+
+    async function persistAppState() {
+      const payload = {
+        activeTab: appState.activeTab,
+        quizFilter: appState.quizFilter,
+        answers: appState.answers,
+        wrongPool: appState.wrongPool,
+        openAccordions: appState.openAccordions,
+        searchQuery: appState.searchQuery
+      };
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(payload);
+        } else {
+          const store = getStandaloneStorage();
+          if (store) {
+            store.setItem(STORAGE_FALLBACK_KEY, JSON.stringify(payload));
+          }
+        }
+      } catch (e) {
+        // Ignore storage write quota errors silently
+      }
+    }
+
+    // =========================================================================
+    // 3. TAB SWITCHING & GLOBAL STATS
+    // =========================================================================
+
+    function switchTab(tabKey) {
+      const validTabs = [`compare`, `notes`, `quiz`, `wrong`];
+      if (!validTabs.includes(tabKey)) return;
+      appState.activeTab = tabKey;
+
+      for (const key of validTabs) {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        const panel = document.getElementById(`panel-${key}`);
+        const isTarget = key === tabKey;
+        if (btn) btn.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+        if (panel) {
+          if (isTarget) {
+            panel.classList.add(`is-active`);
+          } else {
+            panel.classList.remove(`is-active`);
+          }
+        }
+      }
+
+      if (tabKey === `wrong`) {
+        renderWrongPanel();
+      }
+      persistAppState();
+    }
+
+    function updateGlobalStats() {
+      const total = QUIZ_QUESTIONS.length;
+      const answeredIds = Object.keys(appState.answers);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+
+      for (const idStr of answeredIds) {
+        const q = QUIZ_QUESTIONS.find((item) => String(item.id) === idStr);
+        if (q && appState.answers[idStr] === q.answer) {
+          correctCount += 1;
+        }
+      }
+
+      const statAnswered = document.getElementById(`stat-answered`);
+      const statAccuracy = document.getElementById(`stat-accuracy`);
+      const statWrong = document.getElementById(`stat-wrong-count`);
+      const badgeWrong = document.getElementById(`tab-wrong-badge`);
+
+      if (statAnswered) statAnswered.textContent = `${answeredCount} / ${total}`;
+      if (statAccuracy) {
+        statAccuracy.textContent = answeredCount > 0
+          ? `${Math.round((correctCount / answeredCount) * 100)}% (${correctCount}/${answeredCount})`
+          : `—`;
+      }
+
+      const wrongLen = appState.wrongPool.length;
+      if (statWrong) {
+        statWrong.textContent = `${wrongLen} 題`;
+        if (wrongLen > 0) {
+          statWrong.classList.add(`is-alert`);
+        } else {
+          statWrong.classList.remove(`is-alert`);
+        }
+      }
+      if (badgeWrong) {
+        badgeWrong.textContent = String(wrongLen);
+      }
+    }
+
+    function showStatusNotice(message) {
+      const el = document.getElementById(`status-feedback`);
+      if (!el) return;
+      el.textContent = message;
+      setTimeout(() => {
+        if (el.textContent === message) el.textContent = ``;
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 4. TAB 1: MINI SCENARIO DRILLS (權宜 vs 秩序)
+    // =========================================================================
+
+    function renderMiniDrills() {
+      const container = document.getElementById(`mini-drill-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (const drill of MINI_DRILLS) {
+        html += `
+          <div class="mini-drill-card" id="drill-${drill.id}">
+            <div style="font-weight: 500;">${drill.prompt}</div>
+            <div class="mini-drill-actions">
+              <button type="button" class="mini-drill-btn" onclick="checkMiniDrill('${drill.id}', '權宜', this)">權宜問題</button>
+              <button type="button" class="mini-drill-btn" onclick="checkMiniDrill('${drill.id}', '秩序', this)">秩序問題</button>
+            </div>
+            <div class="mini-feedback" id="drill-fb-${drill.id}"></div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function checkMiniDrill(drillId, choice, btnEl) {
+      const drill = MINI_DRILLS.find((d) => d.id === drillId);
+      if (!drill) return;
+      const card = document.getElementById(`drill-${drillId}`);
+      const fb = document.getElementById(`drill-fb-${drillId}`);
+      if (!card || !fb) return;
+
+      const btns = card.querySelectorAll(`.mini-drill-btn`);
+      btns.forEach((b) => {
+        b.classList.remove(`is-correct`, `is-wrong`);
+      });
+
+      const isOk = choice === drill.answer;
+      btnEl.classList.add(isOk ? `is-correct` : `is-wrong`);
+      fb.classList.add(`is-visible`);
+      fb.innerHTML = isOk
+        ? `<strong style="color: var(--positive);">判斷正確：</strong>${drill.reason}`
+        : `<strong style="color: var(--tertiary);">再想一下：</strong>${drill.reason}`;
+    }
+
+    // =========================================================================
+    // 5. TAB 2: LECTURE NOTES SEARCH & ACCORDIONS
+    // =========================================================================
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+    }
+
+    function highlightPlainText(htmlString, query) {
+      if (!query) return htmlString;
+      const safeRegex = new RegExp(`(${escapeRegExp(query)})`, `gi`);
+      // Only highlight text outside HTML tags
+      return htmlString.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, text) => {
+        if (tag) return tag;
+        return text.replace(safeRegex, `<mark class="search-hl">$1</mark>`);
+      });
+    }
+
+    function stripTags(html) {
+      return html.replace(/<[^>]+>/g, ``);
+    }
+
+    function renderNotesAccordions() {
+      const container = document.getElementById(`notes-accordion-container`);
+      const summary = document.getElementById(`notes-match-summary`);
+      if (!container) return;
+
+      const q = appState.searchQuery.trim();
+      let matchedSections = 0;
+      let html = ``;
+
+      for (const sec of LECTURE_SECTIONS) {
+        let filteredGroups = sec.groups;
+        if (q) {
+          const qLower = q.toLowerCase();
+          const titleMatches = `${sec.num}${sec.title}${sec.meta}`.toLowerCase().includes(qLower);
+          if (!titleMatches) {
+            filteredGroups = sec.groups
+              .map((g) => {
+                const subMatches = g.subtitle.toLowerCase().includes(qLower);
+                if (subMatches) return g;
+                const matchingItems = g.items.filter((it) => stripTags(it).toLowerCase().includes(qLower));
+                if (matchingItems.length > 0) {
+                  return { subtitle: g.subtitle, items: matchingItems };
+                }
+                return null;
+              })
+              .filter(Boolean);
+          }
+          if (filteredGroups.length === 0) continue;
+        }
+
+        matchedSections += 1;
+        const isOpen = q ? true : appState.openAccordions.includes(sec.id);
+
+        let groupsHtml = ``;
+        for (const g of filteredGroups) {
+          let itemsHtml = ``;
+          for (const item of g.items) {
+            itemsHtml += `<li>${highlightPlainText(item, q)}</li>`;
+          }
+          groupsHtml += `
+            <div class="note-group">
+              <h4 class="note-group-title">${highlightPlainText(g.subtitle, q)}</h4>
+              <ul class="note-list">${itemsHtml}</ul>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="accordion-card">
+            <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" aria-controls="acc-body-${sec.id}" onclick="toggleAccordion('${sec.id}')">
+              <div class="accordion-title-wrap">
+                <span class="accordion-num">${sec.num}</span>
+                <span class="accordion-title">${highlightPlainText(sec.title, q)}</span>
+                <span class="accordion-meta">${highlightPlainText(sec.meta, q)}</span>
+              </div>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="accordion-body ${isOpen ? `is-open` : ``}" id="acc-body-${sec.id}">
+              ${groupsHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      if (matchedSections === 0) {
+        html = `
+          <div class="empty-state">
+            <h3 class="empty-title">找不到符合「${q.replace(/</g, `&lt;`)}」的講義內容</h3>
+            <p class="empty-desc">請試試其他課本關鍵字，例如：憲法、學習權、隱私、1953、附署、附議、權宜、秩序。</p>
+            <button type="button" class="btn btn-primary" onclick="clearNotesSearch()">清除搜尋條件</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      if (summary) {
+        summary.textContent = q
+          ? `搜尋「${q}」：共找到 ${matchedSections} 個相關講義主題`
+          : `顯示全部 ${LECTURE_SECTIONS.length} 大主題講義`;
+      }
+    }
+
+    function toggleAccordion(secId) {
+      const idx = appState.openAccordions.indexOf(secId);
+      if (idx === -1) {
+        appState.openAccordions.push(secId);
+      } else {
+        appState.openAccordions.splice(idx, 1);
+      }
+      renderNotesAccordions();
+      persistAppState();
+    }
+
+    function expandAllNotes(openAll) {
+      appState.openAccordions = openAll ? LECTURE_SECTIONS.map((s) => s.id) : [];
+      renderNotesAccordions();
+      persistAppState();
+    }
+
+    function handleNotesSearch(val) {
+      appState.searchQuery = val;
+      renderNotesAccordions();
+      persistAppState();
+    }
+
+    function applyQuickKeyword(kw) {
+      const input = document.getElementById(`notes-search-input`);
+      if (input) input.value = kw;
+      appState.searchQuery = kw;
+      renderNotesAccordions();
+      persistAppState();
+    }
+
+    function clearNotesSearch() {
+      const input = document.getElementById(`notes-search-input`);
+      if (input) input.value = ``;
+      appState.searchQuery = ``;
+      renderNotesAccordions();
+      persistAppState();
+    }
+
+    // =========================================================================
+    // 6. TAB 3: 20-QUESTION QUIZ
+    // =========================================================================
+
+    function setQuizFilter(filterKey) {
+      appState.quizFilter = filterKey;
+      const keys = [`all`, `rights`, `meeting`, `order`];
+      for (const k of keys) {
+        const btn = document.getElementById(`quiz-filter-${k}`);
+        if (btn) {
+          if (k === filterKey) {
+            btn.classList.add(`is-active`);
+          } else {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      }
+      renderQuiz();
+      persistAppState();
+    }
+
+    function renderQuizNav() {
+      const nav = document.getElementById(`quiz-nav-grid`);
+      if (!nav) return;
+
+      let html = ``;
+      for (const q of QUIZ_QUESTIONS) {
+        const userChoice = appState.answers[String(q.id)];
+        let cls = ``;
+        if (typeof userChoice === `number`) {
+          cls = userChoice === q.answer ? `is-correct` : `is-wrong`;
+        }
+        const label = q.id < 10 ? `0${q.id}` : `${q.id}`;
+        html += `<button type="button" class="q-nav-dot ${cls}" onclick="jumpToQuestion(${q.id})" title="跳至第 ${q.id} 題">${label}</button>`;
+      }
+      nav.innerHTML = html;
+    }
+
+    function jumpToQuestion(qId) {
+      const q = QUIZ_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      if (appState.quizFilter !== `all` && appState.quizFilter !== q.category) {
+        setQuizFilter(`all`);
+      }
+      const card = document.getElementById(`quiz-card-${qId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function renderQuiz() {
+      renderQuizNav();
+      const container = document.getElementById(`quiz-list-container`);
+      if (!container) return;
+
+      const filtered = appState.quizFilter === `all`
+        ? QUIZ_QUESTIONS
+        : QUIZ_QUESTIONS.filter((q) => q.category === appState.quizFilter);
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      for (const q of filtered) {
+        const qKey = String(q.id);
+        const userChoice = appState.answers[qKey];
+        const isAnswered = typeof userChoice === `number`;
+        const isCorrect = isAnswered && userChoice === q.answer;
+        const cardStateCls = isAnswered ? (isCorrect ? `state-correct` : `state-wrong`) : ``;
+        const tagCls = q.category === `order` ? `question-tag is-focus` : `question-tag`;
+
+        let optionsHtml = ``;
+        for (let idx = 0; idx < q.options.length; idx += 1) {
+          let optCls = ``;
+          if (isAnswered) {
+            if (idx === q.answer) {
+              optCls = `is-correct`;
+            } else if (idx === userChoice && idx !== q.answer) {
+              optCls = `is-wrong`;
+            }
+          }
+          optionsHtml += `
+            <button type="button" class="option-btn ${optCls}" ${isAnswered ? `disabled` : ``} onclick="submitQuizAnswer(${q.id}, ${idx})">
+              <span class="option-letter">(${letters[idx]})</span>
+              <span>${q.options[idx]}</span>
+            </button>
+          `;
+        }
+
+        let explanationHtml = ``;
+        if (isAnswered) {
+          const verdictHtml = isCorrect
+            ? `<span class="verdict-ok">作答正確</span>`
+            : `<span class="verdict-no">作答錯誤（已自動收錄至錯題重練區）</span>`;
+          explanationHtml = `
+            <div class="explanation-box ${isCorrect ? `` : `is-wrong-box`}">
+              <div class="explanation-verdict">
+                ${verdictHtml}
+                <span>【標準答案】(${letters[q.answer]})</span>
+              </div>
+              <div><strong>【詳解】</strong>${q.explanation}</div>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="card-wrapper">
+            <article class="question-card ${cardStateCls}" id="quiz-card-${q.id}">
+              <div class="question-meta">
+                <span class="question-num">Q${q.id < 10 ? `0${q.id}` : q.id}</span>
+                <span class="${tagCls}">${q.catLabel}</span>
+              </div>
+              <p class="question-stem">${q.stem}</p>
+              <div class="options-grid">${optionsHtml}</div>
+              ${explanationHtml}
+            </article>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function submitQuizAnswer(qId, optionIdx) {
+      const q = QUIZ_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      const qKey = String(qId);
+      if (typeof appState.answers[qKey] === `number`) return;
+
+      appState.answers[qKey] = optionIdx;
+      if (optionIdx !== q.answer) {
+        if (!appState.wrongPool.includes(qId)) {
+          appState.wrongPool.push(qId);
+          appState.wrongPool.sort((a, b) => a - b);
+        }
+      }
+
+      updateGlobalStats();
+      renderQuiz();
+      if (appState.activeTab === `wrong`) {
+        renderWrongPanel();
+      }
+      persistAppState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重考`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `全部重新作答`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `全部重新作答`;
+      btn.classList.remove(`btn-danger-armed`);
+      appState.answers = {};
+      updateGlobalStats();
+      renderQuiz();
+      persistAppState();
+      showStatusNotice(`已清除測驗作答紀錄（錯題區仍保留待重練題目）`);
+    }
+
+    // =========================================================================
+    // 7. TAB 4: WRONG QUESTIONS RE-PRACTICE AREA
+    // =========================================================================
+
+    function renderWrongPanel() {
+      const container = document.getElementById(`wrong-panel-content`);
+      if (!container) return;
+
+      if (appState.wrongPool.length === 0) {
+        const answeredCount = Object.keys(appState.answers).length;
+        const isFirstTime = answeredCount === 0;
+        container.innerHTML = `
+          <div class="empty-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M8.5 12.5l2.3 2.3 4.7-5"/>
+            </svg>
+            <h3 class="empty-title">${isFirstTime ? `目前尚未收錄任何錯題` : `太棒了，目前沒有待複習的錯題`}</h3>
+            <p class="empty-desc">
+              ${isFirstTime
+                ? `前往「20 題精選單選測驗」作答後，凡是答錯的題目都會自動收錄到這裡，方便考前反覆練習。`
+                : `你已完成測驗並訂正所有收錄題目。可以再次挑戰完整測驗，或回到對照表確認易混淆概念。`}
+            </p>
+            <button type="button" class="btn btn-primary" onclick="switchTab('quiz')">前往 20 題單選測驗</button>
+          </div>
+        `;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = `
+        <div class="quiz-toolbar" style="margin-bottom: var(--space-md);">
+          <div class="status-metrics">
+            <div class="metric-item">
+              <span class="metric-label">待重練題數</span>
+              <span class="metric-value is-alert">${appState.wrongPool.length} 題</span>
+            </div>
+          </div>
+          <div class="status-actions">
+            <button type="button" class="btn" onclick="resetWrongAttempts()">重設本輪重練選項</button>
+          </div>
+        </div>
+        <div class="quiz-list">
+      `;
+
+      for (const qId of appState.wrongPool) {
+        const q = QUIZ_QUESTIONS.find((item) => item.id === qId);
+        if (!q) continue;
+
+        const qKey = String(qId);
+        const attemptChoice = appState.wrongAttempts[qKey];
+        const hasAttempted = typeof attemptChoice === `number`;
+        const isMasteredNow = hasAttempted && attemptChoice === q.answer;
+        const cardStateCls = hasAttempted ? (isMasteredNow ? `state-correct` : `state-wrong`) : ``;
+
+        let optionsHtml = ``;
+        for (let idx = 0; idx < q.options.length; idx += 1) {
+          let optCls = ``;
+          if (hasAttempted) {
+            if (idx === q.answer && isMasteredNow) {
+              optCls = `is-correct`;
+            } else if (idx === attemptChoice && idx !== q.answer) {
+              optCls = `is-wrong`;
+            }
+          }
+          optionsHtml += `
+            <button type="button" class="option-btn ${optCls}" ${isMasteredNow ? `disabled` : ``} onclick="submitWrongPractice(${q.id}, ${idx})">
+              <span class="option-letter">(${letters[idx]})</span>
+              <span>${q.options[idx]}</span>
+            </button>
+          `;
+        }
+
+        let feedbackHtml = ``;
+        if (hasAttempted) {
+          if (isMasteredNow) {
+            feedbackHtml = `
+              <div class="explanation-box">
+                <div class="explanation-verdict">
+                  <span class="verdict-ok">訂正成功</span>
+                  <span>【標準答案】(${letters[q.answer]})</span>
+                </div>
+                <div><strong>【詳解】</strong>${q.explanation}</div>
+                <div style="margin-top: var(--space-xs); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                  <button type="button" class="btn btn-primary" onclick="removeFromWrongPool(${q.id})">確認熟練・移出錯題區</button>
+                  <button type="button" class="btn" onclick="retrySingleWrong(${q.id})">留在此區再練一次</button>
+                </div>
+              </div>
+            `;
+          } else {
+            feedbackHtml = `
+              <div class="explanation-box is-wrong-box">
+                <div class="explanation-verdict">
+                  <span class="verdict-no">再想一下・這個選項不正確</span>
+                </div>
+                <div>提示：可再點擊其他選項嘗試，或回到「段考必考易混淆對照表」查看重點。</div>
+              </div>
+            `;
+          }
+        }
+
+        html += `
+          <div class="card-wrapper">
+            <article class="question-card ${cardStateCls}">
+              <div class="question-meta">
+                <span class="question-num">Q${q.id < 10 ? `0${q.id}` : q.id}（錯題重練）</span>
+                <span class="question-tag">${q.catLabel}</span>
+              </div>
+              <p class="question-stem">${q.stem}</p>
+              <div class="options-grid">${optionsHtml}</div>
+              ${feedbackHtml}
+            </article>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function submitWrongPractice(qId, optionIdx) {
+      appState.wrongAttempts[String(qId)] = optionIdx;
+      renderWrongPanel();
+    }
+
+    function retrySingleWrong(qId) {
+      delete appState.wrongAttempts[String(qId)];
+      renderWrongPanel();
+    }
+
+    function resetWrongAttempts() {
+      appState.wrongAttempts = {};
+      renderWrongPanel();
+    }
+
+    function removeFromWrongPool(qId) {
+      appState.wrongPool = appState.wrongPool.filter((id) => id !== qId);
+      delete appState.wrongAttempts[String(qId)];
+      updateGlobalStats();
+      renderWrongPanel();
+      persistAppState();
+      showStatusNotice(`已將 Q${qId} 移出錯題重練區`);
+    }
+
+    // =========================================================================
+    // 8. GLOBAL RESET & EXPORT
+    // =========================================================================
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設學習紀錄`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設學習紀錄`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState.answers = {};
+      appState.wrongPool = [];
+      appState.wrongAttempts = {};
+      appState.searchQuery = ``;
+      const searchInput = document.getElementById(`notes-search-input`);
+      if (searchInput) searchInput.value = ``;
+
+      updateGlobalStats();
+      renderNotesAccordions();
+      renderQuiz();
+      renderWrongPanel();
+      persistAppState();
+      showStatusNotice(`已清空所有測驗與錯題紀錄`);
+    }
+
+    function exportWrongNotes() {
+      const letters = [`A`, `B`, `C`, `D`];
+      const answeredCount = Object.keys(appState.answers).length;
+      const lines = [
+        `七年級社會（公民）第五章：學生權利與校園生活｜錯題複習筆記`,
+        `已作答題數：${answeredCount} / ${QUIZ_QUESTIONS.length}`,
+        `待重練錯題數：${appState.wrongPool.length} 題`,
+        `==================================================`,
+        ``
+      ];
+
+      if (appState.wrongPool.length === 0) {
+        lines.push(`目前沒有收錄中的錯題。`);
+      } else {
+        for (const qId of appState.wrongPool) {
+          const q = QUIZ_QUESTIONS.find((item) => item.id === qId);
+          if (!q) continue;
+          lines.push(`Q${q.id}. [${q.catLabel}] ${q.stem}`);
+          q.options.forEach((opt, i) => {
+            lines.push(`  (${letters[i]}) ${opt}`);
+          });
+          lines.push(`  【標準答案】(${letters[q.answer]})`);
+          lines.push(`  【詳解】${q.explanation}`);
+          lines.push(``);
+        }
+      }
+
+      const content = lines.join(`\n`);
+      const filename = `公民第五章_錯題筆記.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        showStatusNotice(`已匯出錯題筆記`);
+        return;
+      }
+
+      try {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatusNotice(`已下載錯題筆記`);
+      } catch (e) {
+        showStatusNotice(`目前環境不支援檔案下載`);
+      }
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      await loadAppState();
+
+      const searchInput = document.getElementById(`notes-search-input`);
+      if (searchInput && appState.searchQuery) {
+        searchInput.value = appState.searchQuery;
+      }
+
+      renderMiniDrills();
+      renderNotesAccordions();
+      setQuizFilter(appState.quizFilter || `all`);
+      updateGlobalStats();
+      switchTab(appState.activeTab || `compare`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
